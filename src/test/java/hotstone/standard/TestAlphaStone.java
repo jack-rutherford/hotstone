@@ -42,7 +42,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 import hotstone.framework.Game;
 
-/** Template for your own ongoing TDD process.
+/**
+ * Template for your own ongoing TDD process.
  * Fill it out until you have covered all
  * requirements for the alpha stone game.
  */
@@ -79,8 +80,10 @@ public class TestAlphaStone {
     // assertThat(card.getName(), is(GameConstants.TRES_CARD));
   }
 
-  /** REMOVE ME. Not a test of HotStone, just an example of the
-   matchers that the hamcrest library has... */
+  /**
+   * REMOVE ME. Not a test of HotStone, just an example of the
+   * matchers that the hamcrest library has...
+   */
   @Test
   public void shouldDefinetelyBeRemoved() {
     // Matching null and not null values
@@ -104,7 +107,7 @@ public class TestAlphaStone {
     l.add("Bimse");
     l.add("Bumse");
     // Note - ordering is ignored when matching using hasItems
-    assertThat(l, hasItems(new String[] {"Bumse","Bimse"}));
+    assertThat(l, hasItems(new String[] { "Bumse", "Bimse" }));
 
     // Matchers may be combined, like is-not
     assertThat(l.get(0), is(not("Bumse")));
