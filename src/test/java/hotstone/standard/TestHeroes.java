@@ -57,7 +57,7 @@ public class TestHeroes {
 
     @Test
     public void testGetType() {
-        assertThat(baby.getType(), is("Warrior"));
+        assertThat(baby.getType(), is("Baby"));
     }
 
     @Test

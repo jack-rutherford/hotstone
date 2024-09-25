@@ -19,6 +19,7 @@ public abstract class HeroImpl implements Hero {
         this.active = active;
         this.type = type;
         this.owner = owner;
+        powers = new HashMap<Powers, Integer>();
     }
 
     /**
