@@ -17,8 +17,12 @@
 
 package hotstone.standard;
 
-import hotstone.framework.*;
-import hotstone.observer.*;
+import hotstone.framework.Card;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
+import hotstone.framework.Status;
+import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -42,24 +46,28 @@ import hotstone.observer.*;
  * why it is not called 'AlphaGame'.
  */
 public class StandardHotStoneGame implements Game {
+
+  int currentTurn = 0; 
+
+
   @Override
   public Player getPlayerInTurn() {
-    return null;
+    return Player.values()[currentTurn % 2]; //Java is disgusting for requiring the values()[]
   }
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    return baby; //TDD Fake it code, don't leave this in!
   }
 
   @Override
   public Player getWinner() {
-    return null;
+    return Player.FINDUS;   //TDD fake it code
   }
 
   @Override
   public int getTurnNumber() {
-    return 0;
+    return currentTurn;
   }
 
   @Override
