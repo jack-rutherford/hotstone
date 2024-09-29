@@ -22,6 +22,7 @@ import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.main.Powers;
 import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
@@ -57,7 +58,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Hero getHero(Player who) {
-    return baby; //TDD Fake it code, don't leave this in!
+    //Make Hero Baby
+    return null;  //TDD Fake it code, don't leave this in!
   }
 
   @Override
@@ -107,6 +109,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
+    currentTurn++; 
   }
 
   @Override
@@ -126,7 +129,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    return null;
+    //we probably need some sort of Player impl
+    Powers powerToUse  = Powers.CUTE; 
+    return Status.OK;
   }
 
   @Override
