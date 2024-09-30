@@ -15,7 +15,7 @@
  *
  */
 
-package hotstone.standard;
+package hotstone.standard.AlphaStoneTests;
 
 /**
  * Skeleton class for AlphaStone test cases

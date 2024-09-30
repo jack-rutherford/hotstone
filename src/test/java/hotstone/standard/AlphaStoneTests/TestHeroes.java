@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.standard.AlphaStoneTests;
 
 import org.junit.jupiter.api.*;
 
