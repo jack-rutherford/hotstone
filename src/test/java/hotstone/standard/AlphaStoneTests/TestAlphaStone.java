@@ -32,6 +32,8 @@ package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.standard.StandardHotStoneGame;
+
 import org.junit.jupiter.api.*;
 
 import java.util.ArrayList;

@@ -17,12 +17,17 @@
 
 package hotstone.standard;
 
+import java.util.HashMap;
+
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.elixircollector;
+import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
+import hotstone.main.herotypes.*;
 import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
@@ -46,20 +51,34 @@ import hotstone.observer.GameObserver;
  * enable a lot of game variants. This is also
  * why it is not called 'AlphaGame'.
  */
+
+
+
+ 
 public class StandardHotStoneGame implements Game {
 
   int currentTurn = 0; 
+  elixircollector gameElixircollector = new alphaelixircollector(); 
+  HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
+  HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
+  record PlayerInfo(HeroImpl hero) {}; 
+  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
+
+  public StandardHotStoneGame() {
+    // Construct player_to_info
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby));
+}
 
 
   @Override
   public Player getPlayerInTurn() {
-    return Player.values()[currentTurn % 2]; //Java is disgusting for requiring the values()[]
+    return Player.values()[currentTurn % 2]; //Java is disgusting 
   }
 
   @Override
   public Hero getHero(Player who) {
-    //Make Hero Baby
-    return null;  //TDD Fake it code, don't leave this in!
+    return player_to_info.get(who).hero(); 
   }
 
   @Override
@@ -69,11 +88,13 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getTurnNumber() {
+    //basic getter
     return currentTurn;
   }
 
   @Override
   public int getDeckSize(Player who) {
+
     return 0;
   }
 
