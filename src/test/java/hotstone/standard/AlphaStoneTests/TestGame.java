@@ -1,8 +1,10 @@
-package hotstone.standard;
+package hotstone.standard.AlphaStoneTests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import hotstone.standard.*;
 
 public class TestGame {
 
