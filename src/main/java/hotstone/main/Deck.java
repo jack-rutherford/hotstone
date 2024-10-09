@@ -1,4 +1,7 @@
-package hotstone.framework;
+package hotstone.main;
+
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
 
 /** Makes a deck for a given player. 
  * 

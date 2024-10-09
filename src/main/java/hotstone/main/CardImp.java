@@ -1,4 +1,7 @@
-package hotstone.framework;
+package hotstone.main;
+
+import hotstone.framework.Card;
+import hotstone.framework.Player;
 
 /** 
  * Constructs the defintion of what a card should be. 

@@ -1,5 +1,8 @@
-package hotstone.framework;
+package hotstone.main;
 import java.util.ArrayList;
+
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
 
 /**
  * This class represents the players current hand of cards that 
