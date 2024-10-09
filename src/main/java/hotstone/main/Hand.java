@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.main;
 import java.util.ArrayList;
 
 import hotstone.framework.Hero;
@@ -16,7 +16,7 @@ public class Hand implements Hero {
     private Deck deckObj;
     private CardImp[] deck;
 
-    public Hand(Deck deckObj){
+    public Hand(){
         hand = new ArrayList<>();
         this.deckObj= new Deck();
         deckObj.populateDeck();

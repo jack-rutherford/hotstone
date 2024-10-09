@@ -25,9 +25,10 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.elixircollector;
+import hotstone.main.Hand;
 import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
-import hotstone.main.herotypes.*;
+import hotstone.main.herotypes.Baby;
 import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD

@@ -2,10 +2,11 @@
  * Test for the deck class.
  */
 
-package hotstone.standard;
+package hotstone.standard.AlphaStoneTests;
 import hotstone.framework.Card;
-import hotstone.framework.Deck;
 import hotstone.framework.Player;
+import hotstone.main.Deck;
+
 import org.junit.jupiter.api.*;
 
 import java.util.ArrayList;

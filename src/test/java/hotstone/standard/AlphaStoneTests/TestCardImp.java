@@ -1,8 +1,9 @@
-package hotstone.standard;
+package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.Card;
-import hotstone.framework.CardImp;
 import hotstone.framework.Player;
+import hotstone.main.CardImp;
+
 import org.junit.jupiter.api.*;
 
 import java.util.ArrayList;
