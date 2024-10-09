@@ -17,8 +17,18 @@
 
 package hotstone.standard;
 
-import hotstone.framework.*;
-import hotstone.observer.*;
+import java.util.HashMap;
+
+import hotstone.framework.Card;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
+import hotstone.framework.Status;
+import hotstone.framework.elixircollector;
+import hotstone.main.HeroImpl;
+import hotstone.main.Powers;
+import hotstone.main.herotypes.*;
+import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -41,29 +51,51 @@ import hotstone.observer.*;
  * enable a lot of game variants. This is also
  * why it is not called 'AlphaGame'.
  */
+
+
+
+ 
 public class StandardHotStoneGame implements Game {
+
+  int currentTurn = 0; 
+  //If done well, the changes between alpha, beta, etc should be possible just by changing these fields
+  elixircollector gameElixircollector = new AlphaElixirCollector(); 
+  HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
+  HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
+  record PlayerInfo(HeroImpl hero) {}; 
+  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
+
+  public StandardHotStoneGame() {
+    // Construct player_to_info
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby));
+}
+
+
   @Override
   public Player getPlayerInTurn() {
-    return null;
+    return Player.values()[currentTurn % 2]; //Java is disgusting 
   }
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    return player_to_info.get(who).hero(); 
   }
 
   @Override
   public Player getWinner() {
-    return null;
+    return Player.FINDUS;   //TDD fake it code
   }
 
   @Override
   public int getTurnNumber() {
-    return 0;
+    //basic getter
+    return currentTurn;
   }
 
   @Override
   public int getDeckSize(Player who) {
+
     return 0;
   }
 
@@ -99,6 +131,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
+    currentTurn++; 
   }
 
   @Override
@@ -118,7 +151,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    return null;
+    //we probably need some sort of Player impl
+    Powers powerToUse  = Powers.CUTE; 
+    return Status.OK;
   }
 
   @Override
