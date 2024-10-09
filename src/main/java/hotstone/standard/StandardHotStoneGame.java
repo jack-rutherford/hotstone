@@ -59,7 +59,7 @@ public class StandardHotStoneGame implements Game {
 
   int currentTurn = 0; 
   //If done well, the changes between alpha, beta, etc should be possible just by changing these fields
-  elixircollector gameElixircollector = new alphaelixircollector(); 
+  elixircollector gameElixircollector = new AlphaElixirCollector(); 
   HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
   HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
   record PlayerInfo(HeroImpl hero) {}; 
