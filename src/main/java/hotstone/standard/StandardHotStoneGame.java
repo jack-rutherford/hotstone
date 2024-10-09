@@ -62,13 +62,13 @@ public class StandardHotStoneGame implements Game {
   elixircollector gameElixircollector = new AlphaElixirCollector(); 
   HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
   HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
-  record PlayerInfo(HeroImpl hero) {}; 
+  record PlayerInfo(HeroImpl hero, Hand hand) {}; 
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby));
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand()));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand()));
 }
 
 
