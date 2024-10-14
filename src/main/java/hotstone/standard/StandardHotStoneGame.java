@@ -77,8 +77,8 @@ public class StandardHotStoneGame implements Game {
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand(), new SpanishDeck()));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand(), new SpanishDeck()));
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
     int currentTurn = 0;
     while(getWinner() == null) { 
       //Game Cycle
