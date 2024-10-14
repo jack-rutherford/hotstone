@@ -16,6 +16,8 @@ public interface GameBuilder {
 
     public Deck getStartDeck(); 
 
+    public WinChecker getWinChecker(); 
+
 
 
 }

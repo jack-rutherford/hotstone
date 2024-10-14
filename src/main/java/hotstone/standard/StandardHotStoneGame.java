@@ -27,16 +27,15 @@ import java.util.HashMap;
 
 import hotstone.framework.Card;
 import hotstone.framework.ElixirCollector;
-import hotstone.framework.GameBuilder;
 import hotstone.framework.Game;
+import hotstone.framework.GameBuilder;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.WinChecker;
 import hotstone.main.Deck;
 import hotstone.main.Hand;
-import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
-import hotstone.main.herotypes.Baby;
 import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
@@ -67,24 +66,57 @@ import hotstone.observer.GameObserver;
 public class StandardHotStoneGame implements Game {
 
   int currentTurn; 
-  //If done well, the changes between alpha, beta, etc should be possible just by changing the GameBuilder impl 
+  
+  /*
+   * This can be the only line of code that needs to change between game versions. 
+   * AlphaGameBuilder provides all the implementations of interfaces for AlphaStone
+   */
   GameBuilder gameBuilder = new AlphaGameBuilder();
+
+
+  /*
+   * Use GameBuilder to get all the correct impls for whichever version we chose
+   */
   ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector(); 
-  Hero findusBaby = gameBuilder.getPlayer1Hero(); 
-  Hero pedderBaby = gameBuilder.getPlayer2Hero(); 
+  WinChecker gameWinChecker = gameBuilder.getWinChecker();
+  Hero findusHero = gameBuilder.getPlayer1Hero(); 
+  Hero pedderHero = gameBuilder.getPlayer2Hero(); 
+
+  /*
+   * This is like a struct
+   * PlayerInfo : 
+   * { 
+   *    Hero hero,
+   *    Hand hand, 
+   *    Deck deck
+   * 
+   * }
+   */
   record PlayerInfo(Hero hero, Hand hand, Deck deck) {}; 
+  //Player to info 
+  /*
+   * {
+   *  Findus : {findus's info struct}
+   * Peddersen : {peddersen's info struct}
+   * }
+   * 
+   */
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck()));
     int currentTurn = 0;
+
+    //Per Round, there are 2 "turns"
     while(getWinner() == null) { 
       //Game Cycle
       Player playerInTurn = getPlayerInTurn();
       Hero heroInTurn = getHero(playerInTurn);
 
+
+      endTurn();
     }
 
 }
@@ -102,10 +134,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Player getWinner() {
-    if(currentTurn > 8) { 
-         return Player.FINDUS;  
-    }
-    return null;
+    return gameWinChecker.getWinner(this);
   }
 
   @Override
@@ -116,8 +145,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getDeckSize(Player who) {
-
-    return 0;
+    Deck deck = player_to_info.get(who).deck();
+    return deck.getSize();
   }
 
   @Override

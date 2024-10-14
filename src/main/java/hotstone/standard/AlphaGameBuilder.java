@@ -4,6 +4,7 @@ import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.framework.WinChecker;
 import hotstone.main.Deck;
 import hotstone.main.Hand;
 import hotstone.main.herotypes.Baby;
@@ -33,6 +34,11 @@ public class AlphaGameBuilder implements GameBuilder {
     @Override
     public Deck getStartDeck() { 
         return new SpanishDeck(); 
+    }
+
+    @Override
+    public WinChecker getWinChecker() {
+        return new AlphaWinChecker();
     }
 
 }
