@@ -15,16 +15,24 @@
  *
  */
 
+ /*
+  * 
+
+  */
+
+
 package hotstone.standard;
 
 import java.util.HashMap;
 
 import hotstone.framework.Card;
+import hotstone.framework.ElixirCollector;
+import hotstone.framework.GameBuilder;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
-import hotstone.framework.elixircollector;
+import hotstone.main.Deck;
 import hotstone.main.Hand;
 import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
@@ -58,18 +66,27 @@ import hotstone.observer.GameObserver;
  
 public class StandardHotStoneGame implements Game {
 
-  int currentTurn = 0; 
-  //If done well, the changes between alpha, beta, etc should be possible just by changing these fields
-  elixircollector gameElixircollector = new AlphaElixirCollector(); 
-  HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
-  HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
-  record PlayerInfo(HeroImpl hero, Hand hand) {}; 
+  int currentTurn; 
+  //If done well, the changes between alpha, beta, etc should be possible just by changing the GameBuilder impl 
+  GameBuilder gameBuilder = new AlphaGameBuilder();
+  ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector(); 
+  Hero findusBaby = gameBuilder.getPlayer1Hero(); 
+  Hero pedderBaby = gameBuilder.getPlayer2Hero(); 
+  record PlayerInfo(Hero hero, Hand hand, Deck deck) {}; 
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand()));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand()));
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand(), new SpanishDeck()));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand(), new SpanishDeck()));
+    int currentTurn = 0;
+    while(getWinner() == null) { 
+      //Game Cycle
+      Player playerInTurn = getPlayerInTurn();
+      Hero heroInTurn = getHero(playerInTurn);
+
+    }
+
 }
 
 
@@ -85,7 +102,10 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Player getWinner() {
-    return Player.FINDUS;   //TDD fake it code
+    if(currentTurn > 8) { 
+         return Player.FINDUS;  
+    }
+    return null;
   }
 
   @Override
