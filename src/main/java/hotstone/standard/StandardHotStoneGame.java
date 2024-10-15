@@ -155,8 +155,11 @@ public class StandardHotStoneGame implements Game {
   }
 
   @Override
+  /*
+   * Todo: Hand is not type Iterable<? extends Card>
+   */
   public Iterable<? extends Card> getHand(Player who) {
-    return null;
+    return player_to_info.get(who).hand();
   }
 
   @Override
