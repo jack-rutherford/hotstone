@@ -185,6 +185,8 @@ public class StandardHotStoneGame implements Game {
   @Override
   public void endTurn() {
     currentTurn++; 
+
+    //TODO: Invoke the gameManaCollector to set each player's mana
   }
 
   @Override
