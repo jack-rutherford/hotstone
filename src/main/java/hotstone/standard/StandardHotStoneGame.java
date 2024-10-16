@@ -191,6 +191,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status playCard(Player who, Card card) {
+
+    //Moves a card from a player's hand to their field
+    
     return null;
   }
 
