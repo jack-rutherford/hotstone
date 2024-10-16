@@ -2,13 +2,14 @@ package hotstone.framework;
 
 import hotstone.main.Deck;
 import hotstone.main.Hand;
+import hotstone.main.HeroImpl;
 
 public interface GameBuilder {
 
 
-    public Hero getPlayer1Hero();
+    public HeroImpl getPlayer1Hero();
     
-    public Hero getPlayer2Hero(); 
+    public HeroImpl getPlayer2Hero(); 
 
     public ElixirCollector getGameManaCollector(); 
 

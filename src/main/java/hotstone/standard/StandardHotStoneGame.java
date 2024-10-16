@@ -35,6 +35,7 @@ import hotstone.framework.Status;
 import hotstone.framework.WinChecker;
 import hotstone.main.Deck;
 import hotstone.main.Hand;
+import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
 import hotstone.observer.GameObserver;
 
@@ -79,8 +80,8 @@ public class StandardHotStoneGame implements Game {
    */
   ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector(); 
   WinChecker gameWinChecker = gameBuilder.getWinChecker();
-  Hero findusHero = gameBuilder.getPlayer1Hero(); 
-  Hero pedderHero = gameBuilder.getPlayer2Hero(); 
+  HeroImpl findusHero = gameBuilder.getPlayer1Hero(); 
+  HeroImpl pedderHero = gameBuilder.getPlayer2Hero(); 
 
   /*
    * This is like a struct
@@ -92,7 +93,7 @@ public class StandardHotStoneGame implements Game {
    * 
    * }
    */
-  record PlayerInfo(Hero hero, Hand hand, Deck deck) {}; 
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck) {}; 
   //Player to info 
   /*
    * {
@@ -210,7 +211,9 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
     //we probably need some sort of Player impl
-    Powers powerToUse  = Powers.CUTE; 
+    HeroImpl playerHero = player_to_info.get(who).hero(); 
+
+    Powers powerToUse  = playerHero.getPower(); 
     return Status.OK;
   }
 
