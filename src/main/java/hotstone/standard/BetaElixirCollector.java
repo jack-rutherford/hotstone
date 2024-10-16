@@ -1,8 +1,8 @@
 package hotstone.standard;
 
-import hotstone.framework.elixircollector;
+import hotstone.framework.ElixirCollector;
 
-public class BetaElixirCollector implements elixircollector {
+public class BetaElixirCollector implements ElixirCollector {
 
     @Override
     public int setManaForTurn(int turn) {

@@ -2,7 +2,7 @@
 
  package hotstone.framework;
 
- public interface elixircollector {
+ public interface ElixirCollector {
 
     int setManaForTurn(int turn); 
 

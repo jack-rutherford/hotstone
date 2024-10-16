@@ -21,8 +21,9 @@ public class TestHand {
      */
     @BeforeEach
     public void makeHand(){
-        hand = new Hand();
-        spanishDeck = new SpanishDeck();
+        deckObj = new Deck();
+        hand = new Hand(deckObj);
+        handLength = 0;
     }
 
     @Test
