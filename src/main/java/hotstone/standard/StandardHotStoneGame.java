@@ -25,9 +25,11 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.elixircollector;
+import hotstone.main.Deck;
 import hotstone.main.Hand;
 import hotstone.main.HeroImpl;
 import hotstone.main.Powers;
+import hotstone.main.SpanishDeck;
 import hotstone.main.herotypes.Baby;
 import hotstone.observer.GameObserver;
 
@@ -63,13 +65,13 @@ public class StandardHotStoneGame implements Game {
   elixircollector gameElixircollector = new AlphaElixirCollector(); 
   HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
   HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
-  record PlayerInfo(HeroImpl hero, Hand hand) {}; 
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck) {}; 
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand()));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand()));
+    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand(),new SpanishDeck()));
+    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand(),new SpanishDeck()));
 }
 
 
@@ -96,7 +98,6 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getDeckSize(Player who) {
-
     return 0;
   }
 

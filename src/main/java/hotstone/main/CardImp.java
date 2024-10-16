@@ -15,7 +15,8 @@ public class CardImp implements Card{
     private int health;
     private boolean isActive;
     private boolean isAlive;
-    
+    private Player player;
+
     public CardImp(String name,int manaCost, int attack, int health){
         this.name = name;
         this.manaCost = manaCost;
@@ -85,8 +86,7 @@ public class CardImp implements Card{
    */
     @Override
     public Player getOwner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
+       return player;
     }
 
     /** Get the alive status, only

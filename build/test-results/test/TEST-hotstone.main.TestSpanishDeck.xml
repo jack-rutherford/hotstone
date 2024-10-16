@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hotstone.main.TestSpanishDeck" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-10-11T15:39:15" hostname="CSTHINKPAD60" time="0.04">
+  <properties/>
+  <testcase name="testEmptyDeck()" classname="hotstone.main.TestSpanishDeck" time="0.036"/>
+  <testcase name="testInitialState()" classname="hotstone.main.TestSpanishDeck" time="0.002"/>
+  <system-out><![CDATA[!!!! 7
+!!!! 6
+!!!! 5
+!!!! 4
+!!!! 3
+!!!! 2
+!!!! 1
+!!!! 0
+!!!! 7
+!!!! 6
+!!!! 5
+!!!! 4
+!!!! 3
+!!!! 2
+!!!! 1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

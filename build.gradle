@@ -39,6 +39,11 @@ dependencies {
 test {
     // Use junit platform for unit tests
     useJUnitPlatform()
+    testLogging {
+      outputs.upToDateWhen {false}
+      showStandardStreams = true
+    }
+    
 }
 
 // === Execution tasks - for running visual tests for
