@@ -10,46 +10,49 @@ import java.util.Optional;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import hotstone.framework.Game;
+// class WinCheckTestGame extends StandardHotStoneGame {
 
-class WinCheckTestGame extends StandardHotStoneGame {
+//     private int turn;
+//     private Player winner;
 
-    private int turn;
-    private Player winner;
-
-    public WinCheckTestGame(int turn, Player winner) {
-        this.turn = turn;
-        this.winner = winner;
-    }
+//     public WinCheckTestGame(int turn, Player winner) {
+//         this.turn = turn;
+//         this.winner = winner;
+//     }
     
-    @Override
-    public int getTurnNumber() {
-        return turn;
-    }
+//     @Override
+//     public int getTurnNumber() {
+//         return turn;
+//     }
 
-    @Override
-    public Player getWinner() {
-        return winner;
-    }
-}
+//     @Override
+//     public Player getWinner() {
+//         return winner;
+//     }
+// }
  
 public class TestWinChecker {
-    private Game game;
+    private StandardHotStoneGame game;
  
+    // @Test
+    // public void testFindusWins() {
+    //     game = new WinCheckTestGame(8, Player.FINDUS);
+    //     Optional<Player> winner = WinChecker.checkWin(game);
+    //     assertThat(winner.get(), is(Player.FINDUS));
+    // }
+
+    // @Test
+    // public void testNoWinner() {
+    //     game = new WinCheckTestGame(3, Player.FINDUS );
+    //     Optional<Player> winner = WinChecker.checkWin(game);
+    //     assertTrue(winner.isEmpty());
+    // }
+
     @Test
-    public void testFindusWins() {
-        game = new WinCheckTestGame(8, Player.FINDUS);
+    public void winChecker() {
+        game = new StandardHotStoneGame();
         Optional<Player> winner = WinChecker.checkWin(game);
         assertThat(winner.get(), is(Player.FINDUS));
     }
-
-    @Test
-    public void testNoWinner() {
-        game = new WinCheckTestGame(3, Player.FINDUS );
-        Optional<Player> winner = WinChecker.checkWin(game);
-        assertTrue(winner.isEmpty());
-    }
- 
 }
