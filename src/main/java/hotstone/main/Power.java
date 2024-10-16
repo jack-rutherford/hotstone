@@ -2,13 +2,15 @@ package hotstone.main;
 
 /** Enum representing the two players in the game. */
 
-public class Powers {
+public class Power {
     private String name;
     private String description;
+    private int cost;
 
-    public Powers(String name, String description) {
+    public Power(String name, String description, int cost) {
         this.name = name;
         this.description = description;
+        this.cost = cost;
     }
 
     public String getName(){
@@ -17,5 +19,9 @@ public class Powers {
 
     public String getDescription(){
         return description;
+    }
+
+    public int getCost(){
+        return cost;
     }
 }

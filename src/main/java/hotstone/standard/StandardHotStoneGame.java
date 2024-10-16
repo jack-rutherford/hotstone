@@ -12,14 +12,7 @@
  *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
- *
  */
-
- /*
-  * 
-
-  */
-
 
 package hotstone.standard;
 
@@ -35,7 +28,8 @@ import hotstone.framework.Status;
 import hotstone.framework.WinChecker;
 import hotstone.main.Deck;
 import hotstone.main.Hand;
-import hotstone.main.Powers;
+import hotstone.main.HeroImpl;
+import hotstone.main.Power;
 import hotstone.observer.GameObserver;
 
 /** This is the 'temporary test stub' in TDD
@@ -79,8 +73,8 @@ public class StandardHotStoneGame implements Game {
    */
   ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector(); 
   WinChecker gameWinChecker = gameBuilder.getWinChecker();
-  Hero findusHero = gameBuilder.getPlayer1Hero(); 
-  Hero pedderHero = gameBuilder.getPlayer2Hero(); 
+  HeroImpl findusHero = gameBuilder.getPlayer1Hero(); 
+  HeroImpl pedderHero = gameBuilder.getPlayer2Hero(); 
 
   /*
    * This is like a struct
@@ -92,7 +86,7 @@ public class StandardHotStoneGame implements Game {
    * 
    * }
    */
-  record PlayerInfo(Hero hero, Hand hand, Deck deck) {}; 
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck) {}; 
   //Player to info 
   /*
    * {
@@ -191,6 +185,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status playCard(Player who, Card card) {
+
+    //Moves a card from a player's hand to their field
+    
     return null;
   }
 
@@ -207,7 +204,9 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
     //we probably need some sort of Player impl
-    Powers powerToUse = new Powers("Cute", "Cute"); 
+    HeroImpl playerHero = player_to_info.get(who).hero(); 
+
+    Power powerToUse = playerHero.getPower(); 
     return Status.OK;
   }
 

@@ -18,7 +18,7 @@ public class TestHand {
     @BeforeEach
     public void makeHand(){
         deckObj = new Deck();
-        // hand = new Hand(deckObj);
+        hand = new Hand(deckObj);
         handLength = 0;
     }
 

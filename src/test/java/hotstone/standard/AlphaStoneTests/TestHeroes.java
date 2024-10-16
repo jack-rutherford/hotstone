@@ -67,6 +67,8 @@ public class TestHeroes {
     @Test
     public void testSetAndGetPower() {
         // baby.setPower(baby.createPower(), 2);
-        assertThat(baby.getPower("Cute"), is(2));
+        assertThat(baby.getPower().getName(), is("Cute"));
+        assertThat(baby.getPower().getDescription(), is("Cute"));
+        assertThat(baby.getPower().getCost(), is(2));
     }
 }
