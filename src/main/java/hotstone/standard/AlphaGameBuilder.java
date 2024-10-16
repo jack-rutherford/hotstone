@@ -23,7 +23,7 @@ public class AlphaGameBuilder implements GameBuilder {
 
     @Override
     public ElixirCollector getGameManaCollector() {
-        return new AlphaElixirCollector();
+        return (ElixirCollector) new AlphaElixirCollector();
     }
 
     @Override 
