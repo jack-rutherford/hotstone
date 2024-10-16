@@ -8,7 +8,11 @@ public class Baby extends HeroImpl{
 
     public Baby(int mana, int health, boolean active, String type, Player owner) {
         super(mana, health, active, type, owner);
-        super.setPower(Powers.CUTE, 2);
+        super.setPower(createPower(), 2);
     }
-    
+
+    @Override
+    public Powers createPower() {
+        return new Powers("Cute", "Cute");
+    }
 }

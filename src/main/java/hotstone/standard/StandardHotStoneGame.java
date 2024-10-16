@@ -207,7 +207,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
     //we probably need some sort of Player impl
-    Powers powerToUse  = Powers.CUTE; 
+    Powers powerToUse = new Powers("Cute", "Cute"); 
     return Status.OK;
   }
 

@@ -11,7 +11,7 @@ public abstract class HeroImpl implements Hero {
     private boolean active;
     private String type;
     private Player owner;
-    private HashMap<Powers, Integer> powers;
+    private HashMap<String, Integer> powers;
 
     public HeroImpl(int mana, int health, boolean active, String type, Player owner) {
         this.mana = mana;
@@ -19,8 +19,10 @@ public abstract class HeroImpl implements Hero {
         this.active = active;
         this.type = type;
         this.owner = owner;
-        powers = new HashMap<Powers, Integer>();
+        powers = new HashMap<String, Integer>();
     }
+
+    protected abstract Powers createPower();
 
     /**
      * Get the amount of mana this hero has available
@@ -85,10 +87,10 @@ public abstract class HeroImpl implements Hero {
     }
 
     public void setPower(Powers power, int manaCost){
-        powers.put(power, manaCost);
+        powers.put(power.getName(), manaCost);
     }
 
-    public int getPower(Powers power){
+    public int getPower(String power){
         return powers.get(power);
     }
 }
