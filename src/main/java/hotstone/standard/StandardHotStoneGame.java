@@ -106,10 +106,14 @@ public class StandardHotStoneGame implements Game {
     //Per Round, there are 2 "turns"
     while(getWinner() == null) { 
       //Game Cycle
+
+      //First player goes
       Player playerInTurn = getPlayerInTurn();
-      Hero heroInTurn = getHero(playerInTurn);
+      HeroImpl heroInTurn = (HeroImpl) getHero(playerInTurn);
+      currentTurn++; 
+      //Second player goes
 
-
+      //Round ends, mana resets
       endTurn();
     }
 
@@ -180,7 +184,10 @@ public class StandardHotStoneGame implements Game {
   public void endTurn() {
     currentTurn++; 
 
-    //TODO: Invoke the gameManaCollector to set each player's mana
+    findusHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
+    pedderHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
+
+
   }
 
   @Override
