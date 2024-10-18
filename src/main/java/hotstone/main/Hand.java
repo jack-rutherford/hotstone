@@ -9,17 +9,25 @@ import hotstone.main.Deck.CardNotFoundException;
  * they have. 
  */
 public class Hand  {
-    private ArrayList<Card> hand;
+    private ArrayList<Card> cards;
 
     public Hand(){
-        hand = new ArrayList<>();
+        cards = new ArrayList<>();
     }
 
     /**
      * @return size of hand 
      */
     public int size(){
-        return hand.size();
+        return cards.size();
+    }
+
+    /**
+     * 
+     * @param card
+     */
+    public Iterable<? extends Card> getCards(){
+        return new ArrayList<>(cards);
     }
 
     /**
@@ -45,17 +53,17 @@ public class Hand  {
      * Adds card.
      */
     public void addCard(Card card){
-        hand.add(card);
+        cards.add(card);
     }
 
     /*
      * Checks for a card for a given index.
      */
     public Card peekCard(int cardIndex) throws CardNotFoundException{
-        if( cardIndex <0 || cardIndex >hand.size()-1){
+        if( cardIndex <0 || cardIndex >cards.size()-1){
             throw new CardNotFoundException();
         }
-        return hand.get(cardIndex);
+        return cards.get(cardIndex);
     }
 
     /**
@@ -64,9 +72,9 @@ public class Hand  {
      */
     public Card takeCard(int cardIndex)throws CardNotFoundException{
         Card played = null;
-        if (cardIndex < hand.size() &&  hand.size() != 0){ //Forces only valid card draws.  
-            played = hand.get(cardIndex);
-            hand.remove(cardIndex);
+        if (cardIndex < cards.size() &&  cards.size() != 0){ //Forces only valid card draws.  
+            played = cards.get(cardIndex);
+            cards.remove(cardIndex);
         }
         else{ //Card index does not exists.
             throw new CardNotFoundException();

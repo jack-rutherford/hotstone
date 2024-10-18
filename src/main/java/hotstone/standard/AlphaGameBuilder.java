@@ -7,6 +7,7 @@ import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
 import hotstone.main.Deck;
 import hotstone.main.Hand;
+import hotstone.main.SpanishDeck;
 import hotstone.main.herotypes.Baby;
 
 public class AlphaGameBuilder implements GameBuilder {
@@ -32,8 +33,8 @@ public class AlphaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Deck getStartDeck() { 
-        return new SpanishDeck(); 
+    public Deck getStartDeck(Player player) { 
+        return new SpanishDeck(player); 
     }
 
     @Override

@@ -2,78 +2,76 @@ package hotstone.standard.AlphaStoneTests;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import hotstone.framework.Card;
+import hotstone.main.CardImp;
 import hotstone.main.Deck.CardNotFoundException;
 import hotstone.main.Hand;
-import hotstone.main.SpanishDeck;
 
 public class TestHand {
     private Hand hand;
-    private SpanishDeck spanishDeck;
-    /** Makes a hand 
+
+    /**
+     * Makes a hand
      * 
      */
     @BeforeEach
-    public void makeHand(){
-        deckObj = new Deck();
-        hand = new Hand(deckObj);
-        handLength = 0;
+    public void makeHand() {
+        hand = new Hand();
     }
 
     @Test
     public void testEmptyHandSize() {
         assertThat(hand.size(), is(0));
     }
-    
 
-    @Test
-    public void testFullHandSize() throws CardNotFoundException{
-        while(spanishDeck.size()>0){
-            hand.addCard(spanishDeck.draw());
-        }
-        assertThat(hand.size(),is(7));
+    public CardImp emptyCard() {
+        return new CardImp("", 0, 0, 0, null);
     }
 
     @Test
-    public void testCanAddCard()throws CardNotFoundException{
-        hand.addCard(spanishDeck.draw());
-        assertCard(hand.peekCard(0), "Uno",1,1,1);
+    public void testSizeWithCards() throws CardNotFoundException {
+        hand.addCard(emptyCard());
+        hand.addCard(emptyCard());
+        hand.addCard(emptyCard());
+        hand.addCard(emptyCard());
+        assertThat(hand.size(), is(4));
     }
 
     @Test
-    public void testForExceptionForBadIndex()throws CardNotFoundException{
-        hand.addCard(spanishDeck.draw());
+    public void testCanAddCard() throws CardNotFoundException {
+        Card newCard = emptyCard();
+        hand.addCard(newCard);
+        Card otherCard = emptyCard();
+        hand.addCard(otherCard);
+        assertThat(hand.peekCard(0), is(newCard));
+        assertThat(hand.peekCard(1), is(otherCard));
+    }
+
+    @Test
+    public void testForExceptionForBadIndex() throws CardNotFoundException {
+        hand.addCard(emptyCard());
         assertThrows(CardNotFoundException.class, () -> {
             hand.peekCard(5);
         });
     }
 
-
     @Test
-    public void testCanTakeCard()throws CardNotFoundException{
-        hand.addCard(spanishDeck.draw());
-        assertCard(hand.takeCard(0), "Uno",1,1,1);
+    public void testCanTakeCard() throws CardNotFoundException {
+        Card newCard = emptyCard();
+        hand.addCard(newCard);
+        assertThat(hand.takeCard(0), is(newCard));
         assertThat(hand.size(), is(0));
     }
 
     @Test
-    public void testTakeCardExceptionForBadIndex() throws CardNotFoundException{
-        hand.addCard(spanishDeck.draw());
+    public void testTakeCardExceptionForBadIndex() throws CardNotFoundException {
+        hand.addCard(emptyCard());
         assertThrows(CardNotFoundException.class, () -> {
             hand.takeCard(5);
         });
-    }
-
-    void assertCard(Card card, String name, int mana, int attack, int health) {
-        assertThat(card.getName(), is(name));
-        assertThat(card.getManaCost(), is(mana));
-        assertThat(card.getAttack(), is(attack));
-        assertThat(card.getHealth(), is(health));
     }
 }

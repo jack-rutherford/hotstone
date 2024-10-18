@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="hotstone.standard.AlphaStoneTests.TestAlphaStone" tests="2" skipped="0" failures="0" errors="0" timestamp="2024-10-11T15:39:15" hostname="CSTHINKPAD60" time="0.015">
-  <properties/>
-  <testcase name="shouldDefinetelyBeRemoved()" classname="hotstone.standard.AlphaStoneTests.TestAlphaStone" time="0.012"/>
-  <testcase name="shouldHaveUnoDosTresCardsInitially()" classname="hotstone.standard.AlphaStoneTests.TestAlphaStone" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

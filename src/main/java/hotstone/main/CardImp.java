@@ -17,11 +17,12 @@ public class CardImp implements Card{
     private boolean isAlive;
     private Player player;
 
-    public CardImp(String name,int manaCost, int attack, int health){
+    public CardImp(String name,int manaCost, int attack, int health,Player player){
         this.name = name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health;
+        this.player = player;
         isActive = false;
         isAlive = true; 
     }
@@ -46,7 +47,6 @@ public class CardImp implements Card{
     public int getManaCost() {
         return manaCost;
     }
-
 
     /** Get the value of the attack of this
    * card.
@@ -78,7 +78,6 @@ public class CardImp implements Card{
     public boolean isActive() {
         return isActive;
     }
-
 
     /** Get the owner of this card
    *

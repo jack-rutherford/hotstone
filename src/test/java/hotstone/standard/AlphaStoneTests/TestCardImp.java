@@ -17,13 +17,13 @@ import hotstone.framework.Game;
 
 public class TestCardImp {
     private CardImp card;
-
+    private Player player;
     /** Makes a card to be tested on.
      * 
      */
     @BeforeEach
     public void makeCard(){
-        card = new CardImp("Uno", 1, 1, 1);
+        card = new CardImp("Uno", 1, 1, 1,player);
     }
 
     

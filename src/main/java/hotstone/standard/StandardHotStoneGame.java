@@ -25,18 +25,10 @@ package hotstone.standard;
 
 import java.util.HashMap;
 
-import hotstone.framework.Card;
-import hotstone.framework.ElixirCollector;
-import hotstone.framework.Game;
-import hotstone.framework.GameBuilder;
-import hotstone.framework.Hero;
-import hotstone.framework.Player;
-import hotstone.framework.Status;
-import hotstone.framework.elixircollector;
-import hotstone.main.Hand;
-import hotstone.main.Powers;
-import hotstone.main.herotypes.Baby;
+import hotstone.framework.*;
+import hotstone.main.herotypes.*;
 import hotstone.observer.GameObserver;
+import hotstone.main.*;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -67,11 +59,12 @@ public class StandardHotStoneGame implements Game {
 
   int currentTurn = 0; 
   //If done well, the changes between alpha, beta, etc should be possible just by changing these fields
-  elixircollector gameElixircollector = new AlphaElixirCollector(); 
+  ElixirCollector gameElixircollector = new AlphaElixirCollector(); 
   HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
   HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
   record PlayerInfo(HeroImpl hero, Hand hand) {}; 
-  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();  
+  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>(); 
+  WinChecker gameWinChecker = new AlphaWinChecker();
 
   public StandardHotStoneGame() {
     // Construct player_to_info
@@ -117,7 +110,7 @@ public class StandardHotStoneGame implements Game {
    * Todo: Hand is not type Iterable<? extends Card>
    */
   public Iterable<? extends Card> getHand(Player who) {
-    return player_to_info.get(who).hand();
+    return player_to_info.get(who).hand().getCards();
   }
 
   @Override

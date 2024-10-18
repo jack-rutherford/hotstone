@@ -14,7 +14,7 @@ public interface GameBuilder {
 
     public Hand getStartHand(); 
 
-    public Deck getStartDeck(); 
+    public Deck getStartDeck(Player player); 
 
     public WinChecker getWinChecker(); 
 
