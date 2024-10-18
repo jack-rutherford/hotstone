@@ -32,6 +32,8 @@ package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.main.Deck.CardNotFoundException;
+import hotstone.standard.AlphaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
 
 import org.junit.jupiter.api.*;
@@ -52,10 +54,14 @@ import hotstone.framework.Game;
 public class TestAlphaStone {
   private Game game;
 
-  /** Fixture for AlphaStone testing. */
+  /**
+   * Fixture for AlphaStone testing.
+   * 
+   * @throws Exception
+   */
   @BeforeEach
-  public void setUp() {
-    game = new StandardHotStoneGame();
+  public void setUp() throws Exception {
+    game = new StandardHotStoneGame(new AlphaGameBuilder());
   }
 
   // The HotStone specs are quite insisting on how

@@ -5,6 +5,7 @@ import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
 import hotstone.main.*;
+import hotstone.main.Deck.CardNotFoundException;
 import hotstone.main.herotypes.Baby;
 
 public class AlphaGameBuilder implements GameBuilder {
@@ -21,12 +22,16 @@ public class AlphaGameBuilder implements GameBuilder {
 
     @Override
     public ElixirCollector getGameManaCollector() {
-        return (ElixirCollector) new AlphaElixirCollector();
+        return new AlphaElixirCollector();
     }
 
     @Override
-    public Hand getStartHand() {
-        return null;
+    public Hand getStartHand(Deck deck) throws CardNotFoundException{
+        Hand hand = new Hand();
+        hand.addCard(deck.draw());
+        hand.addCard(deck.draw());
+        hand.addCard(deck.draw());
+        return hand;
     }
 
     @Override

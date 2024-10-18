@@ -19,6 +19,7 @@ package hotstone.standard;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.main.*;
+import hotstone.main.Deck.CardNotFoundException;
 import hotstone.observer.GameObserver;
 
 /**
@@ -48,20 +49,8 @@ public class StandardHotStoneGame implements Game {
 
   int currentTurn;
 
-  /*
-   * This can be the only line of code that needs to change between game versions.
-   * AlphaGameBuilder provides all the implementations of interfaces for
-   * AlphaStone
-   */
-  GameBuilder gameBuilder = new AlphaGameBuilder();
-
-  /*
-   * Use GameBuilder to get all the correct impls for whichever version we chose
-   */
-  ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector();
-  WinChecker gameWinChecker = gameBuilder.getWinChecker();
-  HeroImpl findusHero = gameBuilder.getPlayer1Hero();
-  HeroImpl pedderHero = gameBuilder.getPlayer2Hero();
+  ElixirCollector elixirCollector;
+  WinChecker gameWinChecker;
 
   /*
    * This is like a struct
@@ -86,28 +75,23 @@ public class StandardHotStoneGame implements Game {
    */
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();
 
-  public StandardHotStoneGame() {
+  HeroImpl findusHero;
+  HeroImpl pedderHero;
+
+  public StandardHotStoneGame(GameBuilder gameBuilder) throws CardNotFoundException {
+    this.elixirCollector = gameBuilder.getGameManaCollector();
+    this.gameWinChecker = gameBuilder.getWinChecker();
+    this.findusHero = gameBuilder.getPlayer1Hero();
+    this.pedderHero = gameBuilder.getPlayer2Hero();
+
     // Construct player_to_info
+    Deck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
-        new PlayerInfo(findusHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck(Player.FINDUS)));
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck));
+
+    Deck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
-        new PlayerInfo(pedderHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck(Player.PEDDERSEN)));
-    int currentTurn = 0;
-
-    // Per Round, there are 2 "turns"
-    // Prof Anderson said NO to this being here:
-    // while(getWinner() == null) {
-    // //Game Cycle
-
-    // //First player goes
-    // Player playerInTurn = getPlayerInTurn();
-    // HeroImpl heroInTurn = (HeroImpl) getHero(playerInTurn);
-    // currentTurn++;
-    // //Second player goes
-
-    // //Round ends, mana resets
-    // endTurn();
-    // }
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck));
 
   }
 
@@ -175,8 +159,8 @@ public class StandardHotStoneGame implements Game {
   public void endTurn() {
     currentTurn++;
 
-    findusHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
-    pedderHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
+    findusHero.setMana(elixirCollector.setManaForTurn(currentTurn));
+    pedderHero.setMana(elixirCollector.setManaForTurn(currentTurn));
 
   }
 

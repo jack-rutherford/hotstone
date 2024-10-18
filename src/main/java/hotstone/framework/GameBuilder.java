@@ -1,24 +1,22 @@
 package hotstone.framework;
 
 import hotstone.main.Deck;
+import hotstone.main.Deck.CardNotFoundException;
 import hotstone.main.Hand;
 import hotstone.main.HeroImpl;
 
 public interface GameBuilder {
 
-
     public HeroImpl getPlayer1Hero();
-    
-    public HeroImpl getPlayer2Hero(); 
 
-    public ElixirCollector getGameManaCollector(); 
+    public HeroImpl getPlayer2Hero();
 
-    public Hand getStartHand(); 
+    public ElixirCollector getGameManaCollector();
 
-    public Deck getStartDeck(Player player); 
+    public Hand getStartHand(Deck deck) throws CardNotFoundException;
 
-    public WinChecker getWinChecker(); 
+    public Deck getStartDeck(Player player);
 
-
+    public WinChecker getWinChecker();
 
 }
