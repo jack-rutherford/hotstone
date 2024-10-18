@@ -1,7 +1,5 @@
 package hotstone.main;
 
-import java.util.HashMap;
-
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
@@ -11,7 +9,7 @@ public abstract class HeroImpl implements Hero {
     private boolean active;
     private String type;
     private Player owner;
-    private HashMap<Powers, Integer> powers;
+    private Power power;
 
     public HeroImpl(int mana, int health, boolean active, String type, Player owner) {
         this.mana = mana;
@@ -19,8 +17,9 @@ public abstract class HeroImpl implements Hero {
         this.active = active;
         this.type = type;
         this.owner = owner;
-        powers = new HashMap<Powers, Integer>();
     }
+
+    protected abstract Power createPower();
 
     /**
      * Get the amount of mana this hero has available
@@ -84,11 +83,11 @@ public abstract class HeroImpl implements Hero {
         return owner;
     }
 
-    public void setPower(Powers power, int manaCost){
-        powers.put(power, manaCost);
+    public void setPower(Power power){
+        this.power = power;
     }
 
-    public int getPower(Powers power){
-        return powers.get(power);
+    public Power getPower(){
+        return power;
     }
 }

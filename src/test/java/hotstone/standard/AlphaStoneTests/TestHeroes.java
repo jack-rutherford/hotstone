@@ -6,7 +6,6 @@ import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import hotstone.framework.Player;
-import hotstone.main.Powers;
 import hotstone.main.herotypes.Baby;
 
 public class TestHeroes {
@@ -67,7 +66,9 @@ public class TestHeroes {
 
     @Test
     public void testSetAndGetPower() {
-        baby.setPower(Powers.CUTE, 2);
-        assertThat(baby.getPower(Powers.CUTE), is(2));
+        // baby.setPower(baby.createPower(), 2);
+        assertThat(baby.getPower().getName(), is("Cute"));
+        assertThat(baby.getPower().getDescription(), is("Cute"));
+        assertThat(baby.getPower().getCost(), is(2));
     }
 }

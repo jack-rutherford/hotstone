@@ -12,25 +12,17 @@
  *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
- *
  */
-
- /*
-  * 
-
-  */
-
 
 package hotstone.standard;
 
 import java.util.HashMap;
-
 import hotstone.framework.*;
-import hotstone.main.herotypes.*;
-import hotstone.observer.GameObserver;
 import hotstone.main.*;
+import hotstone.observer.GameObserver;
 
-/** This is the 'temporary test stub' in TDD
+/**
+ * This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
  *
@@ -52,35 +44,81 @@ import hotstone.main.*;
  * why it is not called 'AlphaGame'.
  */
 
-
-
- 
 public class StandardHotStoneGame implements Game {
 
-  int currentTurn = 0; 
-  //If done well, the changes between alpha, beta, etc should be possible just by changing these fields
-  ElixirCollector gameElixircollector = new AlphaElixirCollector(); 
-  HeroImpl findusBaby = new Baby(3, 10, false, "type", Player.FINDUS); 
-  HeroImpl pedderBaby = new Baby(3, 10, false, "type", Player.PEDDERSEN); 
-  record PlayerInfo(HeroImpl hero, Hand hand) {}; 
-  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>(); 
-  WinChecker gameWinChecker = new AlphaWinChecker();
+  int currentTurn;
+
+  /*
+   * This can be the only line of code that needs to change between game versions.
+   * AlphaGameBuilder provides all the implementations of interfaces for
+   * AlphaStone
+   */
+  GameBuilder gameBuilder = new AlphaGameBuilder();
+
+  /*
+   * Use GameBuilder to get all the correct impls for whichever version we chose
+   */
+  ElixirCollector gameElixircollector = gameBuilder.getGameManaCollector();
+  WinChecker gameWinChecker = gameBuilder.getWinChecker();
+  HeroImpl findusHero = gameBuilder.getPlayer1Hero();
+  HeroImpl pedderHero = gameBuilder.getPlayer2Hero();
+
+  /*
+   * This is like a struct
+   * PlayerInfo :
+   * {
+   * Hero hero,
+   * Hand hand,
+   * Deck deck
+   * 
+   * }
+   */
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck) {
+  };
+
+  // Player to info
+  /*
+   * {
+   * Findus : {findus's info struct}
+   * Peddersen : {peddersen's info struct}
+   * }
+   * 
+   */
+  HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();
 
   public StandardHotStoneGame() {
     // Construct player_to_info
-    player_to_info.put(Player.FINDUS, new PlayerInfo(findusBaby, new Hand()));
-    player_to_info.put(Player.PEDDERSEN, new PlayerInfo(pedderBaby, new Hand()));
-}
+    player_to_info.put(Player.FINDUS,
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck(Player.FINDUS)));
+    player_to_info.put(Player.PEDDERSEN,
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(), gameBuilder.getStartDeck(Player.PEDDERSEN)));
+    int currentTurn = 0;
 
+    // Per Round, there are 2 "turns"
+    // Prof Anderson said NO to this being here:
+    // while(getWinner() == null) {
+    // //Game Cycle
+
+    // //First player goes
+    // Player playerInTurn = getPlayerInTurn();
+    // HeroImpl heroInTurn = (HeroImpl) getHero(playerInTurn);
+    // currentTurn++;
+    // //Second player goes
+
+    // //Round ends, mana resets
+    // endTurn();
+    // }
+
+  }
 
   @Override
   public Player getPlayerInTurn() {
-    return Player.values()[currentTurn % 2]; //Java is disgusting 
+    return Player.values()[currentTurn % 2]; // Java is disgusting
   }
 
   @Override
   public Hero getHero(Player who) {
-    return player_to_info.get(who).hero(); 
+    return player_to_info.get(who).hero();
   }
 
   @Override
@@ -90,7 +128,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getTurnNumber() {
-    //basic getter
+    // basic getter
     return currentTurn;
   }
 
@@ -135,13 +173,18 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
-    currentTurn++; 
+    currentTurn++;
 
-    //TODO: Invoke the gameManaCollector to set each player's mana
+    findusHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
+    pedderHero.setMana(gameElixircollector.setManaForTurn(currentTurn));
+
   }
 
   @Override
   public Status playCard(Player who, Card card) {
+
+    // Moves a card from a player's hand to their field
+
     return null;
   }
 
@@ -157,8 +200,10 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    //we probably need some sort of Player impl
-    Powers powerToUse  = Powers.CUTE; 
+    // we probably need some sort of Player impl
+    HeroImpl playerHero = player_to_info.get(who).hero();
+
+    Power powerToUse = playerHero.getPower();
     return Status.OK;
   }
 

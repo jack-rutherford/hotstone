@@ -2,13 +2,18 @@ package hotstone.main.herotypes;
 
 import hotstone.framework.Player;
 import hotstone.main.HeroImpl;
-import hotstone.main.Powers;
+import hotstone.main.Power;
 
 public class Baby extends HeroImpl{
 
     public Baby(int mana, int health, boolean active, String type, Player owner) {
         super(mana, health, active, type, owner);
-        super.setPower(Powers.CUTE, 2);
+        Power cute = createPower();
+        super.setPower(cute);
     }
-    
+
+    @Override
+    public Power createPower() {
+        return new Power("Cute", "Cute", 2);
+    }
 }
