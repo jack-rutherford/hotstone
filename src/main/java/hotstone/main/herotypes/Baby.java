@@ -1,8 +1,8 @@
 package hotstone.main.herotypes;
 
 import hotstone.framework.Player;
-import hotstone.main.HeroImpl;
-import hotstone.main.Power;
+import hotstone.standard.HeroImpl;
+import hotstone.standard.Power;
 
 public class Baby extends HeroImpl{
 

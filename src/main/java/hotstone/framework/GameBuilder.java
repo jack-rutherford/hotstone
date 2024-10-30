@@ -1,9 +1,8 @@
 package hotstone.framework;
 
-import hotstone.main.Deck;
-import hotstone.main.Deck.CardNotFoundException;
-import hotstone.main.Hand;
-import hotstone.main.HeroImpl;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.standard.Hand;
+import hotstone.standard.HeroImpl;
 
 public interface GameBuilder {
 

@@ -15,7 +15,7 @@
  *
  */
 
-package hotstone.main;
+package hotstone.standard;
 
 import hotstone.figuretestcase.doubles.FakeObjectGame;
 import hotstone.framework.Game;

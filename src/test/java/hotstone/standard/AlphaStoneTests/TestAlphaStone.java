@@ -32,8 +32,8 @@ package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
-import hotstone.main.Deck.CardNotFoundException;
-import hotstone.standard.AlphaGameBuilder;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.main.alphaImp.AlphaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
 
 import org.junit.jupiter.api.*;

@@ -2,6 +2,7 @@ package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.*;
 import hotstone.main.*;
+import hotstone.standard.CardImp;
 
 import org.junit.jupiter.api.*;
 

@@ -2,11 +2,11 @@ package hotstone.standard.DeltaStoneTests;
 
 
 import hotstone.framework.Card;
+import hotstone.framework.Deck;
 import hotstone.framework.Player;
-import hotstone.main.Deck;
-import hotstone.main.DishDeck;
-import hotstone.main.SpanishDeck;
-import hotstone.main.Deck.CardNotFoundException;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.main.alphaImp.SpanishDeck;
+import hotstone.main.danishImp.DishDeck;
 
 import org.junit.jupiter.api.*;
 

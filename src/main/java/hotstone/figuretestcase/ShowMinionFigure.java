@@ -19,7 +19,6 @@ package hotstone.figuretestcase;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
-
 import hotstone.standard.GameConstants;
 import hotstone.view.figure.MinionFigure;
 

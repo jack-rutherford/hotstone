@@ -1,9 +1,11 @@
-package hotstone.main;
+package hotstone.main.alphaImp;
 
 import java.util.Stack;
 
 import hotstone.framework.Card;
+import hotstone.framework.Deck;
 import hotstone.framework.Player;
+import hotstone.standard.CardImp;
 
 public class SpanishDeck implements Deck {
     Stack<Card> cards;

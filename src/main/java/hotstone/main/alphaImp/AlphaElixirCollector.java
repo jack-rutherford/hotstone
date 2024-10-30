@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.main.alphaImp;
 
 import hotstone.framework.ElixirCollector;
 

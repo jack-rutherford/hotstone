@@ -1,4 +1,4 @@
-package hotstone.main;
+package hotstone.standard;
 
 /** Enum representing the two players in the game. */
 

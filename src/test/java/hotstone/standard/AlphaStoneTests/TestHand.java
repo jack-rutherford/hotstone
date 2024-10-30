@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import hotstone.framework.Card;
-import hotstone.main.CardImp;
-import hotstone.main.Deck.CardNotFoundException;
-import hotstone.main.Hand;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.standard.CardImp;
+import hotstone.standard.Hand;
 
 public class TestHand {
     private Hand hand;

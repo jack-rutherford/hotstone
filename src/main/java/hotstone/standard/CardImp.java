@@ -1,4 +1,4 @@
-package hotstone.main;
+package hotstone.standard;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;

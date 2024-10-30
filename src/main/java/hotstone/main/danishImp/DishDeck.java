@@ -1,9 +1,12 @@
-package hotstone.main;
+package hotstone.main.danishImp;
 
 import java.util.Stack;
 
 import hotstone.framework.Card;
+import hotstone.framework.Deck;
 import hotstone.framework.Player;
+import hotstone.standard.CardImp;
+
 import java.util.Random;
 
 public class DishDeck implements Deck{

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.WinChecker;
-import hotstone.main.HeroImpl;
+import hotstone.main.alphaImp.AlphaGameBuilder;
 import hotstone.standard.*;
 
 public class TestGame {

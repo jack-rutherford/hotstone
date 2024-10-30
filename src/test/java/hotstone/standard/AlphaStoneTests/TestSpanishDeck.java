@@ -4,10 +4,10 @@
 
 package hotstone.standard.AlphaStoneTests;
 import hotstone.framework.Card;
+import hotstone.framework.Deck;
 import hotstone.framework.Player;
-import hotstone.main.Deck;
-import hotstone.main.SpanishDeck;
-import hotstone.main.Deck.CardNotFoundException;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.main.alphaImp.SpanishDeck;
 
 import org.junit.jupiter.api.*;
 

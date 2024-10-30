@@ -1,8 +1,8 @@
-package hotstone.main;
+package hotstone.standard;
 import java.util.ArrayList;
 
 import hotstone.framework.Card;
-import hotstone.main.Deck.CardNotFoundException;
+import hotstone.framework.Deck.CardNotFoundException;
 
 /**
  * This class represents the players current hand of cards that 

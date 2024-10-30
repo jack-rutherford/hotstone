@@ -1,12 +1,15 @@
-package hotstone.standard;
+package hotstone.main.alphaImp;
 
+import hotstone.framework.Deck;
 import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
+import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.main.*;
-import hotstone.main.Deck.CardNotFoundException;
 import hotstone.main.herotypes.Baby;
+import hotstone.standard.Hand;
+import hotstone.standard.HeroImpl;
 
 public class AlphaGameBuilder implements GameBuilder {
 
