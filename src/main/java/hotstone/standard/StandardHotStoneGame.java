@@ -182,7 +182,11 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    return null;
+    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1];
+    HeroImpl heroBeingAttacked = player_to_info.get(playerBeingAttacked).hero();
+    int attackingCardDamage = attackingCard.getAttack();
+    heroBeingAttacked.setHealth(heroBeingAttacked.getHealth() - attackingCardDamage);
+    return Status.OK;
   }
 
   @Override
