@@ -119,11 +119,13 @@ public class StandardHotStoneGame implements Game {
   @Override
   public int getDeckSize(Player who) {
 
+    // TODO: fill in as part of alpha
     return 0;
   }
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
+    // TODO: fill in as part of alpha
     return null;
   }
 
@@ -137,21 +139,25 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getHandSize(Player who) {
+    // TODO: fill in as part of alpha
     return 3;
   } // FAKE-IT
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
+    // TODO: fill in as part of alpha
     return null;
   }
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
+    // TODO: fill in as part of alpha
     return null;
   }
 
   @Override
   public int getFieldSize(Player who) {
+    // TODO: fill in as part of alpha
     return 0;
   }
 
@@ -167,6 +173,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status playCard(Player who, Card card) {
 
+    // TODO: fill in as part of alpha
     // Moves a card from a player's hand to their field
 
     return null;
@@ -174,11 +181,13 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
+    // TODO: fill in as part of alpha
     return null;
   }
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
+    // TODO: fill in as part of alpha
     return null;
   }
 
@@ -187,7 +196,10 @@ public class StandardHotStoneGame implements Game {
     // we probably need some sort of Player impl
     HeroImpl playerHero = player_to_info.get(who).hero();
 
+    // this will get more interesting in GammaStone
     Power powerToUse = playerHero.getPower();
+
+    // doesn't this need to use the mana and mark the hero as no longer active?
     return Status.OK;
   }
 

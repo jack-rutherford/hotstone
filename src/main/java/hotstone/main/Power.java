@@ -1,5 +1,6 @@
 package hotstone.main;
 
+// this comment.. wat?
 /** Enum representing the two players in the game. */
 
 public class Power {

@@ -11,6 +11,7 @@ import hotstone.main.CardImp;
 import hotstone.main.Deck.CardNotFoundException;
 import hotstone.main.Hand;
 
+// nice tests for Hand!
 public class TestHand {
     private Hand hand;
 

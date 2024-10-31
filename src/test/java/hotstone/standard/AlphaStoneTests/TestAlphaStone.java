@@ -83,12 +83,14 @@ public class TestAlphaStone {
 
     // Given card 0 in the hand
     Card card = game.getCardInHand(Player.FINDUS, 0);
+    // finish implementing this?
     // Then is it Tres
     // ENABLE TO START TDD'ing
     // assertThat(card.getName(), is(GameConstants.TRES_CARD));
   }
 
   /**
+   * // remove this?
    * REMOVE ME. Not a test of HotStone, just an example of the
    * matchers that the hamcrest library has...
    */

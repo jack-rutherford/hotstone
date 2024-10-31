@@ -22,6 +22,7 @@ public class TestGame {
 
     @Test
     public void testEndTurnIncrementsTurn() {
+        // this is a new Game, right? So we know it should be turn 1
         int turnBefore = game.getTurnNumber();
         game.endTurn();
         assertEquals(game.getTurnNumber(), turnBefore + 1);
