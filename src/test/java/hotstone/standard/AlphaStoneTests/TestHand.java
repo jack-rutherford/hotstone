@@ -74,4 +74,14 @@ public class TestHand {
             hand.takeCard(5);
         });
     }
+
+
+    @Test 
+    public void testCardFound(){
+        
+    }
+
+    @Test void testCardNotFound(){
+        
+    }
 }

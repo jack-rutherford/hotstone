@@ -62,4 +62,14 @@ public class Hand  {
         }
         return played; 
     }
+
+    
+    public int findCard(Card card){
+        for(int i =0;i <cards.size(); i++){
+            if(card == cards.get(i)){
+                return i;
+            }
+        }
+        return -1; 
+    }
 }
