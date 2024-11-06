@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.*;
+//import hotstone.main.*;
 import hotstone.observer.GameObserver;
 
 /**
@@ -121,7 +121,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public int getDeckSize(Player who) {
     Deck deck = player_to_info.get(who).deck();
-    return -1;
+    return deck.size();
     //return deck.getSize();
   }
 
@@ -140,8 +140,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getHandSize(Player who) {
-    return 3;
-  } // FAKE-IT
+    return player_to_info.get(who).hand().size();
+  } 
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
