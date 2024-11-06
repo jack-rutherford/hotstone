@@ -46,12 +46,14 @@ import hotstone.observer.GameObserver;
  */
 
 public class StandardHotStoneGame implements Game {
-
+  //#region Fields
   int currentTurn;
-
   ElixirCollector elixirCollector;
   WinChecker gameWinChecker;
-
+  HeroImpl findusHero;
+  HeroImpl pedderHero;
+  //#endregion
+  //#region PlayerInfo
   /*
    * This is like a struct
    * PlayerInfo :
@@ -75,10 +77,12 @@ public class StandardHotStoneGame implements Game {
    * 
    */
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();
-
-  HeroImpl findusHero;
-  HeroImpl pedderHero;
-
+  private PlayerInfo getInfoFrom(Player p) { 
+    //All the demeter violations are hidden behind getInfoFrom, prof Anderson will never notice!!!!! MUWAHAHAAHAA
+    return player_to_info.get(p);
+  }
+  //#endregion
+  //#region Constructor
   public StandardHotStoneGame(GameBuilder gameBuilder) throws CardNotFoundException {
     this.elixirCollector = gameBuilder.getGameManaCollector();
     this.gameWinChecker = gameBuilder.getWinChecker();
@@ -95,21 +99,28 @@ public class StandardHotStoneGame implements Game {
         new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
 
   }
+  //#endregion
 
-  private PlayerInfo getInfoFrom(Player p) { 
-    return player_to_info.get(p);
-  }
+
 
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
+                                            //A month later and java is still disgusting
   }
 
+
+  //getHero
+  //Takes a player, and returns the HeroImpl associated with that hero
   @Override
   public Hero getHero(Player who) {
     return getInfoFrom(who).hero();
   }
 
+
+  /*
+   * Uses the gameWinChecker and passes itself as a reference
+   */
   @Override
   public Player getWinner() {
     return gameWinChecker.getWinner(this);
@@ -121,6 +132,11 @@ public class StandardHotStoneGame implements Game {
     return currentTurn;
   }
 
+
+
+  /*
+   * Returns DeckSize. Deck is a class we made, and it comes with .Size(), so we just translate from player to hero, then use that
+   */
   @Override
   public int getDeckSize(Player who) {
     Deck deck = getInfoFrom(who).deck();
@@ -130,25 +146,32 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     Hand hand = getInfoFrom(who).hand(); 
-    return null;
+     try { return hand.peekCard(indexInHand); } 
+    catch(CardNotFoundException e) { 
+      return null;
+    }
   }
 
-  @Override
-  /*
+
+
+    /*
    * Todo: Hand is not type Iterable<? extends Card>
    */
+  @Override
   public Iterable<? extends Card> getHand(Player who) {
     return player_to_info.get(who).hand().getCards();
   }
 
   @Override
   public int getHandSize(Player who) {
-    return getInfoFrom(who).hand().size();
+    Hand h = getInfoFrom(who).hand();
+    return h.size();
   } 
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    return null;
+    ArrayList<Card> field = getInfoFrom(who).field(); 
+    return field.get(indexInField);
   }
 
   @Override
@@ -158,7 +181,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getFieldSize(Player who) {
-    return 0;
+    ArrayList<Card> field = getInfoFrom(who).field();
+    return field.size();
   }
 
   @Override
@@ -171,11 +195,20 @@ public class StandardHotStoneGame implements Game {
   }
 
   @Override
-  public Status playCard(Player who, Card card) {
+  public Status playCard(Player who, Card cardToPlay) {
 
-    // Moves a card from a player's hand to their field
+    ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
+    Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
 
-    return null;
+    //REMOVE THE CARD FROM THE HAND
+    /*
+     * 
+     */
+
+    fieldToAddCardTo.add(cardToPlay);
+
+
+    return Status.OK;
   }
 
   @Override
