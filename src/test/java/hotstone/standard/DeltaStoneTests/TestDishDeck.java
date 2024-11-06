@@ -5,7 +5,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Deck;
 import hotstone.framework.Player;
 import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.danishImp.DishDeck;
+import hotstone.main.deltaImp.DishDeck;
 
 import org.junit.jupiter.api.*;
 

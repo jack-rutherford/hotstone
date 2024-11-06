@@ -1,4 +1,4 @@
-package hotstone.main.danishImp;
+package hotstone.main.deltaImp;
 
 import hotstone.framework.ElixirCollector;
 

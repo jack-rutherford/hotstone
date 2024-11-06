@@ -204,4 +204,19 @@ public class StandardHotStoneGame implements Game {
   @Override
   public void addObserver(GameObserver observer) {
   }
+
+
+  
+    /**
+     * Draws cards for the user, if it is turn one they get  
+     * three cards. 
+          * @throws CardNotFoundException 
+          */
+         public void draw() throws CardNotFoundException{
+          Card topCard = null;
+          if(getInfoFrom(getPlayerInTurn()).deck.size() >0 && currentTurn > 1){ // get top later. 
+            topCard = getInfoFrom(getPlayerInTurn()).deck.draw();
+            getInfoFrom(getPlayerInTurn()).hand.addCard(topCard);
+        }  
+    }   
 }

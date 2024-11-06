@@ -30,25 +30,6 @@ public class Hand  {
         return new ArrayList<>(cards);
     }
 
-    /**
-     * Draws cards for the user, if it is turn one they get  
-     * three cards. 
-     */
-    // public void draw(int turn ){
-    //     // Later get turn from gameController. 
-    //     Card topCard = null;
-    //     if( turn ==1){
-    //         for(int i = 0; i <3; i++){
-    //             topCard =deck.draw();
-    //             hand.addCard(topCard);
-    //         }
-    //     }
-    //     else if(deck.size() >0 && turn > 1){ // get top later. 
-    //         topCard =deck.draw();
-    //         hand.addCard(topCard);
-    //     }  
-    // }   
-
     /*
      * Adds card.
      */
