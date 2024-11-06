@@ -99,7 +99,7 @@ public class StandardHotStoneGame implements Game {
         new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
 
   }
-
+  //#endregion
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
@@ -193,12 +193,14 @@ public class StandardHotStoneGame implements Game {
     ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
     Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
 
-    //REMOVE THE CARD FROM THE HAND
-    /*
-     * 
-     */
+    int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
+    if(indexOfCardInHand == -1) { 
+
+      return Status.NOT_OWNER;
+    }
 
     fieldToAddCardTo.add(cardToPlay);
+    handToRemoveCardFrom.takeCard(indexOfCardInHand);
 
 
     return Status.OK;
