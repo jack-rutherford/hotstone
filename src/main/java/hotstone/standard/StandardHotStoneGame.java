@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.*;
 import hotstone.observer.GameObserver;
 
 /**

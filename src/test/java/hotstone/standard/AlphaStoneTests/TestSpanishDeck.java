@@ -11,16 +11,9 @@ import hotstone.main.alphaImp.SpanishDeck;
 
 import org.junit.jupiter.api.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CancellationException;
-
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import hotstone.framework.Game;
 public class TestSpanishDeck {
     private Deck deck;
     private Player player;
@@ -29,7 +22,7 @@ public class TestSpanishDeck {
      */
     @BeforeEach
     public void makeDeck(){
-        player = player.FINDUS;
+        player = Player.FINDUS;
         deck = new SpanishDeck(player);
         
     }

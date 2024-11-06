@@ -19,12 +19,9 @@ package hotstone.figuretestcase;
 
 import hotstone.framework.Hero;
 
-import hotstone.framework.Player;
-import hotstone.standard.GameConstants;
 import hotstone.view.GfxConstants;
 import hotstone.view.figure.*;
 
-import hotstone.figuretestcase.doubles.StubCard;
 import hotstone.figuretestcase.doubles.StubHero;
 
 import minidraw.framework.DrawingEditor;

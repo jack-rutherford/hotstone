@@ -4,9 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
-import hotstone.framework.WinChecker;
 import hotstone.main.alphaImp.AlphaGameBuilder;
 import hotstone.standard.*;
 

@@ -6,7 +6,6 @@ import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
 import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.*;
 import hotstone.main.herotypes.Baby;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;

@@ -17,18 +17,10 @@
 
 package hotstone.figuretestcase;
 
-import hotstone.figuretestcase.doubles.StubCard;
-import hotstone.framework.Player;
-import hotstone.view.figure.CardFigure;
 import hotstone.view.message.MessageSystem;
 import minidraw.framework.DrawingEditor;
-import minidraw.framework.Figure;
-import minidraw.framework.Tool;
 import minidraw.standard.MiniDrawApplication;
 import minidraw.standard.NullTool;
-import minidraw.standard.SelectionTool;
-
-import java.awt.*;
 import java.awt.event.MouseEvent;
 
 /** Visual test case for the message system */

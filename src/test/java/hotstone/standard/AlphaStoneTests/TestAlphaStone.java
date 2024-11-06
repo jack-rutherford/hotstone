@@ -32,7 +32,6 @@ package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
-import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.main.alphaImp.AlphaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
 
