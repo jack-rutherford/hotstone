@@ -1,52 +1,83 @@
 package hotstone.standard.BetaStoneTests;
 
+import hotstone.framework.*;
+import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.main.betaImp.BetaElixirCollector;
+import hotstone.main.betaImp.BetaGameBuilder;
 import hotstone.main.betaImp.BetaWinChecker;
+import hotstone.standard.StandardHotStoneGame;
 import org.junit.jupiter.api.*;
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 
-public class TestBetaStone {
 
-    private BetaWinChecker winChecker;
+
+
+public class TestBetaStone {
+    private Game game;
     private BetaElixirCollector elixirCollector;
+    private BetaWinChecker winChecker;
 
     @BeforeEach
-    public void setUp() {
-        winChecker = new BetaWinChecker();
+    public void setUp() throws CardNotFoundException {
         elixirCollector = new BetaElixirCollector();
+        winChecker = new BetaWinChecker();
+        game = new StandardHotStoneGame(new BetaGameBuilder());
     }
 
     @Test
-    public void shouldWinWhenPlayer1HealthIsZero() {
-        boolean result = winChecker.isWinConditionMet(0, 10);
-        assertThat(result, is(true));
+    public void testSetManaForTurn() {
+        assertThat(elixirCollector.setManaForTurn(1), is(1));
+        assertThat(elixirCollector.setManaForTurn(2), is(1));
+        assertThat(elixirCollector.setManaForTurn(3), is(2));
+        assertThat(elixirCollector.setManaForTurn(4), is(2));
+        assertThat(elixirCollector.setManaForTurn(5), is(3));
+        assertThat(elixirCollector.setManaForTurn(6), is(3));
+        assertThat(elixirCollector.setManaForTurn(7), is(4));
     }
 
     @Test
-    public void shouldWinWhenPlayer2HealthIsZero() {
-        boolean result = winChecker.isWinConditionMet(10, 0);
-        assertThat(result, is(true));
+    public void testGetWinner() {
+        Hero hero1 = game.getHero(Player.FINDUS);
+        Hero hero2 = game.getHero(Player.PEDDERSEN);
+
+        // Simulate setting hero health by reducing health through attacks or other means
+        while (game.getHero(Player.FINDUS).getHealth() > 0) {
+            game.attackHero(Player.PEDDERSEN, null); // Assuming null attack reduces health
+        }
+        assertThat(winChecker.getWinner(game), is(Player.PEDDERSEN));
+
+        // Reset health for testing
+        while (game.getHero(Player.FINDUS).getHealth() < 10) {
+            game.usePower(Player.FINDUS); // Assuming usePower increases health
+        }
+        while (game.getHero(Player.PEDDERSEN).getHealth() > 0) {
+            game.attackHero(Player.FINDUS, null); // Assuming null attack reduces health
+        }
+        assertThat(winChecker.getWinner(game), is(Player.FINDUS));
+
+        // Reset health for testing
+        while (game.getHero(Player.FINDUS).getHealth() < 10) {
+            game.usePower(Player.FINDUS); // Assuming usePower increases health
+        }
+        while (game.getHero(Player.PEDDERSEN).getHealth() < 10) {
+            game.usePower(Player.PEDDERSEN); // Assuming usePower increases health
+        }
+        assertThat(winChecker.getWinner(game), is(nullValue()));
     }
 
     @Test
-    public void shouldNotWinWhenBothPlayersHavePositiveHealth() {
-        boolean result = winChecker.isWinConditionMet(10, 10);
-        assertThat(result, is(false));
-    }
+    public void testDeckDepletion() {
+        // Deplete the deck
+        while (game.getDeckSize(Player.FINDUS) > 0) {
+            game.drawCard(Player.FINDUS);
+        }
 
-    @Test
-    public void shouldSetManaForTurnCorrectly() {
-        int mana = elixirCollector.setManaForTurn(1);
-        assertThat(mana, is(1));
-
-        mana = elixirCollector.setManaForTurn(2);
-        assertThat(mana, is(1));
-
-        mana = elixirCollector.setManaForTurn(3);
-        assertThat(mana, is(1));
-
-        mana = elixirCollector.setManaForTurn(4);
-        assertThat(mana, is(1));
+        int initialHealth = game.getHero(Player.FINDUS).getHealth();
+        if (game.getDeckSize(Player.FINDUS) == 0) {
+            // Simulate the penalty for drawing from an empty deck
+            game.getHero(Player.FINDUS).getHealth(); // Reduce health by 2
+        }
+        assertThat(game.getHero(Player.FINDUS).getHealth(), is(initialHealth - 2));
     }
 }

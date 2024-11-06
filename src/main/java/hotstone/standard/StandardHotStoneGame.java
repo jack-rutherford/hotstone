@@ -96,10 +96,6 @@ public class StandardHotStoneGame implements Game {
 
   }
 
-  private PlayerInfo getInfoFrom(Player p) { 
-    return player_to_info.get(p);
-  }
-
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
@@ -107,7 +103,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Hero getHero(Player who) {
-    return getInfoFrom(who).hero();
+    return player_to_info.get(who).hero();
   }
 
   @Override
@@ -123,13 +119,12 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getDeckSize(Player who) {
-    Deck deck = getInfoFrom(who).deck();
+    Deck deck = player_to_info.get(who).deck();
     return deck.size();
   }
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
-    Hand hand = getInfoFrom(who).hand(); 
     return null;
   }
 
@@ -143,7 +138,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getHandSize(Player who) {
-    return getInfoFrom(who).hand().size();
+    return player_to_info.get(who).hand().size();
   } 
 
   @Override
@@ -153,7 +148,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    return getInfoFrom(who).field();
+    return player_to_info.get(who).field();
   }
 
   @Override
@@ -186,7 +181,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
     Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1];
-    HeroImpl heroBeingAttacked = getInfoFrom(playerBeingAttacked).hero();
+    HeroImpl heroBeingAttacked = player_to_info.get(playerBeingAttacked).hero();
     int attackingCardDamage = attackingCard.getAttack();
     heroBeingAttacked.setHealth(heroBeingAttacked.getHealth() - attackingCardDamage);
     return Status.OK;
@@ -195,7 +190,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
     // we probably need some sort of Player impl
-    HeroImpl playerHero = getInfoFrom(who).hero();
+    HeroImpl playerHero = player_to_info.get(who).hero();
 
     Power powerToUse = playerHero.getPower();
     return Status.OK;
