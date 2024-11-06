@@ -111,7 +111,7 @@ public class StandardHotStoneGame implements Game {
   //Takes a player, and returns the HeroImpl associated with that hero
   @Override
   public Hero getHero(Player who) {
-    return player_to_info.get(who).hero();
+    return getInfoFrom(who).hero();
   }
 
 
@@ -200,7 +200,10 @@ public class StandardHotStoneGame implements Game {
     }
 
     fieldToAddCardTo.add(cardToPlay);
-    handToRemoveCardFrom.takeCard(indexOfCardInHand);
+
+    try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {
+      ///ignoresd
+    };
 
 
     return Status.OK;
