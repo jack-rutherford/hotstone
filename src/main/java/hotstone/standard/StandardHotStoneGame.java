@@ -121,7 +121,6 @@ public class StandardHotStoneGame implements Game {
   public int getDeckSize(Player who) {
     Deck deck = player_to_info.get(who).deck();
     return deck.size();
-    //return deck.getSize();
   }
 
   @Override
