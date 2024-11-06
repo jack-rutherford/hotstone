@@ -16,6 +16,7 @@
 
 package hotstone.standard;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
@@ -58,11 +59,12 @@ public class StandardHotStoneGame implements Game {
    * {
    * Hero hero,
    * Hand hand,
-   * Deck deck
+   * Deck deck, 
+   * ArrayList<Card> field
    * 
    * }
    */
-  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck) {
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<Card> field) {
   };
 
   // Player to info
@@ -87,11 +89,11 @@ public class StandardHotStoneGame implements Game {
     // Construct player_to_info
     Deck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
-        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck));
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<Card>()));
 
     Deck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
-        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck));
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
 
   }
 
@@ -118,8 +120,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getDeckSize(Player who) {
-
-    return 0;
+    Deck deck = player_to_info.get(who).deck();
+    return -1;
+    //return deck.getSize();
   }
 
   @Override
@@ -147,7 +150,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    return null;
+    return player_to_info.get(who).field();
   }
 
   @Override
@@ -179,7 +182,11 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    return null;
+    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1];
+    HeroImpl heroBeingAttacked = player_to_info.get(playerBeingAttacked).hero();
+    int attackingCardDamage = attackingCard.getAttack();
+    heroBeingAttacked.setHealth(heroBeingAttacked.getHealth() - attackingCardDamage);
+    return Status.OK;
   }
 
   @Override
