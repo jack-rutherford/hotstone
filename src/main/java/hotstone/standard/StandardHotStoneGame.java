@@ -141,7 +141,10 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     Hand hand = getInfoFrom(who).hand(); 
-    return hand.getI(indexInHand);
+     try { return hand.peekCard(indexInHand); } 
+    catch(CardNotFoundException e) { 
+      return null;
+    }
   }
 
   @Override
