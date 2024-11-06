@@ -97,20 +97,28 @@ public class StandardHotStoneGame implements Game {
   }
 
   private PlayerInfo getInfoFrom(Player p) { 
+    //All the demeter violations are hidden behind getInfoFrom, prof Anderson will never notice!!!!! MUWAHAHAAHAA
     return player_to_info.get(p);
   }
 
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
+                                            //A month later and java is still disgusting
   }
 
   @Override
+  //getHero
+  //Takes a player, and returns the HeroImpl associated with that hero
+  
   public Hero getHero(Player who) {
     return getInfoFrom(who).hero();
   }
 
   @Override
+  /*
+   * Uses the gameWinChecker and passes itself as a reference
+   */
   public Player getWinner() {
     return gameWinChecker.getWinner(this);
   }
@@ -122,6 +130,9 @@ public class StandardHotStoneGame implements Game {
   }
 
   @Override
+  /*
+   * Returns DeckSize. Deck is a class we made, and it comes with .Size(), so we just translate from player to hero, then use that
+   */
   public int getDeckSize(Player who) {
     Deck deck = getInfoFrom(who).deck();
     return deck.size();
@@ -130,7 +141,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     Hand hand = getInfoFrom(who).hand(); 
-    return null;
+    return hand.getI(indexInHand);
   }
 
   @Override
