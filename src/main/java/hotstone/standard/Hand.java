@@ -66,7 +66,7 @@ public class Hand  {
     
     public int findCard(Card card){
         for(int i =0;i <cards.size(); i++){
-            if(card == cards.get(i)){
+            if(card.getName().equals(cards.get(i).getName())){
                 return i;
             }
         }

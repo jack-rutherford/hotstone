@@ -8,12 +8,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import hotstone.framework.Card;
 import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.framework.Player;
 import hotstone.standard.CardImp;
 import hotstone.standard.Hand;
 
 public class TestHand {
     private Hand hand;
-
+    private Player player;
     /**
      * Makes a hand
      * 
@@ -78,10 +79,28 @@ public class TestHand {
 
     @Test 
     public void testCardFound(){
-        
+        Card siete = new CardImp("Siete", 3, 2, 4, player);
+        hand.addCard(new CardImp("Siete", 3, 2, 4, player));
+        hand.addCard(new CardImp("Seis", 2, 1, 3, player));
+        hand.addCard(new CardImp("Cinco", 3, 5, 1, player));
+
+        Card Seis = new CardImp("Seis", 2, 1, 3, player);
+        assertThat(hand.findCard(siete), is(0));
+        assertThat(hand.findCard(Seis), is(1));
+
+        Card Cinco = new CardImp("Cinco", 3, 5, 1, player);
+        assertThat(hand.findCard(Cinco), is(2));
+        // cards.push(new CardImp("Cuatro", 2, 3, 1, player));
+        // cards.push(new CardImp("Tres", 3, 3, 3, player));
+        // cards.push(new CardImp("Dos", 2, 2, 2, player));
+        // cards.push(new CardImp("Uno", 1, 1, 1, player));
     }
 
     @Test void testCardNotFound(){
-        
+        hand.addCard(new CardImp("Siete", 3, 2, 4, player));
+        hand.addCard(new CardImp("Seis", 2, 1, 3, player));
+        hand.addCard(new CardImp("Cinco", 3, 5, 1, player));
+        Card uno = new CardImp("Uno", 1, 1, 1, player);
+        assertThat(hand.findCard(uno), is(-1));
     }
 }
