@@ -47,6 +47,8 @@ import hotstone.observer.GameObserver;
 
 public class StandardHotStoneGame implements Game {
   //#region Fields
+
+  //Do not hard-code any of these - instead go to the gamebuilder!
   int currentTurn;
   ElixirCollector elixirCollector;
   WinChecker gameWinChecker;
