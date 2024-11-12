@@ -100,6 +100,8 @@ public class StandardHotStoneGame implements Game {
 
   }
   //#endregion
+  
+  //#region Implementation of game interface
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
@@ -143,7 +145,12 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     Hand hand = getInfoFrom(who).hand(); 
-    return null;
+    Card card; 
+    try { card = hand.peekCard(indexInHand); }  catch (CardNotFoundException e ) { 
+      return null;
+    }
+    return card; 
+
   }
 
 
@@ -235,19 +242,5 @@ public class StandardHotStoneGame implements Game {
   @Override
   public void addObserver(GameObserver observer) {
   }
-
-
-  
-    /**
-     * Draws cards for the user, if it is turn one they get  
-     * three cards. 
-          * @throws CardNotFoundException 
-          */
-         public void draw() throws CardNotFoundException{
-          Card topCard = null;
-          if(getInfoFrom(getPlayerInTurn()).deck.size() >0 && currentTurn > 1){ // get top later. 
-            topCard = getInfoFrom(getPlayerInTurn()).deck.draw();
-            getInfoFrom(getPlayerInTurn()).hand.addCard(topCard);
-        }  
-    }   
 }
+//#endregion
