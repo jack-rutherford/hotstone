@@ -1,15 +1,16 @@
 package hotstone.main.gammaImp;
 
 import hotstone.framework.Deck;
+import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
-import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.main.alphaImp.AlphaElixirCollector;
 import hotstone.main.alphaImp.AlphaWinChecker;
 import hotstone.main.alphaImp.SpanishDeck;
-import hotstone.main.herotypes.Baby;
+import hotstone.main.herotypes.DanishChef;
+import hotstone.main.herotypes.ThaiChef;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
 
