@@ -1,6 +1,5 @@
 package hotstone.framework;
 
-import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
 
@@ -12,7 +11,7 @@ public interface GameBuilder {
 
     public ElixirCollector getGameManaCollector();
 
-    public Hand getStartHand(Deck deck) throws CardNotFoundException;
+    public Hand getStartHand(Deck deck);
 
     public Deck getStartDeck(Player player);
 

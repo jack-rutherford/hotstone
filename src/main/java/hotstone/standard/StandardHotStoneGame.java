@@ -48,6 +48,8 @@ import java.util.Random;
 
 public class StandardHotStoneGame implements Game, EtaGame {
   //#region Fields
+
+  //Do not hard-code any of these - instead go to the gamebuilder!
   int currentTurn;
   ElixirCollector elixirCollector;
   WinChecker gameWinChecker;
@@ -84,7 +86,7 @@ public class StandardHotStoneGame implements Game, EtaGame {
   }
   //#endregion
   //#region Constructor
-  public StandardHotStoneGame(GameBuilder gameBuilder) throws CardNotFoundException {
+  public StandardHotStoneGame(GameBuilder gameBuilder){
     this.elixirCollector = gameBuilder.getGameManaCollector();
     this.gameWinChecker = gameBuilder.getWinChecker();
     this.findusHero = gameBuilder.getPlayer1Hero();
@@ -101,6 +103,8 @@ public class StandardHotStoneGame implements Game, EtaGame {
 
   }
   //#endregion
+  
+  //#region Implementation of game interface
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[currentTurn % 2]; // Java is disgusting
@@ -143,7 +147,12 @@ public class StandardHotStoneGame implements Game, EtaGame {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     Hand hand = getInfoFrom(who).hand(); 
-    return null;
+    Card card; 
+    try { card = hand.peekCard(indexInHand); }  catch (CardNotFoundException e ) { 
+      return null;
+    }
+    return card; 
+
   }
 
     /*
@@ -215,7 +224,7 @@ public class StandardHotStoneGame implements Game, EtaGame {
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1];
+    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1]; 
     HeroImpl heroBeingAttacked = player_to_info.get(playerBeingAttacked).hero();
     int attackingCardDamage = attackingCard.getAttack();
     heroBeingAttacked.setHealth(heroBeingAttacked.getHealth() - attackingCardDamage);
@@ -298,3 +307,4 @@ public class StandardHotStoneGame implements Game, EtaGame {
       }
     }
 }
+//#endregion
