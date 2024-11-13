@@ -1,0 +1,12 @@
+package hotstone.standard;
+
+import hotstone.framework.ElixirCollector;
+
+public class BetaElixirCollector implements ElixirCollector {
+
+    @Override
+    public int setManaForTurn(int turn) {
+        return Math.clamp( (int) Math.ceil(turn % 2), 1, 7); 
+    }
+
+}

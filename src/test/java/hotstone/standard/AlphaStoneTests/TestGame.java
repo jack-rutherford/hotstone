@@ -6,23 +6,25 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.framework.GameBuilder;
 import hotstone.main.alphaImp.AlphaGameBuilder;
-import hotstone.standard.*;
+import hotstone.standard.StandardHotStoneGame;
 
 public class TestGame {
 
-    private StandardHotStoneGame game;
+    private StandardHotStoneGame game; 
 
     @BeforeEach
-    public void setUp() throws Exception {
-        GameBuilder gameBuilder = new AlphaGameBuilder();
-        game = new StandardHotStoneGame(gameBuilder);
+    public void setUp() {
+        GameBuilder AlphaGameBuilder = new AlphaGameBuilder();
+        game = new StandardHotStoneGame(AlphaGameBuilder); 
     }
 
     @Test
-    public void testEndTurnIncrementsTurn() {
-        int turnBefore = game.getTurnNumber();
-        game.endTurn();
-        assertEquals(game.getTurnNumber(), turnBefore + 1);
+    public void testEndTurnIncrementsTurn() { 
+        int turnBefore = game.getTurnNumber(); 
+        game.endTurn(); 
+        assertEquals(game.getTurnNumber(),turnBefore + 1 );
     }
+
+
 
 }
