@@ -32,11 +32,15 @@ public class GammaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Hand getStartHand(Deck deck) throws CardNotFoundException{
+    public Hand getStartHand(Deck deck){
         Hand hand = new Hand();
-        hand.addCard(deck.draw());
-        hand.addCard(deck.draw());
-        hand.addCard(deck.draw());
+        try { 
+            hand.addCard(deck.draw());
+            hand.addCard(deck.draw());
+            hand.addCard(deck.draw());
+        } catch ( CardNotFoundException e)  { 
+            System.out.println("Catastrophic Failure, we are all going to DIE!");
+        }
         return hand;
     }
 

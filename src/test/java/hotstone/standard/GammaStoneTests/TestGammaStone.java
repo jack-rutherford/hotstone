@@ -1,19 +1,11 @@
 
 package hotstone.standard.GammaStoneTests;
-import hotstone.framework.Card;
-import hotstone.framework.Player;
+import org.junit.jupiter.api.BeforeEach;
+
+import hotstone.framework.Game;
+import hotstone.framework.GameBuilder;
 import hotstone.main.gammaImp.GammaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
-
- import org.junit.jupiter.api.*;
- 
- import java.util.ArrayList;
- import java.util.List;
- 
- import static org.hamcrest.CoreMatchers.*;
- import static org.hamcrest.MatcherAssert.assertThat;
- 
- import hotstone.framework.Game;
  
  /**
   * Template for your own ongoing TDD process.

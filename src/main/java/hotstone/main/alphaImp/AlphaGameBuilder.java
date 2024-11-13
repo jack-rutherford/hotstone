@@ -1,11 +1,11 @@
 package hotstone.main.alphaImp;
 
 import hotstone.framework.Deck;
+import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.ElixirCollector;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
-import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.main.herotypes.Baby;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
@@ -28,11 +28,15 @@ public class AlphaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Hand getStartHand(Deck deck) throws CardNotFoundException{
+    public Hand getStartHand(Deck deck){
         Hand hand = new Hand();
-        hand.addCard(deck.draw());
-        hand.addCard(deck.draw());
-        hand.addCard(deck.draw());
+        try { 
+            hand.addCard(deck.draw());
+            hand.addCard(deck.draw());
+            hand.addCard(deck.draw());
+        } catch ( CardNotFoundException e)  { 
+            System.out.println("Catastrophic Failure, we are all going to DIE!");
+        }
         return hand;
     }
 

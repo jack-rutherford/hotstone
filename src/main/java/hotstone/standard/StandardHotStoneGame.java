@@ -85,7 +85,7 @@ public class StandardHotStoneGame implements Game {
   }
   //#endregion
   //#region Constructor
-  public StandardHotStoneGame(GameBuilder gameBuilder) throws CardNotFoundException {
+  public StandardHotStoneGame(GameBuilder gameBuilder){
     this.elixirCollector = gameBuilder.getGameManaCollector();
     this.gameWinChecker = gameBuilder.getWinChecker();
     this.findusHero = gameBuilder.getPlayer1Hero();
@@ -225,7 +225,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1];
+    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1]; 
     HeroImpl heroBeingAttacked = player_to_info.get(playerBeingAttacked).hero();
     int attackingCardDamage = attackingCard.getAttack();
     heroBeingAttacked.setHealth(heroBeingAttacked.getHealth() - attackingCardDamage);
