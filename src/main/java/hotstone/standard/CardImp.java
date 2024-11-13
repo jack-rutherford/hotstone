@@ -120,11 +120,11 @@ public class CardImp implements Card{
         }
     }
 
-    // For later use.
-    // /** Changes the @attack the card does.
-    //  * @attack is modify to give the card more or less attack.
-    //  */
-    // public void setAttack(int attackchange){
-    //     attack += attackchange;
-    // } 
+    
+    /** Changes the @attack the card does.
+     * @attack is modify to give the card more or less attack.
+     */
+    public void setAttack(int attackchange){
+        attack += attackchange;
+    } 
 }

@@ -16,12 +16,13 @@
 
 package hotstone.standard;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.observer.GameObserver;
-
+import java.util.Random;
 /**
  * This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -45,7 +46,7 @@ import hotstone.observer.GameObserver;
  * why it is not called 'AlphaGame'.
  */
 
-public class StandardHotStoneGame implements Game {
+public class StandardHotStoneGame implements Game, EtaGame {
   //#region Fields
   int currentTurn;
   ElixirCollector elixirCollector;
@@ -65,7 +66,7 @@ public class StandardHotStoneGame implements Game {
    * 
    * }
    */
-  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<Card> field) {
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<CardImp> field) {
   };
 
   // Player to info
@@ -92,11 +93,11 @@ public class StandardHotStoneGame implements Game {
     // Construct player_to_info
     Deck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
-        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<Card>()));
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<CardImp>()));
 
     Deck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
-        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<CardImp>()));
 
   }
   //#endregion
@@ -130,7 +131,6 @@ public class StandardHotStoneGame implements Game {
   }
 
 
-
   /*
    * Returns DeckSize. Deck is a class we made, and it comes with .Size(), so we just translate from player to hero, then use that
    */
@@ -145,8 +145,6 @@ public class StandardHotStoneGame implements Game {
     Hand hand = getInfoFrom(who).hand(); 
     return null;
   }
-
-
 
     /*
    * Todo: Hand is not type Iterable<? extends Card>
@@ -163,7 +161,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    ArrayList<Card> field = getInfoFrom(who).field(); 
+    ArrayList<CardImp> field = getInfoFrom(who).field(); 
     return field.get(indexInField);
   }
 
@@ -174,7 +172,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getFieldSize(Player who) {
-    ArrayList<Card> field = getInfoFrom(who).field();
+    ArrayList<CardImp> field = getInfoFrom(who).field();
     return field.size();
   }
 
@@ -189,8 +187,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status playCard(Player who, Card cardToPlay) {
+    CardImp playCardImp = (CardImp) cardToPlay;
 
-    ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
+    ArrayList<CardImp> fieldToAddCardTo = getInfoFrom(who).field();
     Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
 
     int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
@@ -199,7 +198,7 @@ public class StandardHotStoneGame implements Game {
       return Status.NOT_OWNER;
     }
 
-    fieldToAddCardTo.add(cardToPlay);
+    fieldToAddCardTo.add(playCardImp);
 
     try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {
       ///ignoresd
@@ -236,11 +235,9 @@ public class StandardHotStoneGame implements Game {
   public void addObserver(GameObserver observer) {
   }
 
-
-  
-    /**
-     * Draws cards for the user, if it is turn one they get  
-     * three cards. 
+          /**
+           * Draws cards for the user, if it is turn one they get  
+           * three cards. 
           * @throws CardNotFoundException 
           */
          public void draw() throws CardNotFoundException{
@@ -249,5 +246,55 @@ public class StandardHotStoneGame implements Game {
             topCard = getInfoFrom(getPlayerInTurn()).deck.draw();
             getInfoFrom(getPlayerInTurn()).hand.addCard(topCard);
         }  
-    }   
+    }
+
+    @Override
+    public void killCard(Player who, int index) {
+      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
+      Player playerBeingAttacked = Player.values()[who.ordinal() * -1 + 1];
+      if(index >= 0 && index < cardsOnField.size()){
+        player_to_info.get(playerBeingAttacked).field().remove(index);
+      }
+    }
+
+    @Override
+    public void drawCard(Player who) throws CardNotFoundException {
+      draw();
+    }
+
+    @Override
+    public void healCard(Player who, int index, int healthGiven) {
+      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
+      if(index >= 0 && index < cardsOnField.size()){
+        CardImp healedCard = cardsOnField.get(index);
+        healedCard.setHealth(healthGiven);
+        player_to_info.get(who).field().add(index, healedCard);
+      }
+    }
+
+    @Override
+    public void damageCard(Player who, int index, int damageTaken) {
+      Player playerBeingAttacked = Player.values()[who.ordinal() * -1 + 1];
+      ArrayList<CardImp> cardsOnField = player_to_info.get(playerBeingAttacked).field();
+      if(index >= 0 && index < cardsOnField.size()){
+        CardImp damagedCard = cardsOnField.get(index);
+        damagedCard.setHealth(-1*damageTaken);
+        if(damagedCard.getHealth() <= 0){
+          player_to_info.get(playerBeingAttacked).field().remove(index);
+        }
+        else{
+          player_to_info.get(playerBeingAttacked).field().add(index, damagedCard);
+        }
+      }
+    }
+    
+    @Override
+    public void increaseCardDamage(Player who, int index, int damageBoost) {
+      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
+      if(index >= 0 && index < cardsOnField.size()){
+        CardImp boostedCard = cardsOnField.get(index);
+        boostedCard.setAttack(damageBoost);
+         player_to_info.get(who).field().add(index, boostedCard);
+      }
+    }
 }
