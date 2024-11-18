@@ -8,8 +8,8 @@ public class DanishChef extends HeroImpl{
 
     public DanishChef(int mana, int health, boolean active, String type, Player owner) {
         super(mana, health, active, type, owner);
-        Power chili = createPower();
-        super.setPower(chili);
+        Power chilli = createPower();
+        super.setPower(chilli);
     }
 
     @Override
