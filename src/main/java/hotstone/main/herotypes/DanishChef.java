@@ -14,6 +14,8 @@ public class DanishChef extends HeroImpl{
 
     @Override
     public Power createPower() {
-        return new Power("Sovs", "Field Sovs", 2);
+        return new Power("Sovs", 
+                  "Field Sovs", 
+                  2);
     }
 }
