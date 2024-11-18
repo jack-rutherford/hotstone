@@ -16,13 +16,11 @@
 
 package hotstone.standard;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.observer.GameObserver;
-import java.util.Random;
 /**
  * This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -210,16 +208,23 @@ public class StandardHotStoneGame implements Game, EtaGame {
     fieldToAddCardTo.add(playCardImp);
 
     try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {
-      ///ignoresd
+      ///ignored
     };
-
-
+    
     return Status.OK;
   }
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    return null;
+    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1]; 
+    ArrayList<CardImp> fieldBeingAttacked = player_to_info.get(playerBeingAttacked).field();
+    int attackingCardDamage = attackingCard.getAttack();
+    int defendingCardHealth = defendingCard.getHealth();
+    defendingCardHealth -= attackingCardDamage;
+    if(defendingCardHealth <= 0){
+      fieldBeingAttacked.remove(defendingCard);
+    }
+    return Status.OK;
   }
 
   @Override

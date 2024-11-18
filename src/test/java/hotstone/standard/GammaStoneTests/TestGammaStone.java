@@ -1,6 +1,7 @@
 
 package hotstone.standard.GammaStoneTests;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Game;
 import hotstone.framework.GameBuilder;
@@ -26,6 +27,10 @@ import hotstone.standard.StandardHotStoneGame;
       game = new StandardHotStoneGame(gammaGameBuilder);
    }
  
+   @Test
+   public void testThaiChef() {
+      
+   }
 
  
   }
