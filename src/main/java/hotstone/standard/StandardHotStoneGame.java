@@ -242,6 +242,10 @@ public class StandardHotStoneGame implements Game, EtaGame {
     HeroImpl playerHero = player_to_info.get(who).hero();
 
     Power powerToUse = playerHero.getPower();
+    if(playerHero.getMana() < powerToUse.getCost()){
+      return Status.NOT_ENOUGH_MANA;
+    }
+    playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
     return Status.OK;
   }
 
