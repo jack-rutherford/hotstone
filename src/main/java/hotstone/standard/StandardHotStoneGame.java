@@ -1,52 +1,20 @@
 /*
- * Copyright (C) 2022. Henrik Bærbak Christensen, Aarhus University.
- *
- *  Licensed under the Apache License, Version 2.0 (the "License");
- *  you may not use this file except in compliance with the License.
- *
- *  You may obtain a copy of the License at
- *   http://www.apache.org/licenses/LICENSE-2.0
- *
- *  Unless required by applicable law or agreed to in writing, software
- *  distributed under the License is distributed on an "AS IS" BASIS,
- *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- *  See the License for the specific language governing permissions and
- *  limitations under the License.
+ * Package
  */
-
 package hotstone.standard;
 
+/*
+ * Import
+ */
 import java.util.ArrayList;
 import java.util.HashMap;
 import hotstone.framework.*;
 import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.observer.GameObserver;
-/**
- * This is the 'temporary test stub' in TDD
- * terms: the initial empty but compilable implementation
- * of the game interface.
- *
- * It already includes a bit of FAKE-IT code for the first
- * test case about hand management.
- *
- * Start solving the AlphaStone exercise by
- * following the TDD rythm: pick a one-step-test
- * from your test list, quickly add a test,
- * run it to see it fail, and then modify this
- * implementing class (and supporting classes)
- * to make your test case run. Refactor and repeat.
- *
- * While this is the implementation of Game for
- * the AlphaStone game, you will constantly
- * refactor it over the course of the exercises
- * to become the 'core implementation' which will
- * enable a lot of game variants. This is also
- * why it is not called 'AlphaGame'.
- */
 
-public class StandardHotStoneGame implements Game, EtaGame {
+
+public class StandardHotStoneGame implements Game {
   //#region Fields
-
   //Do not hard-code any of these - instead go to the gamebuilder!
   int currentTurn;
   ElixirCollector elixirCollector;
@@ -66,7 +34,7 @@ public class StandardHotStoneGame implements Game, EtaGame {
    * 
    * }
    */
-  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<CardImp> field) {
+  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<Card> field) {
   };
 
   // Player to info
@@ -83,6 +51,8 @@ public class StandardHotStoneGame implements Game, EtaGame {
     return player_to_info.get(p);
   }
   //#endregion
+
+
   //#region Constructor
   public StandardHotStoneGame(GameBuilder gameBuilder){
     this.elixirCollector = gameBuilder.getGameManaCollector();
@@ -93,11 +63,11 @@ public class StandardHotStoneGame implements Game, EtaGame {
     // Construct player_to_info
     Deck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
-        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<CardImp>()));
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<Card>()));
 
     Deck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
-        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<CardImp>()));
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
 
   }
   //#endregion
@@ -126,12 +96,12 @@ public class StandardHotStoneGame implements Game, EtaGame {
     return gameWinChecker.getWinner(this);
   }
 
+
   @Override
   public int getTurnNumber() {
     // basic getter
     return currentTurn;
   }
-
 
   /*
    * Returns DeckSize. Deck is a class we made, and it comes with .Size(), so we just translate from player to hero, then use that
@@ -142,8 +112,12 @@ public class StandardHotStoneGame implements Game, EtaGame {
     return deck.size();
   }
 
+/*
+ * Gets a card from a player's hand at a specified index
+ */
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
+    //get their hand
     Hand hand = getInfoFrom(who).hand(); 
     Card card; 
     try { card = hand.peekCard(indexInHand); }  catch (CardNotFoundException e ) { 
@@ -153,77 +127,102 @@ public class StandardHotStoneGame implements Game, EtaGame {
 
   }
 
-    /*
-   * Todo: Hand is not type Iterable<? extends Card>
+
+
+  /*
+   * Hand.getCards() returns an ArrayList of cards.
    */
   @Override
   public Iterable<? extends Card> getHand(Player who) {
     return player_to_info.get(who).hand().getCards();
   }
 
+  /*
+   * Gets the size of a hand from a player.
+   */
   @Override
   public int getHandSize(Player who) {
     return getInfoFrom(who).hand().size();
   } 
 
+  /*
+   * gets a card on a player's field at a certain index.
+   */
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    ArrayList<CardImp> field = getInfoFrom(who).field(); 
+    ArrayList<Card> field = getInfoFrom(who).field(); 
     return field.get(indexInField);
   }
 
+  /*
+   * Returns an ArrayList version of a player's field.
+   */
   @Override
   public Iterable<? extends Card> getField(Player who) {
     return player_to_info.get(who).field();
   }
 
+
+  /*
+   * Returns the size of a player's field.
+   */
   @Override
   public int getFieldSize(Player who) {
-    ArrayList<CardImp> field = getInfoFrom(who).field();
+    ArrayList<Card> field = getInfoFrom(who).field();
     return field.size();
   }
 
+
+  /*
+   * Increments currentTurn, and sets each players mana on even turns (because that means each player has gone once). 
+   */
   @Override
   public void endTurn() {
     currentTurn++;
-
-    findusHero.setMana(elixirCollector.setManaForTurn(currentTurn));
-    pedderHero.setMana(elixirCollector.setManaForTurn(currentTurn));
+    if(currentTurn % 2 == 0) { 
+      findusHero.setMana(elixirCollector.setManaForTurn(currentTurn / 2));
+      pedderHero.setMana(elixirCollector.setManaForTurn(currentTurn / 2));
+    }
 
   }
 
+  /*
+   * Moves a player's card from their hand into their field. 
+   */
   @Override
   public Status playCard(Player who, Card cardToPlay) {
-    CardImp playCardImp = (CardImp) cardToPlay;
 
-    ArrayList<CardImp> fieldToAddCardTo = getInfoFrom(who).field();
+    ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
     Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
 
     int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
     if(indexOfCardInHand == -1) { 
-
+      //This card doesn't actually exist in their hand... so they don't own it.
       return Status.NOT_OWNER;
     }
 
-    fieldToAddCardTo.add(playCardImp);
+    fieldToAddCardTo.add(cardToPlay);
 
     try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {
       ///ignored
     };
-    
+
+
     return Status.OK;
   }
 
+  /*
+   * An attacking card attacks a defending card, subtracting its health and destroying it if it's empty.
+   */
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    Player playerBeingAttacked = Player.values()[playerAttacking.ordinal() * -1 + 1]; 
-    ArrayList<CardImp> fieldBeingAttacked = player_to_info.get(playerBeingAttacked).field();
-    int attackingCardDamage = attackingCard.getAttack();
-    int defendingCardHealth = defendingCard.getHealth();
-    defendingCardHealth -= attackingCardDamage;
-    if(defendingCardHealth <= 0){
-      fieldBeingAttacked.remove(defendingCard);
-    }
+
+    int damageToDo = attackingCard.getAttack(); 
+    ((CardImp) defendingCard).setHealth(-1 * damageToDo);
+    
+    //!!!!!! TODO: Card needs to die if it's dead
+    
+
     return Status.OK;
   }
 
@@ -242,78 +241,11 @@ public class StandardHotStoneGame implements Game, EtaGame {
     HeroImpl playerHero = player_to_info.get(who).hero();
 
     Power powerToUse = playerHero.getPower();
-    if(playerHero.getMana() < powerToUse.getCost()){
-      return Status.NOT_ENOUGH_MANA;
-    }
-    playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
     return Status.OK;
   }
 
   @Override
   public void addObserver(GameObserver observer) {
   }
-
-          /**
-           * Draws cards for the user, if it is turn one they get  
-           * three cards. 
-          * @throws CardNotFoundException 
-          */
-         public void draw() throws CardNotFoundException{
-          Card topCard = null;
-          if(getInfoFrom(getPlayerInTurn()).deck.size() >0 && currentTurn > 1){ // get top later. 
-            topCard = getInfoFrom(getPlayerInTurn()).deck.draw();
-            getInfoFrom(getPlayerInTurn()).hand.addCard(topCard);
-        }  
-    }
-
-    @Override
-    public void killCard(Player who, int index) {
-      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
-      Player playerBeingAttacked = Player.values()[who.ordinal() * -1 + 1];
-      if(index >= 0 && index < cardsOnField.size()){
-        player_to_info.get(playerBeingAttacked).field().remove(index);
-      }
-    }
-
-    @Override
-    public void drawCard(Player who) throws CardNotFoundException {
-      draw();
-    }
-
-    @Override
-    public void healCard(Player who, int index, int healthGiven) {
-      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
-      if(index >= 0 && index < cardsOnField.size()){
-        CardImp healedCard = cardsOnField.get(index);
-        healedCard.setHealth(healthGiven);
-        player_to_info.get(who).field().add(index, healedCard);
-      }
-    }
-
-    @Override
-    public void damageCard(Player who, int index, int damageTaken) {
-      Player playerBeingAttacked = Player.values()[who.ordinal() * -1 + 1];
-      ArrayList<CardImp> cardsOnField = player_to_info.get(playerBeingAttacked).field();
-      if(index >= 0 && index < cardsOnField.size()){
-        CardImp damagedCard = cardsOnField.get(index);
-        damagedCard.setHealth(-1*damageTaken);
-        if(damagedCard.getHealth() <= 0){
-          player_to_info.get(playerBeingAttacked).field().remove(index);
-        }
-        else{
-          player_to_info.get(playerBeingAttacked).field().add(index, damagedCard);
-        }
-      }
-    }
-    
-    @Override
-    public void increaseCardDamage(Player who, int index, int damageBoost) {
-      ArrayList<CardImp> cardsOnField = player_to_info.get(who).field();
-      if(index >= 0 && index < cardsOnField.size()){
-        CardImp boostedCard = cardsOnField.get(index);
-        boostedCard.setAttack(damageBoost);
-         player_to_info.get(who).field().add(index, boostedCard);
-      }
-    }
 }
 //#endregion

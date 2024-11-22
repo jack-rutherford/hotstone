@@ -127,4 +127,8 @@ public class CardImp implements Card{
     public void setAttack(int attackchange){
         attack += attackchange;
     } 
+
+    public boolean  getAlive() { 
+        return isAlive; 
+    }
 }
