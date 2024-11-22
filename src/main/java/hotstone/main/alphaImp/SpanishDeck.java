@@ -9,7 +9,7 @@ import hotstone.standard.CardImp;
 import hotstone.standard.StandardDeck;
 
 public class SpanishDeck extends StandardDeck {
-    Stack<Card> cards;
+    
     public SpanishDeck(Player player) {
         cards = new Stack<>();
 

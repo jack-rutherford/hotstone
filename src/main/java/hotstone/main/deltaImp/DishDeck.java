@@ -12,6 +12,7 @@ import java.util.Random;
 import hotstone.standard.StandardDeck;
 
 public class DishDeck extends StandardDeck{
+    
     Stack<Card> cards; 
     Card[] shuffledCards;
     final int size = 24;

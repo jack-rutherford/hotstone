@@ -7,7 +7,8 @@ import hotstone.framework.Deck;
 import hotstone.framework.Deck.CardNotFoundException;
 
 public class StandardDeck implements Deck {
-    Stack<Card> cards;
+    protected Stack<Card> cards;
+     //Any subclass can modify their cards, but all decks have cards hence protected
 
     @Override
     public Card draw() throws CardNotFoundException {
