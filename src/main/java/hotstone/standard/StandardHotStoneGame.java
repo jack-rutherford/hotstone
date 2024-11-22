@@ -237,7 +237,9 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    // we probably need some sort of Player impl
+
+    //Powers not yet implemented
+
     HeroImpl playerHero = player_to_info.get(who).hero();
 
     Power powerToUse = playerHero.getPower();

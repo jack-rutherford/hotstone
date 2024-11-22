@@ -82,9 +82,20 @@ public class TestAlphaStone {
 
     // Given card 0 in the hand
     Card card = game.getCardInHand(Player.FINDUS, 0);
-    // Then is it Tres
-    // ENABLE TO START TDD'ing
-    // assertThat(card.getName(), is(GameConstants.TRES_CARD));
+    assertThat(card.getName(), is("Uno"));
+    assertThat(card.getManaCost(), is(1));
+    assertThat(card.getHealth(), is(1));
+    assertThat(card.getAttack(), is(1));
+    card = game.getCardInHand(Player.FINDUS, 1);
+    assertThat(card.getName(), is("Dos"));
+    assertThat(card.getManaCost(), is(2));
+    assertThat(card.getHealth(), is(2));
+    assertThat(card.getAttack(), is(2));
+    card = game.getCardInHand(Player.FINDUS, 2);
+    assertThat(card.getName(), is("Tres"));
+    assertThat(card.getManaCost(), is(3));
+    assertThat(card.getHealth(), is(3));
+    assertThat(card.getAttack(), is(3));
   }
 
   /**

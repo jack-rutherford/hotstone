@@ -9,7 +9,9 @@ import hotstone.standard.CardImp;
 
 import java.util.Random;
 
-public class DishDeck implements Deck{
+import hotstone.standard.StandardDeck;
+
+public class DishDeck extends StandardDeck{
     Stack<Card> cards; 
     Card[] shuffledCards;
     final int size = 24;
@@ -39,18 +41,6 @@ public class DishDeck implements Deck{
     }
 
 
-    @Override
-    public Card draw() throws CardNotFoundException {
-        if (cards.isEmpty()) {
-            throw new CardNotFoundException();
-        }
-        return cards.pop();
-    }
-
-    @Override
-    public int size() {
-        return cards.size();
-    }
     
     private void shuffle(){
         Random random = new Random();
