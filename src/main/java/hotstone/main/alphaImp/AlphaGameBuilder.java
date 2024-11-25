@@ -41,7 +41,7 @@ public class AlphaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Deck getStartDeck(Player player) {
+    public StandardDeck getStartDeck(Player player) {
         return new SpanishDeck(player);
     }
 

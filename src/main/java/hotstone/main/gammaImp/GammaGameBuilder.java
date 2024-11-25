@@ -13,6 +13,7 @@ import hotstone.main.herotypes.DanishChef;
 import hotstone.main.herotypes.ThaiChef;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
+import hotstone.standard.StandardDeck;
 
 public class GammaGameBuilder implements GameBuilder {
 
@@ -45,7 +46,7 @@ public class GammaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Deck getStartDeck(Player player) {
+    public StandardDeck getStartDeck(Player player) {
         return new SpanishDeck(player);
     }
 

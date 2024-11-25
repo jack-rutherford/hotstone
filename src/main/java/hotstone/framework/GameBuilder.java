@@ -2,6 +2,7 @@ package hotstone.framework;
 
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
+import hotstone.standard.StandardDeck;
 
 public interface GameBuilder {
 
@@ -13,7 +14,7 @@ public interface GameBuilder {
 
     public Hand getStartHand(Deck deck);
 
-    public Deck getStartDeck(Player player);
+    public StandardDeck getStartDeck(Player player);
 
     public WinChecker getWinChecker();
 

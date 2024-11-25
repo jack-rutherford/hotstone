@@ -12,12 +12,13 @@ import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import hotstone.standard.CardImp;
+import hotstone.standard.StandardDeck;
 
 
 
 
 public class TestBetaStone {
-    private Game game;
+    private StandardHotStoneGame game;
     private BetaElixirCollector elixirCollector;
     private BetaWinChecker winChecker;
 
@@ -83,8 +84,10 @@ public class TestBetaStone {
     @Test
     public void testDeckDepletion() {
         // Deplete the deck
+        Deck findusesDeck = game.getDeck(Player.FINDUS);
+
         while (game.getDeckSize(Player.FINDUS) > 0) {
-            game.draw(Player.FINDUS);
+
         }
 
         int initialHealth = game.getHero(Player.FINDUS).getHealth();

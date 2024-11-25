@@ -34,7 +34,7 @@ public class StandardHotStoneGame implements Game {
    * 
    * }
    */
-  record PlayerInfo(HeroImpl hero, Hand hand, Deck deck, ArrayList<Card> field) {
+  public record PlayerInfo(HeroImpl hero, Hand hand, StandardDeck deck, ArrayList<Card> field) {
   };
 
   // Player to info
@@ -46,10 +46,6 @@ public class StandardHotStoneGame implements Game {
    * 
    */
   HashMap<Player, PlayerInfo> player_to_info = new HashMap<>();
-  private PlayerInfo getInfoFrom(Player p) { 
-    //All the demeter violations are hidden behind getInfoFrom, prof Anderson will never notice!!!!! MUWAHAHAAHAA
-    return player_to_info.get(p);
-  }
   //#endregion
 
 
@@ -61,18 +57,29 @@ public class StandardHotStoneGame implements Game {
     this.pedderHero = gameBuilder.getPlayer2Hero();
 
     // Construct player_to_info
-    Deck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
+    StandardDeck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
         new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<Card>()));
 
-    Deck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
+    StandardDeck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
         new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
 
   }
   //#endregion
 
+  //#region Helpers
+  public PlayerInfo getInfoFrom(Player p) { 
+    //All the demeter violations are hidden behind getInfoFrom, prof Anderson will never notice!!!!! MUWAHAHAAHAA
+    return player_to_info.get(p);
+  }
 
+  //getDeck
+  public Deck getDeck(Player who) {
+    return getInfoFrom(who).deck();
+  }
+
+  //#endregion
 
   //#region Implementation of game interface
   @Override
@@ -212,6 +219,8 @@ public class StandardHotStoneGame implements Game {
 
     return Status.OK;
   }
+
+
 
   /*
    * An attacking card attacks a defending card, subtracting its health and destroying it if it's empty.

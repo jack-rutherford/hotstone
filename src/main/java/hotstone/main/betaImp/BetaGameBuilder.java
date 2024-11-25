@@ -10,6 +10,7 @@ import hotstone.main.alphaImp.SpanishDeck;
 import hotstone.main.herotypes.Baby;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
+import hotstone.standard.StandardDeck;
 
 public class BetaGameBuilder implements GameBuilder {
 
@@ -42,7 +43,7 @@ public class BetaGameBuilder implements GameBuilder {
     }
 
     @Override
-    public Deck getStartDeck(Player player) {
+    public StandardDeck getStartDeck(Player player) {
         return new SpanishDeck(player);
     }
 
