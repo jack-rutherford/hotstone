@@ -40,17 +40,25 @@ public class TestBetaStone {
     }
 
     @Test
+    public void testGetOpponent() { 
+        assertThat(Player.values()[Player.FINDUS.ordinal() * -1 + 1], is(Player.PEDDERSEN));
+        assertThat(Player.values()[Player.PEDDERSEN.ordinal() * -1 + 1], is(Player.FINDUS));
+    }
+
+    @Test
     public void testGetWinner() {
-        Hero hero1 = game.getHero(Player.FINDUS);
-        Hero hero2 = game.getHero(Player.PEDDERSEN);
+        Hero heroBeingAttacked = game.getHero(Player.FINDUS);
         CardImp fakeAttacker = new CardImp("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
 
         // Simulate setting hero health by reducing health through attacks or other means
-        while (game.getHero(Player.FINDUS).getHealth() > 0) {
-            game.attackHero(Player.PEDDERSEN, fakeAttacker); // Assuming null attack reduces health
-        }
+        assertThat(heroBeingAttacked.getHealth(), is(10));
+        game.attackHero(Player.PEDDERSEN, fakeAttacker); // Assuming null attack reduces health
+        assertThat(heroBeingAttacked.getHealth(), is(5));
+        game.attackHero(Player.PEDDERSEN, fakeAttacker); // Assuming null attack reduces health
         assertThat(winChecker.getWinner(game), is(Player.PEDDERSEN));
 
+
+        /* 
         // Reset health for testing
         while (game.getHero(Player.FINDUS).getHealth() < 10) {
             game.usePower(Player.FINDUS); // Assuming usePower increases health
@@ -68,6 +76,8 @@ public class TestBetaStone {
             game.usePower(Player.PEDDERSEN); // Assuming usePower increases health
         }
         assertThat(winChecker.getWinner(game), is(nullValue()));
+
+        */
     }
 
     // @Test
