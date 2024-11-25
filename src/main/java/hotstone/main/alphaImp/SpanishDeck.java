@@ -2,8 +2,6 @@ package hotstone.main.alphaImp;
 
 import java.util.Stack;
 
-import hotstone.framework.Card;
-import hotstone.framework.Deck;
 import hotstone.framework.Player;
 import hotstone.standard.CardImp;
 import hotstone.standard.StandardDeck;

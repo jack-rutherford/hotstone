@@ -220,8 +220,10 @@ public class StandardHotStoneGame implements Game {
     int damageToDo = attackingCard.getAttack(); 
     ((CardImp) defendingCard).setHealth(-1 * damageToDo);
     
-    //!!!!!! TODO: Card needs to die if it's dead
-    
+    if(defendingCard.getHealth() <= 0) {
+      ArrayList<Card> field = getInfoFrom(playerAttacking).field();
+      field.remove(defendingCard);
+    }
 
     return Status.OK;
   }
