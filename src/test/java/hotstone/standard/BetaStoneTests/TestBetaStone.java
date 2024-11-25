@@ -80,18 +80,18 @@ public class TestBetaStone {
         */
     }
 
-    // @Test
-    // public void testDeckDepletion() {
-    //     // Deplete the deck
-    //     while (game.getDeckSize(Player.FINDUS) > 0) {
-    //         game.draw(Player.FINDUS);
-    //     }
+    @Test
+    public void testDeckDepletion() {
+        // Deplete the deck
+        while (game.getDeckSize(Player.FINDUS) > 0) {
+            game.draw(Player.FINDUS);
+        }
 
-    //     int initialHealth = game.getHero(Player.FINDUS).getHealth();
-    //     if (game.getDeckSize(Player.FINDUS) == 0) {
-    //         // Simulate the penalty for drawing from an empty deck
-    //         game.getHero(Player.FINDUS).getHealth(); // Reduce health by 2
-    //     }
-    //     assertThat(game.getHero(Player.FINDUS).getHealth(), is(initialHealth - 2));
-    // }
+        int initialHealth = game.getHero(Player.FINDUS).getHealth();
+        if (game.getDeckSize(Player.FINDUS) == 0) {
+            // Simulate the penalty for drawing from an empty deck
+            game.getHero(Player.FINDUS).getHealth(); // Reduce health by 2
+        }
+        assertThat(game.getHero(Player.FINDUS).getHealth(), is(initialHealth - 2));
+    }
 }
