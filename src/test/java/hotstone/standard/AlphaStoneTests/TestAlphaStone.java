@@ -42,6 +42,7 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import hotstone.framework.Game;
 
@@ -98,6 +99,33 @@ public class TestAlphaStone {
     assertThat(card.getAttack(), is(3));
   }
 
+
+
+
+
+  @Test
+  public void shouldChangePlayersInTurns() {
+    assertThat(game.getTurnNumber(), is(0));
+    assertThat(game.getPlayerInTurn(), is(Player.FINDUS));
+    game.endTurn();
+    assertThat(game.getTurnNumber(), is(1));
+    assertThat(game.getPlayerInTurn(), is(Player.PEDDERSEN));
+    game.endTurn();
+    assertThat(game.getTurnNumber(), is(2));
+    assertThat(game.getPlayerInTurn(), is(Player.FINDUS));
+    
+  }
+
+  @Test
+  public void findusWinsAfter7Turns() { 
+    assertNull(game.getWinner());
+    for(int i = 0; i<14;i++ ) { 
+      assertNull(game.getWinner());
+      game.endTurn(); 
+    }
+    game.endTurn(); 
+    assertThat(game.getWinner(), is(Player.FINDUS));
+  }
 
 
 }

@@ -6,9 +6,12 @@ import hotstone.main.betaImp.BetaElixirCollector;
 import hotstone.main.betaImp.BetaGameBuilder;
 import hotstone.main.betaImp.BetaWinChecker;
 import hotstone.standard.StandardHotStoneGame;
+
 import org.junit.jupiter.api.*;
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
+
+import hotstone.standard.CardImp;
 
 
 
@@ -40,10 +43,11 @@ public class TestBetaStone {
     public void testGetWinner() {
         Hero hero1 = game.getHero(Player.FINDUS);
         Hero hero2 = game.getHero(Player.PEDDERSEN);
+        CardImp fakeAttacker = new CardImp("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
 
         // Simulate setting hero health by reducing health through attacks or other means
         while (game.getHero(Player.FINDUS).getHealth() > 0) {
-            game.attackHero(Player.PEDDERSEN, null); // Assuming null attack reduces health
+            game.attackHero(Player.PEDDERSEN, fakeAttacker); // Assuming null attack reduces health
         }
         assertThat(winChecker.getWinner(game), is(Player.PEDDERSEN));
 

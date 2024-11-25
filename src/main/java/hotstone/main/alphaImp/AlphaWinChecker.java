@@ -8,7 +8,7 @@ public class AlphaWinChecker implements WinChecker {
 
     @Override
     public Player getWinner(Game game) {
-        if(game.getTurnNumber() > 8) { 
+        if(game.getTurnNumber() > 13) { 
             return Player.FINDUS;  
         }
         return null; 
