@@ -4,7 +4,7 @@ import hotstone.framework.Card;
 
 import hotstone.framework.Player;
 import hotstone.framework.Status;
-import hotstone.standard.CardImp;
+import hotstone.standard.CardImpl;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.Power;
 import hotstone.standard.StandardHotStoneGame;
@@ -33,7 +33,7 @@ public class DanishChef extends HeroImpl{
                 return Status.INVALID;
             }
         }
-        Card sovs = new CardImp("Sovs", 2, 1, 1, getOwner());
+        Card sovs = new CardImpl("Sovs", 2, 1, 1, getOwner(), true);
         Status status = game.playCard(getOwner(), sovs);
         return status;
     }

@@ -205,17 +205,18 @@ public class StandardHotStoneGame implements Game {
     Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
 
     int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
-    if(indexOfCardInHand == -1) { 
+    CardImpl playableCard = (CardImpl) cardToPlay;
+    if(indexOfCardInHand == -1 && !playableCard.isPowerCard()) { 
       //This card doesn't actually exist in their hand... so they don't own it.
       return Status.NOT_OWNER;
     }
 
     fieldToAddCardTo.add(cardToPlay);
 
-    try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {
-      ///ignored
-    };
-
+    // Don't try and take a card from the hand if it's a card that comes from a power
+    if(!playableCard.isPowerCard()){
+      try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {`};
+    }
 
     return Status.OK;
   }
@@ -229,7 +230,7 @@ public class StandardHotStoneGame implements Game {
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
 
     int damageToDo = attackingCard.getAttack(); 
-    ((CardImp) defendingCard).setHealth(-1 * damageToDo);
+    ((CardImpl) defendingCard).setHealth(-1 * damageToDo);
     
     if(defendingCard.getHealth() <= 0) {
       ArrayList<Card> field = getInfoFrom(playerAttacking).field();
@@ -261,8 +262,8 @@ public class StandardHotStoneGame implements Game {
     }
 
     playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
-    playerHero.usePower(this);
-    return Status.OK;
+    Status status = playerHero.usePower(this);
+    return status;
   }
 
   @Override

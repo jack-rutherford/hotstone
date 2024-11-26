@@ -1,14 +1,14 @@
 package hotstone.standard.AlphaStoneTests;
 
 import hotstone.framework.*;
-import hotstone.standard.CardImp;
+import hotstone.standard.CardImpl;
 
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestCardImp {
-    private CardImp card;
+    private CardImpl card;
     private Player player;
 
     /**
@@ -17,7 +17,7 @@ public class TestCardImp {
      */
     @BeforeEach
     public void makeCard() {
-        card = new CardImp("Uno", 1, 1, 1, player);
+        card = new CardImpl("Uno", 1, 1, 1, player);
     }
 
     /**

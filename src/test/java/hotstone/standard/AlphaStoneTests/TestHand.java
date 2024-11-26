@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import hotstone.framework.Card;
 import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.Player;
-import hotstone.standard.CardImp;
+import hotstone.standard.CardImpl;
 import hotstone.standard.Hand;
 
 public class TestHand {
@@ -29,8 +29,8 @@ public class TestHand {
         assertThat(hand.size(), is(0));
     }
 
-    public CardImp emptyCard() {
-        return new CardImp("", 0, 0, 0, null);
+    public CardImpl emptyCard() {
+        return new CardImpl("", 0, 0, 0, null);
     }
 
     @Test
@@ -79,16 +79,16 @@ public class TestHand {
 
     @Test 
     public void testCardFound(){
-        Card siete = new CardImp("Siete", 3, 2, 4, player);
-        hand.addCard(new CardImp("Siete", 3, 2, 4, player));
-        hand.addCard(new CardImp("Seis", 2, 1, 3, player));
-        hand.addCard(new CardImp("Cinco", 3, 5, 1, player));
+        Card siete = new CardImpl("Siete", 3, 2, 4, player);
+        hand.addCard(new CardImpl("Siete", 3, 2, 4, player));
+        hand.addCard(new CardImpl("Seis", 2, 1, 3, player));
+        hand.addCard(new CardImpl("Cinco", 3, 5, 1, player));
 
-        Card Seis = new CardImp("Seis", 2, 1, 3, player);
+        Card Seis = new CardImpl("Seis", 2, 1, 3, player);
         assertThat(hand.findCard(siete), is(0));
         assertThat(hand.findCard(Seis), is(1));
 
-        Card Cinco = new CardImp("Cinco", 3, 5, 1, player);
+        Card Cinco = new CardImpl("Cinco", 3, 5, 1, player);
         assertThat(hand.findCard(Cinco), is(2));
         // cards.push(new CardImp("Cuatro", 2, 3, 1, player));
         // cards.push(new CardImp("Tres", 3, 3, 3, player));
@@ -97,10 +97,10 @@ public class TestHand {
     }
 
     @Test void testCardNotFound(){
-        hand.addCard(new CardImp("Siete", 3, 2, 4, player));
-        hand.addCard(new CardImp("Seis", 2, 1, 3, player));
-        hand.addCard(new CardImp("Cinco", 3, 5, 1, player));
-        Card uno = new CardImp("Uno", 1, 1, 1, player);
+        hand.addCard(new CardImpl("Siete", 3, 2, 4, player));
+        hand.addCard(new CardImpl("Seis", 2, 1, 3, player));
+        hand.addCard(new CardImpl("Cinco", 3, 5, 1, player));
+        Card uno = new CardImpl("Uno", 1, 1, 1, player);
         assertThat(hand.findCard(uno), is(-1));
     }
 }

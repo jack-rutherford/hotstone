@@ -7,7 +7,7 @@ import hotstone.framework.Player;
  * Constructs the defintion of what a card should be. 
  * 
 */
-public class CardImp implements Card{
+public class CardImpl implements Card{
 
     private String name; 
     private int manaCost; 
@@ -15,9 +15,10 @@ public class CardImp implements Card{
     private int health;
     private boolean isActive;
     private boolean isAlive;
+    private boolean isPowerCard;
     private Player player;
 
-    public CardImp(String name,int manaCost, int attack, int health,Player player){
+    public CardImpl(String name,int manaCost, int attack, int health,Player player){
         this.name = name;
         this.manaCost = manaCost;
         this.attack = attack;
@@ -25,6 +26,18 @@ public class CardImp implements Card{
         this.player = player;
         isActive = false;
         isAlive = true; 
+        isPowerCard = false;
+    }
+
+    public CardImpl(String name,int manaCost, int attack, int health,Player player, boolean powerCard){
+        this.name = name;
+        this.manaCost = manaCost;
+        this.attack = attack;
+        this.health = health;
+        this.player = player;
+        isActive = false;
+        isAlive = true; 
+        this.isPowerCard = powerCard;
     }
 
 
@@ -130,5 +143,33 @@ public class CardImp implements Card{
 
     public boolean  getAlive() { 
         return isAlive; 
+    }
+
+    public boolean isPowerCard(){
+        return isPowerCard;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if(obj instanceof CardImpl == false){
+            return false;
+        }
+        
+        final CardImpl other = (CardImpl) obj;
+        // A card is equal if it has the same value for all fields
+        if (this.name.equals(other.name) && 
+            this.manaCost == other.manaCost && 
+            this.attack == other.attack && 
+            this.health == other.health && 
+            this.isActive == other.isActive && 
+            this.isAlive == other.isAlive && 
+            this.player.equals(other.player)) 
+        {
+            return true;
+        }
+        return false;
     }
 }

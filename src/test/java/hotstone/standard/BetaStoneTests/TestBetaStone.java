@@ -11,7 +11,7 @@ import org.junit.jupiter.api.*;
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 
-import hotstone.standard.CardImp;
+import hotstone.standard.CardImpl;
 import hotstone.standard.StandardDeck;
 
 
@@ -49,7 +49,7 @@ public class TestBetaStone {
     @Test
     public void testGetWinner() {
         Hero heroBeingAttacked = game.getHero(Player.FINDUS);
-        CardImp fakeAttacker = new CardImp("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
+        CardImpl fakeAttacker = new CardImpl("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
 
         // Simulate setting hero health by reducing health through attacks or other means
         assertThat(heroBeingAttacked.getHealth(), is(10));

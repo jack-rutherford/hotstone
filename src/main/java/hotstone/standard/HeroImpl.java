@@ -24,7 +24,7 @@ public abstract class HeroImpl implements Hero {
     protected abstract Power createPower();
 
     public Status usePower(StandardHotStoneGame game) {
-        System.out.println("Standard Power used");
+        System.out.println("Power used");
         System.out.println("Name: " + power.getName());
         System.out.println("Description: " + power.getDescription());
         System.out.println("Cost: " + power.getCost());
