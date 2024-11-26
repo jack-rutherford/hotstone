@@ -24,7 +24,6 @@ public class TestSpanishDeck {
     public void makeDeck(){
         player = Player.FINDUS;
         deck = new SpanishDeck(player);
-        
     }
 
     @Test
