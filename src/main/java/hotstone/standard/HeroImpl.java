@@ -2,6 +2,7 @@ package hotstone.standard;
 
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.framework.Status;
 
 public abstract class HeroImpl implements Hero {
     private int mana;
@@ -17,9 +18,18 @@ public abstract class HeroImpl implements Hero {
         this.active = active;
         this.type = type;
         this.owner = owner;
+        this.power = createPower();
     }
 
     protected abstract Power createPower();
+
+    public Status usePower(StandardHotStoneGame game) {
+        System.out.println("Standard Power used");
+        System.out.println("Name: " + power.getName());
+        System.out.println("Description: " + power.getDescription());
+        System.out.println("Cost: " + power.getCost());
+        return Status.OK;
+    }
 
     /**
      * Get the amount of mana this hero has available
@@ -70,7 +80,7 @@ public abstract class HeroImpl implements Hero {
      *
      * @return the type of hero
      */
-    public String getType(){
+    public String getType() {
         return type;
     }
 
@@ -83,11 +93,11 @@ public abstract class HeroImpl implements Hero {
         return owner;
     }
 
-    public void setPower(Power power){
+    public void setPower(Power power) {
         this.power = power;
     }
 
-    public Power getPower(){
+    public Power getPower() {
         return power;
     }
 }

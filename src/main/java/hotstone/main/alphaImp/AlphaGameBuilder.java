@@ -9,6 +9,7 @@ import hotstone.framework.WinChecker;
 import hotstone.main.herotypes.Baby;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
+import hotstone.standard.StandardDeck;
 
 public class AlphaGameBuilder implements GameBuilder {
 

@@ -4,7 +4,6 @@ import java.util.Stack;
 
 import hotstone.framework.Card;
 import hotstone.framework.Deck;
-import hotstone.framework.Deck.CardNotFoundException;
 
 public class StandardDeck implements Deck {
     protected Stack<Card> cards;

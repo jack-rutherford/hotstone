@@ -252,11 +252,16 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
 
-    //Powers not yet implemented
-
-    HeroImpl playerHero = player_to_info.get(who).hero();
+    HeroImpl playerHero = (HeroImpl) getHero(who);
+    // HeroImpl opponent = (HeroImpl) getHero(getPlayerInTurn() == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
 
     Power powerToUse = playerHero.getPower();
+    if(playerHero.getMana() < powerToUse.getCost()) {
+      return Status.NO_MANA;
+    }
+
+    playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
+    playerHero.usePower(this);
     return Status.OK;
   }
 

@@ -1,7 +1,5 @@
 package hotstone.standard;
 
-/** Enum representing the two players in the game. */
-
 public class Power {
     private String name;
     private String description;

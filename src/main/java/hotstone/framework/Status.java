@@ -47,5 +47,5 @@ public enum Status {
 
   // The status code below is only relevant if you implement ThetaStone
   // If attacking hero or non-taunt minion while taunt minion on field
-  ATTACK_NOT_ALLOWED_ON_NON_TAUNT_MINION,
+  ATTACK_NOT_ALLOWED_ON_NON_TAUNT_MINION, NO_MANA, INVALID,
 }
