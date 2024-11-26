@@ -215,7 +215,7 @@ public class StandardHotStoneGame implements Game {
 
     // Don't try and take a card from the hand if it's a card that comes from a power
     if(!playableCard.isPowerCard()){
-      try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {`};
+      try { handToRemoveCardFrom.takeCard(indexOfCardInHand); } catch(CardNotFoundException e) {};
     }
 
     return Status.OK;
