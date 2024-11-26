@@ -258,7 +258,7 @@ public class StandardHotStoneGame implements Game {
 
     Power powerToUse = playerHero.getPower();
     if(playerHero.getMana() < powerToUse.getCost()) {
-      return Status.NO_MANA;
+      return Status.NOT_ENOUGH_MANA;
     }
 
     playerHero.setMana(playerHero.getMana() - powerToUse.getCost());

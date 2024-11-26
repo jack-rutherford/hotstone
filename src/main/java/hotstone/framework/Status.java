@@ -27,7 +27,7 @@ public enum Status {
   // Everything went OK
   OK,
   // Codes for failure situations
-
+  
   // Not enough mana to play card, use power, etc.
   NOT_ENOUGH_MANA,
   // Trying to attack with a minion that is not active
@@ -47,5 +47,5 @@ public enum Status {
 
   // The status code below is only relevant if you implement ThetaStone
   // If attacking hero or non-taunt minion while taunt minion on field
-  ATTACK_NOT_ALLOWED_ON_NON_TAUNT_MINION, NO_MANA, INVALID,
+  ATTACK_NOT_ALLOWED_ON_NON_TAUNT_MINION
 }
