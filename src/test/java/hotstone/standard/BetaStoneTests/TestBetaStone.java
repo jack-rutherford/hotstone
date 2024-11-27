@@ -1,24 +1,24 @@
 package hotstone.standard.BetaStoneTests;
 
-import hotstone.framework.*;
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import hotstone.framework.Card;
 import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
 import hotstone.main.betaImp.BetaElixirCollector;
 import hotstone.main.betaImp.BetaGameBuilder;
 import hotstone.main.betaImp.BetaWinChecker;
-import hotstone.standard.StandardHotStoneGame;
-
-import org.junit.jupiter.api.*;
-import static org.hamcrest.CoreMatchers.*;
-import static org.hamcrest.MatcherAssert.assertThat;
-
 import hotstone.standard.CardImpl;
-import hotstone.standard.StandardDeck;
-
-
+import hotstone.standard.StandardHotStoneGame;
 
 
 public class TestBetaStone {
-    private StandardHotStoneGame game;
+    private Game game;
     private BetaElixirCollector elixirCollector;
     private BetaWinChecker winChecker;
 
@@ -49,7 +49,7 @@ public class TestBetaStone {
     @Test
     public void testGetWinner() {
         Hero heroBeingAttacked = game.getHero(Player.FINDUS);
-        CardImpl fakeAttacker = new CardImpl("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
+        Card fakeAttacker = new CardImpl("FakeAttacker", 1, 5, 1, Player.PEDDERSEN);
 
         // Simulate setting hero health by reducing health through attacks or other means
         assertThat(heroBeingAttacked.getHealth(), is(10));
@@ -84,10 +84,10 @@ public class TestBetaStone {
     @Test
     public void testDeckDepletion() {
         // Deplete the deck
-        Deck findusesDeck = game.getDeck(Player.FINDUS);
+        // Deck findusesDeck = game.getDeck(Player.FINDUS);
 
         while (game.getDeckSize(Player.FINDUS) > 0) {
-
+            
         }
 
         int initialHealth = game.getHero(Player.FINDUS).getHealth();
