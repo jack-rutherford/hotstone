@@ -62,7 +62,7 @@ public class CardImpl implements Card {
      */
     public void setHealth(int healthChange) {
         // Make it so that health can't go above MAX_HEALTH
-        health = Math.min(MAX_HEALTH, health + healthChange);
+        health = Math.min(MAX_HEALTH, healthChange);
 
         if (health <= 0) {
             isAlive = false;

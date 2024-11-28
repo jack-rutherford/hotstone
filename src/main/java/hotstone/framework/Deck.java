@@ -1,7 +1,5 @@
 package hotstone.framework;
 
-import hotstone.framework.Deck.CardNotFoundException;
-
 /** Makes a deck for a given player. 
  * 
  */
