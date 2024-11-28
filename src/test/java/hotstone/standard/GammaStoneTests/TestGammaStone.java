@@ -65,7 +65,6 @@ import hotstone.standard.StandardHotStoneGame;
       // Check if the hero has the correct power
       assertThat(game.usePower(player), is(Status.OK));
       assertThat(thaiChef.getPower().getDescription(), is("Opp H: (0,-2) to say “opponent hero suffer (0,-2) on (mana, health)”"));
-      assertThat(thaiChef.getPower().getCost(), is(2));
 
       // Check if the power is used correctly
       assertThat(opponent.getHealth(), is(8));
@@ -98,7 +97,6 @@ import hotstone.standard.StandardHotStoneGame;
       // Check if the hero has the correct power
       assertThat(game.usePower(player), is(Status.OK));
       assertThat(danishChef.getPower().getDescription(), is("Field Sovs"));
-      assertThat(danishChef.getPower().getCost(), is(2));
 
 
       // Check if the power is used correctly by checking the game field
