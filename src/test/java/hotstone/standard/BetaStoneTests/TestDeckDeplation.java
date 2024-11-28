@@ -10,7 +10,7 @@ import hotstone.framework.Player;
 import hotstone.main.betaImp.BetaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
 
-public class DeckDeplationTest {
+public class TestDeckDeplation {
     
     private Game game;
 

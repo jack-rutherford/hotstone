@@ -47,4 +47,21 @@ public class TestDishDeck {
         Card thirdCard = deck.draw();
         assertTrue(thirdCard.getManaCost() <=4);
     }
+
+    @Test
+    public void eachCardPresentTwice() throws CardNotFoundException{
+        Card[] cards = new Card[24];
+        for (int i = 0; i < 24; i++){
+            cards[i] = deck.draw();
+        }
+        for (int i = 0; i < 24; i++){
+            int count = 0;
+            for (int j = 0; j < 24; j++){
+                if (cards[i].getName().equals(cards[j].getName())){
+                    count++;
+                }
+            }
+            assertThat(count, is(2));
+        }
+    }
 }

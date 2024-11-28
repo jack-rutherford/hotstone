@@ -1,5 +1,7 @@
 package hotstone.main.etaImp;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Stack;
 
 import hotstone.framework.Card;
@@ -13,22 +15,25 @@ public class EtaDeck extends StandardDeck{
     public EtaDeck(Player player){
         cards = new Stack<>();
         
-        Card brownRice = new CardImpl(GameConstants.BROWN_RICE_CARD,1,1,1, player);
-        Card frenchFries= new CardImpl(GameConstants.FRENCH_FRIES_CARD,1, 2, 1, player);
-        Card greenSalad = new CardImpl(GameConstants.GREEN_SALAD_CARD,2,2,3,player);
-        Card tomatoSalad = new CardImpl(GameConstants.TOMATO_SALAD_CARD,2,2,2,player);
-        Card pokeBowl = new CardImpl(GameConstants.POKE_BOWL_CARD,3,2,3,player);
-        Card pumpkinSoup = new CardImpl(GameConstants.PUMPKIN_SOUP_CARD, 4, 2, 7, player);
-        Card noodle = new CardImpl(GameConstants.NOODLE_SOUP_CARD,4,5,3,player);
-        Card springRolls = new CardImpl(GameConstants.SPRING_ROLLS_CARD, 5, 3, 7, player);
-        Card bakedSalmon = new CardImpl(GameConstants.BAKED_SALMON_CARD,5,8,2,player);
-        Card chickenCurry = new CardImpl(GameConstants.CHICKEN_CURRY_CARD, 6, 4, 4, player);
-        Card beefBurger = new CardImpl(GameConstants.BEEF_BURGER_CARD, 6, 8, 6,player);
-        Card filetMignon = new CardImpl(GameConstants.FILET_MIGNON_CARD,7,9,5,player);
-        
-        shuffledCards = new Card[] {brownRice,brownRice,frenchFries,frenchFries,greenSalad,greenSalad,
-            tomatoSalad,tomatoSalad,pokeBowl,pokeBowl,pumpkinSoup,pumpkinSoup,noodle,noodle,springRolls,
-            springRolls,bakedSalmon,bakedSalmon,chickenCurry,chickenCurry,beefBurger,beefBurger,filetMignon,filetMignon};
+        List<Card> cardList = Arrays.asList(
+            new CardImpl(GameConstants.BROWN_RICE_CARD,1,1,1, player),
+            new CardImpl(GameConstants.FRENCH_FRIES_CARD,1, 2, 1, player),
+            new CardImpl(GameConstants.GREEN_SALAD_CARD,2,2,3,player),
+            new CardImpl(GameConstants.TOMATO_SALAD_CARD,2,2,2,player),
+            new CardImpl(GameConstants.POKE_BOWL_CARD,3,2,3,player),
+            new CardImpl(GameConstants.PUMPKIN_SOUP_CARD, 4, 2, 7, player),
+            new CardImpl(GameConstants.NOODLE_SOUP_CARD,4,5,3,player),
+            new CardImpl(GameConstants.SPRING_ROLLS_CARD, 5, 3, 7, player),
+            new CardImpl(GameConstants.BAKED_SALMON_CARD,5,8,2,player),
+            new CardImpl(GameConstants.CHICKEN_CURRY_CARD, 6, 4, 4, player),
+            new CardImpl(GameConstants.BEEF_BURGER_CARD, 6, 8, 6,player),
+            new CardImpl(GameConstants.FILET_MIGNON_CARD,7,9,5,player)
+        );
+        shuffledCards = new Card[cardList.size() * 2];
+        for (int i = 0; i < cardList.size(); i++) {
+            shuffledCards[2 * i] = cardList.get(i);
+            shuffledCards[2 * i + 1] = cardList.get(i);
+        }
 
         shuffle();
         topThree(); 
