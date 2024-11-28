@@ -1,11 +1,10 @@
 
 package hotstone.standard.GammaStoneTests;
 
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.*;
-import static org.hamcrest.CoreMatchers.*;
-import static org.hamcrest.MatcherAssert.assertThat;
 
 import hotstone.framework.Game;
 import hotstone.framework.GameBuilder;
@@ -40,7 +39,6 @@ import hotstone.standard.StandardHotStoneGame;
    public void testThaiChef() {
       Player player = game.getPlayerInTurn();
       Hero hero = game.getHero(player);
-      Hero opponent = game.getHero(player == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
 
       // Check if the hero has the correct health
       assertThat(hero.getHealth(), is(10));
@@ -82,8 +80,6 @@ import hotstone.standard.StandardHotStoneGame;
       // Check to see if the player is Peddersen
       assertThat(player, is(Player.PEDDERSEN));
 
-      Hero opponent = game.getHero(player == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
-
       // Check if the hero has the correct health
       assertThat(hero.getHealth(), is(10));
 
@@ -96,7 +92,6 @@ import hotstone.standard.StandardHotStoneGame;
       game.endTurn();
       Player player = game.getPlayerInTurn();
       Hero hero = game.getHero(player);
-      Hero opponent = game.getHero(player == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
 
       HeroImpl danishChef = (HeroImpl) hero; // Cast hero to DanishChef
 

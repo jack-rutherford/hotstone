@@ -30,21 +30,17 @@ package hotstone.standard.AlphaStoneTests;
  *      Aarhus University
  */
 
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import hotstone.framework.Card;
+import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.main.alphaImp.AlphaGameBuilder;
 import hotstone.standard.StandardHotStoneGame;
-
-import org.junit.jupiter.api.*;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.hamcrest.CoreMatchers.*;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertNull;
-
-import hotstone.framework.Game;
 
 /**
  * Template for your own ongoing TDD process.

@@ -1,9 +1,9 @@
 package hotstone.standard.AlphaStoneTests;
 
-import org.junit.jupiter.api.*;
-
-import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Player;
 import hotstone.main.herotypes.Baby;
@@ -11,13 +11,13 @@ import hotstone.main.herotypes.Baby;
 public class TestHeroes {
 
     private Player mockPlayer1;
-    private Player mockPlayer2;
+    // private Player mockPlayer2;
     private Baby baby;
 
     @BeforeEach
     public void setUp() {
         mockPlayer1 = Player.FINDUS;
-        mockPlayer2 = Player.PEDDERSEN;
+        // mockPlayer2 = Player.PEDDERSEN;
         baby = new Baby(3, 30, true, "Baby", mockPlayer1);
     }
 
