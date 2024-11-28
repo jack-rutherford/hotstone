@@ -1,6 +1,7 @@
 package hotstone.standard;
 
 import hotstone.framework.Card;
+import hotstone.framework.Effect;
 import hotstone.framework.Player;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,7 +11,7 @@ import lombok.Setter;
  * 
  */
 public class CardImpl implements Card {
-
+    //#region Fields, Getters, and Setters
     @Getter private final String name;
     @Getter @Setter private int manaCost;
     @Getter @Setter private int attack;
@@ -18,10 +19,13 @@ public class CardImpl implements Card {
     @Getter private boolean isActive;
     @Getter private boolean isAlive;
     @Getter private final boolean isPowerCard;
-    @Getter private Player owner;
+    @Getter private final Player owner;         // Change from final if cards can be stolen (change owners) in future version
+    @Getter private final Effect effect;
 
     private final int MAX_HEALTH;
+    //#endregion
 
+    // #region Constructors
     public CardImpl(String name, int manaCost, int attack, int health, Player owner) {
         this.name = name;
         this.manaCost = manaCost;
@@ -32,6 +36,7 @@ public class CardImpl implements Card {
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
+        effect = null;
     }
 
     public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard) {
@@ -44,8 +49,24 @@ public class CardImpl implements Card {
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
+        effect = null;
     }
 
+    public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard, Effect effect) {
+        this.name = name;
+        this.manaCost = manaCost;
+        this.attack = attack;
+        this.health = health;
+        this.owner = owner;
+        this.isPowerCard = powerCard;
+        isActive = false;
+        isAlive = true;
+        MAX_HEALTH = health;
+        this.effect = effect;
+    }
+    // #endregion
+
+    // #region Methods
     /**
      * Sets the activity of the card.
      * 

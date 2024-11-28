@@ -237,16 +237,20 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status playCard(Player who, Card cardToPlay) {
 
-    ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
     Hand handToRemoveCardFrom = getInfoFrom(who).hand(); 
-
     int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
     CardImpl playableCard = (CardImpl) cardToPlay;
+    
     if(indexOfCardInHand == -1 && !playableCard.isPowerCard()) { 
       //This card doesn't actually exist in their hand... so they don't own it.
       return Status.NOT_OWNER;
     }
+    
+    if(playableCard.getEffect() != null) {
+      playableCard.getEffect().play(this, who, indexOfCardInHand);
+    }
 
+    ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
     fieldToAddCardTo.add(cardToPlay);
 
     // Don't try and take a card from the hand if it's a card that comes from a power
