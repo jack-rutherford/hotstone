@@ -1,7 +1,5 @@
 package hotstone.standard;
 
-import javax.annotation.PostConstruct;
-
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
@@ -23,9 +21,9 @@ public abstract class HeroImpl implements Hero {
         this.active = active;
         this.type = type;
         this.owner = owner;
+        initializePower();
     }
 
-    @PostConstruct
     public void initializePower() {
         this.power = createPower();
     }

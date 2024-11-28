@@ -91,4 +91,24 @@ public class CardImpl implements Card {
         }
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+
+        if (obj instanceof CardImpl card) {
+            return card.getName().equals(name) && card.getOwner().equals(owner);
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = name.hashCode();
+        result = 31 * result + owner.hashCode();
+        return result;
+    }
+
 }

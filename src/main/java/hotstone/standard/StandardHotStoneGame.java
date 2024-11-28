@@ -82,6 +82,8 @@ public class StandardHotStoneGame implements Game {
     } catch (CardNotFoundException e) {
       // This should never happen
     }
+
+    powerTurn = -1;
   }
 
   public final void startGameDraw() throws CardNotFoundException{
@@ -106,7 +108,7 @@ public class StandardHotStoneGame implements Game {
     Deck deck = getDeck(who);
     if(deck.size() == 0) {
       HeroImpl hero = getInfoFrom(who).hero();
-      hero.setHealth(hero.getHealth() - 2);
+      hero.setHealth(hero.getHealth() - GameConstants.HERO_HEALTH_PENALTY_ON_EMPTY_DECK);
     }
     Card card = deck.draw();
     getInfoFrom(who).hand().addCard(card);

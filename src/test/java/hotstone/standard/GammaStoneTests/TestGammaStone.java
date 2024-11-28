@@ -6,6 +6,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.GameBuilder;
 import hotstone.framework.Hero;
@@ -13,6 +14,7 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.main.gammaImp.GammaGameBuilder;
 import hotstone.standard.CardImpl;
+import hotstone.standard.GameConstants;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.StandardHotStoneGame;
  
@@ -100,7 +102,9 @@ import hotstone.standard.StandardHotStoneGame;
 
 
       // Check if the power is used correctly by checking the game field
-      assertThat(game.getCardInField(player, 0), is(new CardImpl("Sovs", 2, 1, 1, player)));
+      Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, player, true);
+      Card playerFieldCard = game.getCardInField(player, 0);
+      assertThat(playerFieldCard, is(sovs));
    }
 
   }
