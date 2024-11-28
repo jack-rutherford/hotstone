@@ -26,11 +26,13 @@ import hotstone.observer.GameObserver;
 public class StandardHotStoneGame implements Game {
   //#region Fields
   //Do not hard-code any of these - instead go to the gamebuilder!
-  int currentTurn;
-  ElixirCollector elixirCollector;
-  WinChecker gameWinChecker;
-  HeroImpl findusHero;
-  HeroImpl pedderHero;
+  private int currentTurn;
+  private ElixirCollector elixirCollector;
+  private WinChecker gameWinChecker;
+  private HeroImpl findusHero;
+  private HeroImpl pedderHero;
+  private int powerTurn; // The last turn the power was used
+
   //#endregion
   //#region PlayerInfo
   /*
@@ -291,6 +293,10 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status usePower(Player who) {
 
+    if(powerTurn == currentTurn) {
+      return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
+    }
+
     HeroImpl playerHero = (HeroImpl) getHero(who);
     // HeroImpl opponent = (HeroImpl) getHero(getPlayerInTurn() == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
 
@@ -301,6 +307,8 @@ public class StandardHotStoneGame implements Game {
 
     playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
     Status status = playerHero.usePower(this, who);
+
+    powerTurn = currentTurn;
     return status;
   }
 
