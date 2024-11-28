@@ -1,25 +1,12 @@
 package hotstone.standard;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
 public class Power {
-    private String name;
-    private String description;
-    private int cost;
+    @Getter private final String name;
+    @Getter private final String description;
+    @Getter private final int cost;
 
-    public Power(String name, String description, int cost) {
-        this.name = name;
-        this.description = description;
-        this.cost = cost;
-    }
-
-    public String getName(){
-        return name;
-    }
-
-    public String getDescription(){
-        return description;
-    }
-
-    public int getCost(){
-        return cost;
-    }
 }
