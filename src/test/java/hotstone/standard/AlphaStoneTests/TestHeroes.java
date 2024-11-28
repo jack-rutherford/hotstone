@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Player;
 import hotstone.main.herotypes.Baby;
+import hotstone.standard.GameConstants;
 
 public class TestHeroes {
 
@@ -39,8 +40,14 @@ public class TestHeroes {
 
     @Test
     public void testSetHealth() {
-        baby.setHealth(25);
-        assertThat(baby.getHealth(), is(25));
+        baby.setHealth(21);
+        assertThat(baby.getHealth(), is(21));
+    }
+
+    @Test
+    public void testSetHealthPastMaxHealth() {
+        baby.setHealth(GameConstants.HERO_MAX_HEALTH + 1);
+        assertThat(baby.getHealth(), is(GameConstants.HERO_MAX_HEALTH));
     }
 
     @Test

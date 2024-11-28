@@ -3,17 +3,17 @@
  */
 
 package hotstone.standard.AlphaStoneTests;
-import hotstone.framework.Card;
-import hotstone.framework.Deck;
-import hotstone.framework.Player;
-import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.alphaImp.SpanishDeck;
-
-import org.junit.jupiter.api.*;
-
-import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import hotstone.framework.Card;
+import hotstone.framework.Deck;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.framework.Player;
+import hotstone.main.alphaImp.SpanishDeck;
 public class TestSpanishDeck {
     private Deck deck;
     private Player player;
@@ -47,9 +47,10 @@ public class TestSpanishDeck {
             deck.draw();
         }
         assertThat(deck.size(),is(0));
-        assertThrows(CardNotFoundException.class, () -> {
+        CardNotFoundException exception = assertThrows(CardNotFoundException.class, () -> {
             deck.draw();
         });
+        assertThat(exception.getMessage(), is("Card not found"));
     }
 
     void assertCard(Card card, String name, int mana, int attack, int health,Player player ) {

@@ -107,6 +107,7 @@ public class CardImpl implements Card {
         if (health <= 0) {
             isAlive = false;
             isActive = false;
+            health = 0;
         }
     }
 

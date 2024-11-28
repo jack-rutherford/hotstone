@@ -9,7 +9,7 @@ import lombok.Setter;
 
 public abstract class HeroImpl implements Hero {
     @Getter @Setter private int mana;
-    @Getter @Setter private int health;
+    @Getter private int health;
     @Getter @Setter private boolean active;
     @Getter private final String type;
     @Getter private final Player owner;
@@ -29,6 +29,19 @@ public abstract class HeroImpl implements Hero {
     }
 
     protected abstract Power createPower();
+
+    /**
+     * Set the health of the hero
+     * Don't allow health to go over the game constant max health
+     * @param health
+     */
+    public void setHealth(int health) {
+        if(health > GameConstants.HERO_MAX_HEALTH) {
+            this.health = GameConstants.HERO_MAX_HEALTH;
+        } else {
+            this.health = health;
+        }
+    }
 
     public Status usePower(Game game, Player who) {
         System.out.println("Power used");

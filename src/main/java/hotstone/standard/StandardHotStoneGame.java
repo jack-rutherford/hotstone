@@ -251,6 +251,7 @@ public class StandardHotStoneGame implements Game {
     }
     
     if(playableCard.getEffect() != null) {
+      // TODO: Implement this and effects
       // playableCard.getEffect().play(this, who, indexOfCardInHand);
     }
 
