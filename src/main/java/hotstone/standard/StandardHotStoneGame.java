@@ -9,8 +9,6 @@ package hotstone.standard;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import javax.annotation.PostConstruct;
-
 import hotstone.framework.Card;
 import hotstone.framework.Deck;
 import hotstone.framework.Deck.CardNotFoundException;
@@ -76,10 +74,15 @@ public class StandardHotStoneGame implements Game {
     StandardDeck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
         new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<>()));
+    
+    try {
+      startGameDraw();
+    } catch (CardNotFoundException e) {
+      // This should never happen
+    }
   }
 
-  @PostConstruct
-  public void startGameDraw() throws CardNotFoundException{
+  public final void startGameDraw() throws CardNotFoundException{
     // The first player should draw a card as soon as the game starts
     drawCard(getPlayerInTurn());
   }
@@ -102,9 +105,9 @@ public class StandardHotStoneGame implements Game {
     if(deck.size() == 0) {
       HeroImpl hero = getInfoFrom(who).hero();
       hero.setHealth(hero.getHealth() - 2);
-      return null;
     }
     Card card = deck.draw();
+    getInfoFrom(who).hand().addCard(card);
     return card;
   }
 

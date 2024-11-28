@@ -85,15 +85,14 @@ public class TestBetaStone {
     public void testDeckDepletion() {
         // Deplete the deck
         // Deck findusesDeck = game.getDeck(Player.FINDUS);
-
         while (game.getDeckSize(Player.FINDUS) > 0) {
-            
+            game.endTurn();
         }
 
         int initialHealth = game.getHero(Player.FINDUS).getHealth();
         if (game.getDeckSize(Player.FINDUS) == 0) {
-            // Simulate the penalty for drawing from an empty deck
-            game.getHero(Player.FINDUS).getHealth(); // Reduce health by 2
+            game.endTurn(); 
+            game.endTurn();// Increment the turn (twice) to make findus draw a card and take 2 damage
         }
         assertThat(game.getHero(Player.FINDUS).getHealth(), is(initialHealth - 2));
     }
