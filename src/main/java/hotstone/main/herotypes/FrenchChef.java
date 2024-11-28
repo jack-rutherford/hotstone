@@ -20,11 +20,15 @@ public class FrenchChef extends HeroImpl {
 
     @Override
     protected Power createPower() {
-        return new Power("Redwine", "Opp M: (0,-2)", 0);
+        return new Power("Redwine",
+                  "Opp M: (0,-2) to say \"Opponent Minion suffer (0,-2) on (attack, health)\"",
+                         2);
     }
 
     @Override
     public Status usePower(Game game, Player who) {
+        super.usePower(game, who);
+        // Power Redwine: Opp M: (0,-2)
         Player opponent = Utility.computeOpponent(who);
 
         // Get the opponents field and change it to an ArrayList so we can get its size

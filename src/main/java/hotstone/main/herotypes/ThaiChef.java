@@ -3,6 +3,7 @@ package hotstone.main.herotypes;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.Utility;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.Power;
 
@@ -23,7 +24,7 @@ public class ThaiChef extends HeroImpl{
     public Status usePower(Game game, Player who) {
         // Power Chili: Opp H: (0,-2) to say “opponent hero suffer (0,-2) on (mana, health)”
         super.usePower(game, who);
-        HeroImpl opponent = (HeroImpl) game.getHero(game.getPlayerInTurn() == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
+        HeroImpl opponent = (HeroImpl) game.getHero(Utility.computeOpponent(who));
         opponent.setHealth(opponent.getHealth() - 2);
         return Status.OK;
     }
