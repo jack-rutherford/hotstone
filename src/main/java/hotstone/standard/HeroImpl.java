@@ -2,6 +2,7 @@ package hotstone.standard;
 
 import javax.annotation.PostConstruct;
 
+import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
@@ -31,7 +32,7 @@ public abstract class HeroImpl implements Hero {
 
     protected abstract Power createPower();
 
-    public Status usePower(StandardHotStoneGame game) {
+    public Status usePower(Game game) {
         System.out.println("Power used");
         System.out.println("Name: " + power.getName());
         System.out.println("Description: " + power.getDescription());
