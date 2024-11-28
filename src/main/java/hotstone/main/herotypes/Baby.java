@@ -12,6 +12,6 @@ public class Baby extends HeroImpl{
 
     @Override
     public Power createPower() {
-        return new Power("Cute", "Cute", 2);
+        return new Power("Cute", "Cute");
     }
 }

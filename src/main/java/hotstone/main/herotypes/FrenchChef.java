@@ -21,8 +21,7 @@ public class FrenchChef extends HeroImpl {
     @Override
     protected Power createPower() {
         return new Power("Redwine",
-                  "Opp M: (0,-2) to say \"Opponent Minion suffer (0,-2) on (attack, health)\"",
-                         2);
+                  "Opp M: (0,-2) to say \"Opponent Minion suffer (0,-2) on (attack, health)\"");
     }
 
     @Override

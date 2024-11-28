@@ -36,7 +36,7 @@ public abstract class HeroImpl implements Hero {
         System.out.println("Power used");
         System.out.println("Name: " + power.getName());
         System.out.println("Description: " + power.getDescription());
-        System.out.println("Cost: " + power.getCost());
+        System.out.println("Cost: " + GameConstants.HERO_POWER_COST);
         return Status.OK;
     }
 

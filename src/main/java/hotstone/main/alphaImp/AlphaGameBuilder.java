@@ -7,6 +7,7 @@ import hotstone.framework.GameBuilder;
 import hotstone.framework.Player;
 import hotstone.framework.WinChecker;
 import hotstone.main.herotypes.Baby;
+import hotstone.standard.GameConstants;
 import hotstone.standard.Hand;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.StandardDeck;
@@ -15,12 +16,12 @@ public class AlphaGameBuilder implements GameBuilder {
 
     @Override
     public HeroImpl getPlayer1Hero() {
-        return new Baby(3, 10, false, "type", Player.FINDUS);
+        return new Baby(3, 10, false, GameConstants.BABY_HERO_TYPE, Player.FINDUS);
     }
 
     @Override
     public HeroImpl getPlayer2Hero() {
-        return new Baby(3, 10, false, "type", Player.PEDDERSEN);
+        return new Baby(3, 10, false, GameConstants.BABY_HERO_TYPE, Player.PEDDERSEN);
     }
 
     @Override

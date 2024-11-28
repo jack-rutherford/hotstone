@@ -5,6 +5,7 @@ import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.standard.CardImpl;
+import hotstone.standard.GameConstants;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.Power;
 
@@ -16,16 +17,15 @@ public class DanishChef extends HeroImpl{
 
     @Override
     public Power createPower() {
-        return new Power("Sovs", 
-                  "Field Sovs", 
-                  2);
+        return new Power(GameConstants.SOVS_CARD, 
+                  "Field Sovs");
     }
 
     @Override
     public Status usePower(Game game, Player who) {
         super.usePower(game, who);
         // The danish chefs power will field a special minion "Sovs" of value (attack, health) = (1, 1).
-        Card sovs = new CardImpl("Sovs", 2, 1, 1, getOwner(), true);
+        Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, getOwner(), true);
         Status status = game.playCard(getOwner(), sovs);
         return status;
     }

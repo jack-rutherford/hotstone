@@ -300,12 +300,11 @@ public class StandardHotStoneGame implements Game {
     HeroImpl playerHero = (HeroImpl) getHero(who);
     // HeroImpl opponent = (HeroImpl) getHero(getPlayerInTurn() == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
 
-    Power powerToUse = playerHero.getPower();
-    if(playerHero.getMana() < powerToUse.getCost()) {
+    if(playerHero.getMana() < GameConstants.HERO_POWER_COST) {
       return Status.NOT_ENOUGH_MANA;
     }
 
-    playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
+    playerHero.setMana(playerHero.getMana() - GameConstants.HERO_POWER_COST);
     Status status = playerHero.usePower(this, who);
 
     powerTurn = currentTurn;

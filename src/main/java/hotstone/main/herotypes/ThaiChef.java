@@ -16,8 +16,7 @@ public class ThaiChef extends HeroImpl{
     @Override
     public Power createPower() {
         return new Power("Chili", 
-                  "Opp H: (0,-2) to say “opponent hero suffer (0,-2) on (mana, health)”",
-                  2);
+                  "Opp H: (0,-2) to say “opponent hero suffer (0,-2) on (mana, health)”");
     }
 
     @Override

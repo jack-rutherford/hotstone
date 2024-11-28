@@ -20,8 +20,7 @@ public class ItalianChef extends HeroImpl {
     @Override
     public Power createPower() {
         return new Power("Pasta", 
-                  "M: (+2,0) to say \"Minion gets (+2,0) on (attack, health)\"",
-                  0);
+                  "M: (+2,0) to say \"Minion gets (+2,0) on (attack, health)\"");
     }
 
     @Override
