@@ -1,6 +1,5 @@
 package hotstone.main.deltaImp;
 
-import java.util.Random;
 import java.util.Stack;
 
 import hotstone.framework.Card;
@@ -10,9 +9,6 @@ import hotstone.standard.StandardDeck;
 
 public class DishDeck extends StandardDeck{
     
-    Stack<Card> cards; 
-    Card[] shuffledCards;
-    final int size = 24;
     public DishDeck(Player player){
         cards = new Stack<>();
         
@@ -36,57 +32,5 @@ public class DishDeck extends StandardDeck{
         shuffle();
         topThree(); 
         populateCards();
-    }
-
-
-    
-    private void shuffle(){
-        Random random = new Random();
-        for(int i =0; i < size; i++ ){
-            int randomIndex = random.nextInt(size);
-            swap(i,randomIndex);
-        }
-    }
-
-    private void swap(int i , int j){
-        Card tempCard = shuffledCards[i];
-        shuffledCards[i] = shuffledCards[j];
-        shuffledCards[j] = tempCard;
-    }
-
-
-    private void topThree(){
-        // Adds card with a cost of one to the top.
-        for(int i =0; i < size; i++ ){
-            Card currCard = shuffledCards[i];
-            if(currCard.getManaCost() == 1){
-                swap(i, size -1);
-                break; 
-            }
-        }
-
-        // Adds a card with a cost of 2 or less as the second to last card.
-        for(int i =0; i < size-1; i++ ){
-            Card currCard = shuffledCards[i];
-            if(currCard.getManaCost() <= 2){
-                swap(i, size -2);
-                break; 
-            }
-        }
-
-        // Adds a card with a cost of 2 or less as the second to last card.
-        for(int i =0; i < size-2; i++ ){
-            Card currCard = shuffledCards[i];
-            if(currCard.getManaCost() <= 4){
-                swap(i, size -3);
-                break; 
-            }
-        }
-    }
-
-    private void populateCards(){
-        for(int i =0; i < size; i++ ){
-            cards.push(shuffledCards[i]);
-        }
     }
 }

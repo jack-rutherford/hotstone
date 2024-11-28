@@ -5,13 +5,12 @@ import java.util.Stack;
 
 import hotstone.framework.Card;
 import hotstone.framework.Deck;
-import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.Player;
 import hotstone.standard.CardImpl;
 
 public class EtaDeck implements Deck{
     Stack<Card> cards; 
-Card[] shuffledCards;
+    Card[] shuffledCards;
     final int size = 24;
     public EtaDeck(Player player){
         cards = new Stack<>();
