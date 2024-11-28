@@ -74,7 +74,7 @@ public class TestAlphaStone {
   public void shouldHaveUnoDosTresCardsInitially() {
     // Given a game, Findus has 3 cards in hand
     int count = game.getHandSize(Player.FINDUS);
-    assertThat(count, is(3));
+    assertThat(count, is(4)); // 4 because you start with 3 and then immediately draw a card
     // And these are ordered Tres, Dos, Uno in slot 0,1,2
 
     // Given card 0 in the hand
