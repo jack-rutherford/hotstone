@@ -20,9 +20,9 @@ public class ThaiChef extends HeroImpl{
     }
 
     @Override
-    public Status usePower(Game game) {
+    public Status usePower(Game game, Player who) {
         // Power Chili: Opp H: (0,-2) to say “opponent hero suffer (0,-2) on (mana, health)”
-        super.usePower(game);
+        super.usePower(game, who);
         HeroImpl opponent = (HeroImpl) game.getHero(game.getPlayerInTurn() == Player.FINDUS ? Player.PEDDERSEN : Player.FINDUS);
         opponent.setHealth(opponent.getHealth() - 2);
         return Status.OK;

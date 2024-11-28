@@ -32,7 +32,7 @@ public abstract class HeroImpl implements Hero {
 
     protected abstract Power createPower();
 
-    public Status usePower(Game game) {
+    public Status usePower(Game game, Player who) {
         System.out.println("Power used");
         System.out.println("Name: " + power.getName());
         System.out.println("Description: " + power.getDescription());

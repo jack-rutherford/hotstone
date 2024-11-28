@@ -22,8 +22,8 @@ public class DanishChef extends HeroImpl{
     }
 
     @Override
-    public Status usePower(Game game) {
-        super.usePower(game);
+    public Status usePower(Game game, Player who) {
+        super.usePower(game, who);
         // The danish chefs power will field a special minion "Sovs" of value (attack, health) = (1, 1).
         Card sovs = new CardImpl("Sovs", 2, 1, 1, getOwner(), true);
         Status status = game.playCard(getOwner(), sovs);

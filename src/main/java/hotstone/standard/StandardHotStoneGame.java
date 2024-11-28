@@ -247,7 +247,7 @@ public class StandardHotStoneGame implements Game {
     }
     
     if(playableCard.getEffect() != null) {
-      playableCard.getEffect().play(this, who, indexOfCardInHand);
+      // playableCard.getEffect().play(this, who, indexOfCardInHand);
     }
 
     ArrayList<Card> fieldToAddCardTo = getInfoFrom(who).field();
@@ -300,7 +300,7 @@ public class StandardHotStoneGame implements Game {
     }
 
     playerHero.setMana(playerHero.getMana() - powerToUse.getCost());
-    Status status = playerHero.usePower(this);
+    Status status = playerHero.usePower(this, who);
     return status;
   }
 
