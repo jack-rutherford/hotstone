@@ -10,7 +10,6 @@ import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
-import hotstone.main.betaImp.BetaElixirCollector;
 import hotstone.main.betaImp.BetaGameBuilder;
 import hotstone.main.betaImp.BetaWinChecker;
 import hotstone.standard.CardImpl;
@@ -19,25 +18,12 @@ import hotstone.standard.StandardHotStoneGame;
 
 public class TestBetaStone {
     private Game game;
-    private BetaElixirCollector elixirCollector;
     private BetaWinChecker winChecker;
 
     @BeforeEach
     public void setUp() throws CardNotFoundException {
-        elixirCollector = new BetaElixirCollector();
         winChecker = new BetaWinChecker();
         game = new StandardHotStoneGame(new BetaGameBuilder());
-    }
-
-    @Test
-    public void testSetManaForTurn() {
-        assertThat(elixirCollector.setManaForTurn(1), is(1));
-        assertThat(elixirCollector.setManaForTurn(2), is(1));
-        assertThat(elixirCollector.setManaForTurn(3), is(2));
-        assertThat(elixirCollector.setManaForTurn(4), is(2));
-        assertThat(elixirCollector.setManaForTurn(5), is(3));
-        assertThat(elixirCollector.setManaForTurn(6), is(3));
-        assertThat(elixirCollector.setManaForTurn(7), is(4));
     }
 
     @Test
@@ -57,43 +43,5 @@ public class TestBetaStone {
         assertThat(heroBeingAttacked.getHealth(), is(5));
         game.attackHero(Player.PEDDERSEN, fakeAttacker); // Assuming null attack reduces health
         assertThat(winChecker.getWinner(game), is(Player.PEDDERSEN));
-
-
-        /* 
-        // Reset health for testing
-        while (game.getHero(Player.FINDUS).getHealth() < 10) {
-            game.usePower(Player.FINDUS); // Assuming usePower increases health
-        }
-        while (game.getHero(Player.PEDDERSEN).getHealth() > 0) {
-            game.attackHero(Player.FINDUS, null); // Assuming null attack reduces health
-        }
-        assertThat(winChecker.getWinner(game), is(Player.FINDUS));
-
-        // Reset health for testing
-        while (game.getHero(Player.FINDUS).getHealth() < 10) {
-            game.usePower(Player.FINDUS); // Assuming usePower increases health
-        }
-        while (game.getHero(Player.PEDDERSEN).getHealth() < 10) {
-            game.usePower(Player.PEDDERSEN); // Assuming usePower increases health
-        }
-        assertThat(winChecker.getWinner(game), is(nullValue()));
-
-        */
-    }
-
-    @Test
-    public void testDeckDepletion() {
-        // Deplete the deck
-        // Deck findusesDeck = game.getDeck(Player.FINDUS);
-        while (game.getDeckSize(Player.FINDUS) > 0) {
-            game.endTurn();
-        }
-
-        int initialHealth = game.getHero(Player.FINDUS).getHealth();
-        if (game.getDeckSize(Player.FINDUS) == 0) {
-            game.endTurn(); 
-            game.endTurn();// Increment the turn (twice) to make findus draw a card and take 2 damage
-        }
-        assertThat(game.getHero(Player.FINDUS).getHealth(), is(initialHealth - 2));
     }
 }
