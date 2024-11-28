@@ -98,7 +98,13 @@ public class CardImpl implements Card {
         }
 
         if (obj instanceof CardImpl card) {
-            return card.getName().equals(name) && card.getOwner().equals(owner);
+            return card.getName().equals(name) 
+                && card.getOwner().equals(owner) 
+                && card.getHealth() == health
+                && card.getAttack() == attack
+                && card.getManaCost() == manaCost
+                && card.isPowerCard() == isPowerCard;
+                // && card.getEffect().equals(effect); // This is commented out because effect does not handle if it is null
         }
 
         return false;
@@ -107,7 +113,8 @@ public class CardImpl implements Card {
     @Override
     public int hashCode() {
         int result = name.hashCode();
-        result = 31 * result + owner.hashCode();
+        result = 31 * result + owner.hashCode()
+            + health + attack + manaCost + (isPowerCard ? 1 : 0);
         return result;
     }
 
