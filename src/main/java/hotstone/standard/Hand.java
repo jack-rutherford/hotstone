@@ -10,7 +10,7 @@ import hotstone.framework.Deck.CardNotFoundException;
  */
 
 public class Hand  {
-    private ArrayList<Card> cards;
+    private final ArrayList<Card> cards;
 
     public Hand(){
         cards = new ArrayList<>();
@@ -54,7 +54,7 @@ public class Hand  {
      */
     public Card takeCard(int cardIndex)throws CardNotFoundException{
         Card played = null;
-        if (cardIndex < cards.size() &&  cards.size() != 0){ //Forces only valid card draws.  
+        if (cardIndex < cards.size() &&  !cards.isEmpty()){ //Forces only valid card draws.  
             played = cards.get(cardIndex);
             cards.remove(cardIndex);
         }

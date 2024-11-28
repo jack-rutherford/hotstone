@@ -39,7 +39,9 @@ import org.junit.jupiter.api.Test;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
+import hotstone.framework.Status;
 import hotstone.main.alphaImp.AlphaGameBuilder;
+import hotstone.standard.GameConstants;
 import hotstone.standard.StandardHotStoneGame;
 
 /**
@@ -79,25 +81,21 @@ public class TestAlphaStone {
 
     // Given card 0 in the hand
     Card card = game.getCardInHand(Player.FINDUS, 0);
-    assertThat(card.getName(), is("Uno"));
+    assertThat(card.getName(), is(GameConstants.UNO_CARD));
     assertThat(card.getManaCost(), is(1));
     assertThat(card.getHealth(), is(1));
     assertThat(card.getAttack(), is(1));
     card = game.getCardInHand(Player.FINDUS, 1);
-    assertThat(card.getName(), is("Dos"));
+    assertThat(card.getName(), is(GameConstants.DOS_CARD));
     assertThat(card.getManaCost(), is(2));
     assertThat(card.getHealth(), is(2));
     assertThat(card.getAttack(), is(2));
     card = game.getCardInHand(Player.FINDUS, 2);
-    assertThat(card.getName(), is("Tres"));
+    assertThat(card.getName(), is(GameConstants.TRES_CARD));
     assertThat(card.getManaCost(), is(3));
     assertThat(card.getHealth(), is(3));
     assertThat(card.getAttack(), is(3));
   }
-
-
-
-
 
   @Test
   public void shouldChangePlayersInTurns() {
@@ -123,5 +121,10 @@ public class TestAlphaStone {
     assertThat(game.getWinner(), is(Player.FINDUS));
   }
 
+  @Test
+  public void cantUsePowerTwiceInOneTurn() {
+    assertThat(game.usePower(Player.FINDUS), is(Status.OK));
+    assertThat(game.usePower(Player.FINDUS), is(Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND));
+  }
 
 }

@@ -11,19 +11,38 @@ import lombok.Setter;
  * 
  */
 public class CardImpl implements Card {
-    //#region Fields, Getters, and Setters
-    @Getter private final String name;
-    @Getter @Setter private int manaCost;
-    @Getter @Setter private int attack;
-    @Getter private int health;
-    @Getter private boolean isActive;
-    @Getter private boolean isAlive;
-    @Getter private final boolean isPowerCard;
-    @Getter private final Player owner;         // Change from final if cards can be stolen (change owners) in future version
-    @Getter private final Effect effect;
+    // #region Fields, Getters, and Setters
+    @Getter 
+    private final String name;
+    
+    @Getter
+    @Setter
+    private int manaCost;
+    
+    @Getter
+    @Setter
+    private int attack;
+    
+    @Getter
+    private int health;
+    
+    @Getter
+    private boolean isActive;
+    
+    @Getter
+    private boolean isAlive;
+    
+    @Getter
+    private final boolean isPowerCard;
+    
+    @Getter
+    private final Player owner; // Change from final if cards can be stolen (change owners) in future version
+    
+    @Getter
+    private final Effect effect;
 
     private final int MAX_HEALTH;
-    //#endregion
+    // #endregion
 
     // #region Constructors
     public CardImpl(String name, int manaCost, int attack, int health, Player owner) {
@@ -98,13 +117,13 @@ public class CardImpl implements Card {
         }
 
         if (obj instanceof CardImpl card) {
-            return card.getName().equals(name) 
-                && card.getOwner().equals(owner) 
-                && card.getHealth() == health
-                && card.getAttack() == attack
-                && card.getManaCost() == manaCost
-                && card.isPowerCard() == isPowerCard;
-                // && card.getEffect().equals(effect); // This is commented out because effect does not handle if it is null
+            return card.getName().equals(name)
+                    && (owner != null ? owner.equals(card.getOwner()) : card.getOwner() == null)
+                    && card.getHealth() == health
+                    && card.getAttack() == attack
+                    && card.getManaCost() == manaCost
+                    && card.isPowerCard() == isPowerCard
+                    && (effect != null ? effect.equals(card.getEffect()) : card.getEffect() == null);
         }
 
         return false;
@@ -114,7 +133,7 @@ public class CardImpl implements Card {
     public int hashCode() {
         int result = name.hashCode();
         result = 31 * result + owner.hashCode()
-            + health + attack + manaCost + (isPowerCard ? 1 : 0);
+                + health + attack + manaCost + (isPowerCard ? 1 : 0);
         return result;
     }
 

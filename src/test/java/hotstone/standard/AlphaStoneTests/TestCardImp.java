@@ -7,6 +7,8 @@ import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import hotstone.standard.GameConstants;
+
 public class TestCardImp {
     private CardImpl card;
     private Player player;
@@ -17,7 +19,7 @@ public class TestCardImp {
      */
     @BeforeEach
     public void makeCard() {
-        card = new CardImpl("Uno", 1, 1, 1, player);
+        card = new CardImpl(GameConstants.UNO_CARD, 1, 1, 1, player);
     }
 
     /**

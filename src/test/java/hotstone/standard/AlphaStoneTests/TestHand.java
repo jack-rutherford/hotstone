@@ -10,6 +10,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.Player;
 import hotstone.standard.CardImpl;
+import hotstone.standard.GameConstants;
 import hotstone.standard.Hand;
 
 public class TestHand {
@@ -48,16 +49,21 @@ public class TestHand {
         hand.addCard(newCard);
         Card otherCard = emptyCard();
         hand.addCard(otherCard);
-        assertThat(hand.peekCard(0), is(newCard));
-        assertThat(hand.peekCard(1), is(otherCard));
+
+        Card peekedCard0 = hand.peekCard(0);
+        assertThat(peekedCard0, is(newCard));
+        
+        Card peekedCard1 = hand.peekCard(1);
+        assertThat(peekedCard1, is(otherCard));
     }
 
     @Test
     public void testForExceptionForBadIndex() throws CardNotFoundException {
         hand.addCard(emptyCard());
-        assertThrows(CardNotFoundException.class, () -> {
+        CardNotFoundException exception = assertThrows(CardNotFoundException.class, () -> {
             hand.peekCard(5);
         });
+        assertThat(exception.getMessage(), is("Card not found"));
     }
 
     @Test
@@ -71,24 +77,25 @@ public class TestHand {
     @Test
     public void testTakeCardExceptionForBadIndex() throws CardNotFoundException {
         hand.addCard(emptyCard());
-        assertThrows(CardNotFoundException.class, () -> {
+        CardNotFoundException exception = assertThrows(CardNotFoundException.class, () -> {
             hand.takeCard(5);
         });
+        assertThat(exception.getMessage(), is("Card not found"));
     }
 
 
     @Test 
     public void testCardFound(){
-        Card siete = new CardImpl("Siete", 3, 2, 4, player);
-        hand.addCard(new CardImpl("Siete", 3, 2, 4, player));
-        hand.addCard(new CardImpl("Seis", 2, 1, 3, player));
-        hand.addCard(new CardImpl("Cinco", 3, 5, 1, player));
+        Card siete = new CardImpl(GameConstants.SIETE_CARD, 3, 2, 4, player);
+        hand.addCard(new CardImpl(GameConstants.SIETE_CARD, 3, 2, 4, player));
+        hand.addCard(new CardImpl(GameConstants.SEIS_CARD, 2, 1, 3, player));
+        hand.addCard(new CardImpl(GameConstants.CINCO_CARD, 3, 5, 1, player));
 
-        Card Seis = new CardImpl("Seis", 2, 1, 3, player);
+        Card Seis = new CardImpl(GameConstants.SEIS_CARD, 2, 1, 3, player);
         assertThat(hand.findCard(siete), is(0));
         assertThat(hand.findCard(Seis), is(1));
 
-        Card Cinco = new CardImpl("Cinco", 3, 5, 1, player);
+        Card Cinco = new CardImpl(GameConstants.CINCO_CARD, 3, 5, 1, player);
         assertThat(hand.findCard(Cinco), is(2));
         // cards.push(new CardImp("Cuatro", 2, 3, 1, player));
         // cards.push(new CardImp("Tres", 3, 3, 3, player));
@@ -97,10 +104,10 @@ public class TestHand {
     }
 
     @Test void testCardNotFound(){
-        hand.addCard(new CardImpl("Siete", 3, 2, 4, player));
-        hand.addCard(new CardImpl("Seis", 2, 1, 3, player));
-        hand.addCard(new CardImpl("Cinco", 3, 5, 1, player));
-        Card uno = new CardImpl("Uno", 1, 1, 1, player);
+        hand.addCard(new CardImpl(GameConstants.SIETE_CARD, 3, 2, 4, player));
+        hand.addCard(new CardImpl(GameConstants.SEIS_CARD, 2, 1, 3, player));
+        hand.addCard(new CardImpl(GameConstants.CINCO_CARD, 3, 5, 1, player));
+        Card uno = new CardImpl(GameConstants.UNO_CARD, 1, 1, 1, player);
         assertThat(hand.findCard(uno), is(-1));
     }
 }

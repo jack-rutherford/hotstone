@@ -9,6 +9,10 @@ public interface Deck {
     public int size();
 
     public class CardNotFoundException extends Exception {
+        @Override
+        public String getMessage() {
+            return "Card not found";
+        }
     }
 }
 

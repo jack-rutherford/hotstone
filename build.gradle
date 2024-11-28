@@ -25,6 +25,7 @@ dependencies {
     // Depend on the MiniDraw library
     implementation group: 'com.baerbak.maven', name: 'minidraw', version: '3.0'
 
+    // Use the JavaFX library
     implementation "javax.annotation:javax.annotation-api:1.3.2"
 
     // Use JUnit Jupiter API for testing.

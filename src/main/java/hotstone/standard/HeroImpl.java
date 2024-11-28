@@ -24,7 +24,7 @@ public abstract class HeroImpl implements Hero {
         initializePower();
     }
 
-    public void initializePower() {
+    public final void initializePower() {
         this.power = createPower();
     }
 
