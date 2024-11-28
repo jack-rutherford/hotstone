@@ -1,5 +1,7 @@
 package hotstone.standard;
 
+import javax.annotation.PostConstruct;
+
 import hotstone.framework.Card;
 import hotstone.framework.Player;
 
@@ -9,13 +11,13 @@ import hotstone.framework.Player;
  */
 public class CardImpl implements Card {
 
-    private String name;
-    private int manaCost;
+    private final String name;
+    private final int manaCost;
     private int attack;
     private int health;
     private boolean isActive;
     private boolean isAlive;
-    private boolean isPowerCard;
+    private final boolean isPowerCard;
     private Player player;
 
     public CardImpl(String name, int manaCost, int attack, int health, Player player) {
@@ -24,8 +26,6 @@ public class CardImpl implements Card {
         this.attack = attack;
         this.health = health;
         this.player = player;
-        isActive = false;
-        isAlive = true;
         isPowerCard = false;
     }
 
@@ -35,9 +35,13 @@ public class CardImpl implements Card {
         this.attack = attack;
         this.health = health;
         this.player = player;
+        this.isPowerCard = powerCard;
+    }
+
+    @PostConstruct
+    public void init(){
         isActive = false;
         isAlive = true;
-        this.isPowerCard = powerCard;
     }
 
     /**
@@ -123,11 +127,7 @@ public class CardImpl implements Card {
      * @isActive is set to true or false.
      */
     public void setIsActive(boolean activity) {
-        if (activity == true) {
-            isActive = true;
-        } else {
-            isActive = false;
-        }
+        isActive = activity == true;
     }
 
     /**

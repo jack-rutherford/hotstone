@@ -8,8 +8,20 @@ package hotstone.standard;
  */
 import java.util.ArrayList;
 import java.util.HashMap;
-import hotstone.framework.*;
+
+import javax.annotation.PostConstruct;
+
+import hotstone.framework.Card;
+import hotstone.framework.Deck;
 import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.framework.ElixirCollector;
+import hotstone.framework.Game;
+import hotstone.framework.GameBuilder;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
+import hotstone.framework.Status;
+import hotstone.framework.Utility;
+import hotstone.framework.WinChecker;
 import hotstone.observer.GameObserver;
 
 
@@ -59,12 +71,17 @@ public class StandardHotStoneGame implements Game {
     // Construct player_to_info
     StandardDeck findusDeck = gameBuilder.getStartDeck(Player.FINDUS);
     player_to_info.put(Player.FINDUS,
-        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<Card>()));
+        new PlayerInfo(findusHero, gameBuilder.getStartHand(findusDeck), findusDeck, new ArrayList<>()));
 
     StandardDeck pedderDeck = gameBuilder.getStartDeck(Player.PEDDERSEN);
     player_to_info.put(Player.PEDDERSEN,
-        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<Card>()));
+        new PlayerInfo(pedderHero, gameBuilder.getStartHand(pedderDeck), pedderDeck, new ArrayList<>()));
+  }
 
+  @PostConstruct
+  public void startGameDraw() throws CardNotFoundException{
+    // The first player should draw a card as soon as the game starts
+    drawCard(getPlayerInTurn());
   }
   //#endregion
 
@@ -77,6 +94,18 @@ public class StandardHotStoneGame implements Game {
   //getDeck
   public Deck getDeck(Player who) {
     return getInfoFrom(who).deck();
+  }
+
+  //draw card
+  public Card drawCard(Player who) throws CardNotFoundException {
+    Deck deck = getDeck(who);
+    if(deck.size() == 0) {
+      HeroImpl hero = getInfoFrom(who).hero();
+      hero.setHealth(hero.getHealth() - 2);
+      return null;
+    }
+    Card card = deck.draw();
+    return card;
   }
 
   //#endregion
@@ -136,8 +165,6 @@ public class StandardHotStoneGame implements Game {
 
   }
 
-
-
   /*
    * Hand.getCards() returns an ArrayList of cards.
    */
@@ -187,6 +214,12 @@ public class StandardHotStoneGame implements Game {
    */
   @Override
   public void endTurn() {
+    // Draw a card for the opponent (Opponent because we haven't incremented currentTurn yet)
+    Player opponent = Utility.computeOpponent(getPlayerInTurn());
+    try {
+      drawCard(opponent);
+    } catch (CardNotFoundException e) {}
+
     currentTurn++;
     if(currentTurn % 2 == 0) { 
       findusHero.setMana(elixirCollector.setManaForTurn(currentTurn / 2));
@@ -221,8 +254,6 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
-
-
   /*
    * An attacking card attacks a defending card, subtracting its health and destroying it if it's empty.
    */
@@ -230,7 +261,7 @@ public class StandardHotStoneGame implements Game {
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
 
     int damageToDo = attackingCard.getAttack(); 
-    ((CardImpl) defendingCard).setHealth(-1 * damageToDo);
+    ((CardImpl) defendingCard).setHealth(defendingCard.getHealth() - damageToDo);
     
     if(defendingCard.getHealth() <= 0) {
       ArrayList<Card> field = getInfoFrom(playerAttacking).field();

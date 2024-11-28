@@ -8,6 +8,7 @@ import hotstone.framework.Deck.CardNotFoundException;
  * This class represents the players current hand of cards that 
  * they have. 
  */
+
 public class Hand  {
     private ArrayList<Card> cards;
 
