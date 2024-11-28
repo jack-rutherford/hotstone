@@ -1,9 +1,9 @@
 package hotstone.standard;
 
-import javax.annotation.PostConstruct;
-
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Constructs the defintion of what a card should be.
@@ -11,114 +11,39 @@ import hotstone.framework.Player;
  */
 public class CardImpl implements Card {
 
-    private final String name;
-    private final int manaCost;
-    private int attack;
-    private int health;
-    private boolean isActive;
-    private boolean isAlive;
-    private final boolean isPowerCard;
-    private Player player;
+    @Getter private final String name;
+    @Getter @Setter private int manaCost;
+    @Getter @Setter private int attack;
+    @Getter private int health;
+    @Getter private boolean isActive;
+    @Getter private boolean isAlive;
+    @Getter private final boolean isPowerCard;
+    @Getter private Player owner;
 
-    public CardImpl(String name, int manaCost, int attack, int health, Player player) {
+    private final int MAX_HEALTH;
+
+    public CardImpl(String name, int manaCost, int attack, int health, Player owner) {
         this.name = name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health;
-        this.player = player;
+        this.owner = owner;
         isPowerCard = false;
-    }
-
-    public CardImpl(String name, int manaCost, int attack, int health, Player player, boolean powerCard) {
-        this.name = name;
-        this.manaCost = manaCost;
-        this.attack = attack;
-        this.health = health;
-        this.player = player;
-        this.isPowerCard = powerCard;
-    }
-
-    @PostConstruct
-    public void init(){
         isActive = false;
         isAlive = true;
+        MAX_HEALTH = health;
     }
 
-    /**
-     * Get the name of the card.
-     *
-     * @return the name
-     */
-    @Override
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Get the cost of the card (in mana)
-     * for playing the card from the hand to the
-     * field.
-     *
-     * @return cost in mana
-     */
-    @Override
-    public int getManaCost() {
-        return manaCost;
-    }
-
-    /**
-     * Get the value of the attack of this
-     * card.
-     *
-     * @return the attack value
-     */
-    @Override
-    public int getAttack() {
-        return attack;
-    }
-
-    /**
-     * Get the value of the health of
-     * this card
-     *
-     * @return the health value
-     */
-    @Override
-    public int getHealth() {
-        return health;
-    }
-
-    /**
-     * Get that active status, only
-     * if active is true is the card/minion
-     * allowed to attack.
-     *
-     * @return boolean active state
-     */
-    @Override
-    public boolean isActive() {
-        return isActive;
-    }
-
-    /**
-     * Get the owner of this card
-     *
-     * @return owner
-     */
-    @Override
-    public Player getOwner() {
-        return player;
-    }
-
-    /**
-     * Get the alive status, only
-     * if the card is alive then can
-     * it be on the board.
-     * 
-     * @return isAlive
-     */
-    public boolean isAlive() {
-        return isAlive;
+    public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard) {
+        this.name = name;
+        this.manaCost = manaCost;
+        this.attack = attack;
+        this.health = health;
+        this.owner = owner;
+        this.isPowerCard = powerCard;
+        isActive = false;
+        isAlive = true;
+        MAX_HEALTH = health;
     }
 
     /**
@@ -136,27 +61,13 @@ public class CardImpl implements Card {
      * @health is modify to take damage or get healed.
      */
     public void setHealth(int healthChange) {
-        health += healthChange;
+        // Make it so that health can't go above MAX_HEALTH
+        health = Math.min(MAX_HEALTH, health + healthChange);
+
         if (health <= 0) {
             isAlive = false;
             isActive = false;
         }
     }
 
-    /**
-     * Changes the @attack the card does.
-     * 
-     * @attack is modify to give the card more or less attack.
-     */
-    public void setAttack(int attackchange) {
-        attack += attackchange;
-    }
-
-    public boolean getAlive() {
-        return isAlive;
-    }
-
-    public boolean isPowerCard() {
-        return isPowerCard;
-    }
 }
