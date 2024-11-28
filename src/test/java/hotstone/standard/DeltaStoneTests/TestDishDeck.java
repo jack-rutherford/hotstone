@@ -1,17 +1,17 @@
 package hotstone.standard.DeltaStoneTests;
 
 
-import hotstone.framework.Card;
-import hotstone.framework.Deck;
-import hotstone.framework.Player;
-import hotstone.framework.Deck.CardNotFoundException;
-import hotstone.main.deltaImp.DishDeck;
-
-import org.junit.jupiter.api.*;
-
-import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import hotstone.framework.Card;
+import hotstone.framework.Deck;
+import hotstone.framework.Deck.CardNotFoundException;
+import hotstone.framework.Player;
+import hotstone.main.deltaImp.DishDeck;
 
 public class TestDishDeck {
     private Deck deck;
@@ -19,7 +19,7 @@ public class TestDishDeck {
 
     @BeforeEach
     public void makeDeck(){
-        player = player.FINDUS;
+        player = Player.FINDUS;
         deck = new DishDeck(player);
     }
 
