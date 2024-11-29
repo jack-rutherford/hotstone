@@ -4,14 +4,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 public class Effect {
+
     @Getter
-    private final boolean forMe;
+    private final EffectTarget playerTarget;
     @Getter
-    private final boolean forOpponent;
-    @Getter
-    private final boolean forAll;
-    @Getter
-    private final boolean forRandom;
+    private final EffectTarget cardTarget;
     @Getter
     private final int etaHealthOrKill;
     @Getter
@@ -19,11 +16,9 @@ public class Effect {
     @Getter
     private final int etaDamage;
 
-    private Effect(Builder builder) {
-        this.forMe = builder.forMe;
-        this.forOpponent = builder.forOpponent;
-        this.forAll = builder.forAll;
-        this.forRandom = builder.forRandom;
+    protected Effect(Builder builder) {
+        this.playerTarget = builder.playerTarget;
+        this.cardTarget = builder.cardTarget;
         this.etaHealthOrKill = builder.etaHealthOrKill;
         this.etaMana = builder.etaMana;
         this.etaDamage = builder.etaDamage;
@@ -32,12 +27,10 @@ public class Effect {
     @NoArgsConstructor
     public static class Builder {
         // Flags to determine who the effect is for
-        private boolean forMe;
-        private boolean forOpponent;
+        private EffectTarget playerTarget;
 
         // Flags to determine if it's for one random card or all cards
-        private boolean forAll;
-        private boolean forRandom;
+        private EffectTarget cardTarget;
 
         // Flags to determine what the effect is and how it affects the target (health,
         // mana, damage)
@@ -48,22 +41,22 @@ public class Effect {
         private int etaDamage;
 
         public Builder forMe() {
-            forMe = true;
-            return this;
-        }
-
-        public Builder forAll() {
-            forMe = false;
+            playerTarget = EffectTarget.SELF;
             return this;
         }
 
         public Builder forOpponent() {
-            forOpponent = true;
+            playerTarget = EffectTarget.OPPONENT;
+            return this;
+        }
+
+        public Builder forAll() {
+            cardTarget = EffectTarget.ALL;
             return this;
         }
 
         public Builder forRandom() {
-            forRandom = true;
+            cardTarget = EffectTarget.RANDOM;
             return this;
         }
 
