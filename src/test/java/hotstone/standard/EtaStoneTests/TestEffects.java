@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import static org.mockito.Mockito.mock;
 
 import hotstone.framework.Card;
 import hotstone.framework.Effect;
@@ -23,7 +25,18 @@ public class TestEffects {
     CardImpl healMeHurtThem;
 
     @BeforeEach
-    public void setUp() {
+    public void setup() {
+        game = mock(StandardHotStoneGame.class);
+        List<CardImpl> findusHand = List.of(
+                new CardImpl("Minion1", 2, 1, 10, Player.FINDUS),
+                new CardImpl("Minion2", 2, 1, 10, Player.FINDUS));
+        List<CardImpl> peddersenHand = List.of(
+                new CardImpl("Minion3", 2, 1, 10, Player.PEDDERSEN),
+                new CardImpl("Minion4", 2, 1, 10, Player.PEDDERSEN));
+
+        Mockito.when(game.getHand(Player.FINDUS)).thenAnswer(invocation -> findusHand);
+        Mockito.when(game.getHand(Player.PEDDERSEN)).thenAnswer(invocation -> peddersenHand);
+
         game = new StandardHotStoneGame(new EtaGameBuilder());
 
         healMeHurtThem = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
@@ -42,7 +55,7 @@ public class TestEffects {
 
     }
 
-    public void playAllMinionsInHand(Player who){
+    public void playAllMinionsInHand(Player who) {
         Iterable<? extends Card> hand = game.getHand(who);
         for (Card card : hand) {
             game.playCard(who, card);
@@ -52,14 +65,14 @@ public class TestEffects {
         }
     }
 
-    public void halfHealthAllMinions(Player who){
+    public void halfHealthAllMinions(Player who) {
         for (Card card : game.getField(who)) {
             CardImpl cardImpl = (CardImpl) card;
             cardImpl.setHealth(card.getHealth() / 2);
         }
     }
 
-    public List<Integer> getHealths(Player who){
+    public List<Integer> getHealths(Player who) {
         List<Integer> healths = new ArrayList<>();
         for (Card card : game.getField(who)) {
             healths.add(card.getHealth());
@@ -75,16 +88,20 @@ public class TestEffects {
         halfHealthAllMinions(Player.FINDUS);
 
         List<Integer> findusMinionsStartingHealth = getHealths(Player.FINDUS);
+        System.out.println("Starting healths:");
+        findusMinionsStartingHealth.forEach(System.out::println);
         
         game.addCardToHand(Player.FINDUS, healMeHurtThem);
         game.playCard(Player.FINDUS, healMeHurtThem);
 
         List<Integer> findusMinionsEndingHealth = getHealths(Player.FINDUS);
+        System.out.println("Ending healths:");
+        findusMinionsEndingHealth.forEach(System.out::println);
 
         for (int i = 0; i < findusMinionsStartingHealth.size(); i++) {
             int startingHealth = findusMinionsStartingHealth.get(i);
             int endingHealth = findusMinionsEndingHealth.get(i);
-            assert(endingHealth == startingHealth + 1);
+            assert (endingHealth == startingHealth + 1);
         }
     }
 

@@ -93,24 +93,29 @@ public class CardImpl implements Card {
     // #endregion
 
     // #region Helper Methods
-    // TODO: Rename allCards to field
-    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> allCards) { 
+    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> field) {
         CardImpl targetCardImpl = (CardImpl) targetCard;
 
+        // This is a lambda function that applies the effect to the card, and takes two
+        // inputs (card and effect)
         BiConsumer<CardImpl, Effect> applyEffect = (card, eff) -> {
-            card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
-            card.setManaCost(card.getManaCost() + eff.getEtaMana());
-            card.setAttack(card.getAttack() + eff.getEtaDamage());
+            int newHealth = card.getHealth() + eff.getEtaHealthOrKill();
+            int newManaCost = card.getManaCost() + eff.getEtaMana();
+            int newAttack = card.getAttack() + eff.getEtaDamage();
+            card.setHealth(newHealth);
+            card.setManaCost(newManaCost);
+            card.setAttack(newAttack);
         };
 
+        // Apply the effect to the target card
         switch (effect.getCardTarget()) {
             case ALL -> {
-                for (Card card : allCards) {
+                for (Card card : field) {
                     applyEffect.accept((CardImpl) card, effect);
                 }
             }
             case RANDOM -> {
-                Card randomCard = selectRandomCard(allCards);
+                Card randomCard = selectRandomCard(field);
                 if (randomCard != null) {
                     applyEffect.accept((CardImpl) randomCard, effect);
                 }
