@@ -1,5 +1,6 @@
 package hotstone.standard;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -42,7 +43,7 @@ public class CardImpl implements Card {
     private final Player owner; // Change from final if cards can be stolen (change owners) in future version
 
     @Getter
-    private final Effect effect;
+    private final List<Effect> effect;
 
     private final int MAX_HEALTH;
     // #endregion
@@ -84,7 +85,7 @@ public class CardImpl implements Card {
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
-        this.effect = effect;
+        this.effect = new ArrayList<>();
     }
     // #endregion
 
@@ -137,16 +138,16 @@ public class CardImpl implements Card {
     /**
      * Applies an effect to this card or other cards based on the effect's target.
      */
-    public void applyEffect(Effect effect, Card targetCard, List<Card> allCards) {
+    public void applyEffect(Effect effect, Card targetCard, List<Card> selfCards, List<Card> opponentCards) {
         switch (effect.getPlayerTarget()) {
             case SELF -> {
                 if (this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, this, allCards);
+                    applyTargetedEffect(effect, this, selfCards);
                 }
             }
             case OPPONENT -> {
                 if (!this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, targetCard, allCards);
+                    applyTargetedEffect(effect, targetCard, opponentCards);
                 }
             }
         }
@@ -182,7 +183,7 @@ public class CardImpl implements Card {
                     && card.getAttack() == attack
                     && card.getManaCost() == manaCost
                     && card.isPowerCard() == isPowerCard
-                    && (effect != null ? effect.equals(card.getEffect()) : card.getEffect() == null);
+                    && card.getEffect().equals(effect);
         }
 
         return false;
@@ -192,7 +193,7 @@ public class CardImpl implements Card {
     public int hashCode() {
         int result = name.hashCode();
         result = 31 * result + owner.hashCode()
-                + health + attack + manaCost + (isPowerCard ? 1 : 0);
+                + health + attack + manaCost + (isPowerCard ? 1 : 0) + effect.hashCode();
         return result;
     }
     //#endregion
