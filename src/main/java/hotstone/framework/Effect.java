@@ -1,14 +1,16 @@
 package hotstone.framework;
 
+import hotstone.framework.EffectUtils.EffectTargetCard;
+import hotstone.framework.EffectUtils.EffectTargetPlayer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 public class Effect {
 
     @Getter
-    private final EffectTarget playerTarget;
+    private final EffectTargetPlayer playerTarget;
     @Getter
-    private final EffectTarget cardTarget;
+    private final EffectTargetCard cardTarget;
     @Getter
     private final int etaHealthOrKill;
     @Getter
@@ -27,10 +29,10 @@ public class Effect {
     @NoArgsConstructor
     public static class Builder {
         // Flags to determine who the effect is for
-        private EffectTarget playerTarget;
+        private EffectUtils.EffectTargetPlayer playerTarget;
 
         // Flags to determine if it's for one random card or all cards
-        private EffectTarget cardTarget;
+        private EffectUtils.EffectTargetCard cardTarget;
 
         // Flags to determine what the effect is and how it affects the target (health,
         // mana, damage)
@@ -41,22 +43,22 @@ public class Effect {
         private int etaDamage;
 
         public Builder forMe() {
-            playerTarget = EffectTarget.SELF;
+            playerTarget = EffectTargetPlayer.SELF;
             return this;
         }
 
         public Builder forOpponent() {
-            playerTarget = EffectTarget.OPPONENT;
+            playerTarget = EffectTargetPlayer.OPPONENT;
             return this;
         }
 
         public Builder forAll() {
-            cardTarget = EffectTarget.ALL;
+            cardTarget = EffectTargetCard.ALL;
             return this;
         }
 
         public Builder forRandom() {
-            cardTarget = EffectTarget.RANDOM;
+            cardTarget = EffectTargetCard.RANDOM;
             return this;
         }
 

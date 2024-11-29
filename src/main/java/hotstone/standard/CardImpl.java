@@ -1,5 +1,8 @@
 package hotstone.standard;
 
+import java.util.List;
+import java.util.function.BiConsumer;
+
 import hotstone.framework.Card;
 import hotstone.framework.Effect;
 import hotstone.framework.Player;
@@ -12,32 +15,32 @@ import lombok.Setter;
  */
 public class CardImpl implements Card {
     // #region Fields, Getters, and Setters
-    @Getter 
+    @Getter
     private final String name;
-    
+
     @Getter
     @Setter
     private int manaCost;
-    
+
     @Getter
     @Setter
     private int attack;
-    
+
     @Getter
     private int health;
-    
+
     @Getter
     private boolean isActive;
-    
+
     @Getter
     private boolean isAlive;
-    
+
     @Getter
     private final boolean isPowerCard;
-    
+
     @Getter
     private final Player owner; // Change from final if cards can be stolen (change owners) in future version
-    
+
     @Getter
     private final Effect effect;
 
@@ -85,6 +88,42 @@ public class CardImpl implements Card {
     }
     // #endregion
 
+    //#region Helper Methods
+    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> allCards) {
+        CardImpl targetCardImpl = (CardImpl) targetCard;
+
+        BiConsumer<CardImpl, Effect> applyEffect = (card, eff) -> {
+            card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
+            card.setManaCost(card.getManaCost() + eff.getEtaMana());
+            card.setAttack(card.getAttack() + eff.getEtaDamage());
+        };
+
+        switch (effect.getCardTarget()) {
+            case ALL -> {
+                for (Card card : allCards) {
+                    applyEffect.accept((CardImpl) card, effect);
+                }
+            }
+            case RANDOM -> {
+                Card randomCard = selectRandomCard(allCards);
+                if (randomCard != null) {
+                    applyEffect.accept((CardImpl) randomCard, effect);
+                }
+            }
+            case SPECIFIC -> {
+                applyEffect.accept(targetCardImpl, effect);
+            }
+        }
+    }
+
+    private Card selectRandomCard(List<Card> cards) {
+        if (cards.isEmpty()) {
+            return null;
+        }
+        return cards.get((int) (Math.random() * cards.size()));
+    }
+    //#endregion
+
     // #region Methods
     /**
      * Sets the activity of the card.
@@ -93,6 +132,24 @@ public class CardImpl implements Card {
      */
     public void setIsActive(boolean activity) {
         isActive = activity == true;
+    }
+
+    /**
+     * Applies an effect to this card or other cards based on the effect's target.
+     */
+    public void applyEffect(Effect effect, Card targetCard, List<Card> allCards) {
+        switch (effect.getPlayerTarget()) {
+            case SELF -> {
+                if (this.owner.equals(targetCard.getOwner())) {
+                    applyTargetedEffect(effect, this, allCards);
+                }
+            }
+            case OPPONENT -> {
+                if (!this.owner.equals(targetCard.getOwner())) {
+                    applyTargetedEffect(effect, targetCard, allCards);
+                }
+            }
+        }
     }
 
     /**
@@ -111,6 +168,7 @@ public class CardImpl implements Card {
         }
     }
 
+    //#region Overrides
     @Override
     public boolean equals(Object obj) {
         if (obj == null) {
@@ -137,5 +195,6 @@ public class CardImpl implements Card {
                 + health + attack + manaCost + (isPowerCard ? 1 : 0);
         return result;
     }
+    //#endregion
 
 }
