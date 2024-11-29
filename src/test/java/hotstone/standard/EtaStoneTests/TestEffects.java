@@ -17,13 +17,17 @@ import hotstone.standard.HeroImpl;
 import hotstone.standard.StandardHotStoneGame;
 
 public class TestEffects {
+    // #region Fields
+    private StandardHotStoneGame game;
+    private HeroImpl hero1;
+    private HeroImpl hero2;
 
-    StandardHotStoneGame game;
-    HeroImpl hero1;
-    HeroImpl hero2;
+    private CardImpl healMeHurtThem;
+    private CardImpl healMe;
+    private CardImpl hurtThem;
+    // #endregion
 
-    CardImpl healMeHurtThem;
-
+    // #region Setup
     @BeforeEach
     public void setup() {
         game = mock(StandardHotStoneGame.class);
@@ -43,6 +47,14 @@ public class TestEffects {
             effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
             effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
         });
+
+        healMe = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
+            effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
+        });
+
+        hurtThem = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
+            effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
+        });
         // game.addCardToHand(Player.FINDUS, healMeHurtThem);
         // game.addCardToHand(Player.PEDDERSEN, healMeHurtThem);
 
@@ -54,7 +66,9 @@ public class TestEffects {
         hero2.setMana(20);
 
     }
+    // #endregion
 
+    //#region Helper methods
     public void playAllMinionsInHand(Player who) {
         Iterable<? extends Card> hand = game.getHand(who);
         for (Card card : hand) {
@@ -79,7 +93,9 @@ public class TestEffects {
         }
         return healths;
     }
+    //#endregion
 
+    //#region Tests
     @Test
     public void testHealEffectWithAllMinionsPresent() {
         playAllMinionsInHand(Player.FINDUS);
@@ -90,9 +106,9 @@ public class TestEffects {
         List<Integer> findusMinionsStartingHealth = getHealths(Player.FINDUS);
         System.out.println("Starting healths:");
         findusMinionsStartingHealth.forEach(System.out::println);
-        
-        game.addCardToHand(Player.FINDUS, healMeHurtThem);
-        game.playCard(Player.FINDUS, healMeHurtThem);
+
+        game.addCardToHand(Player.FINDUS, healMe);
+        game.playCard(Player.FINDUS, healMe);
 
         List<Integer> findusMinionsEndingHealth = getHealths(Player.FINDUS);
         System.out.println("Ending healths:");
@@ -104,5 +120,5 @@ public class TestEffects {
             assert (endingHealth == startingHealth + 1);
         }
     }
-
+    //#endregion
 }
