@@ -102,7 +102,12 @@ public class StandardHotStoneGame implements Game {
     return getInfoFrom(who).deck();
   }
 
-  // draw card
+  /**
+   * Method to draw a card from a player's deck and add it to their hand
+   * @param who Player whose deck to draw from
+   * @return Card drawn from deck
+   * @throws CardNotFoundException 
+   */
   public Card drawCard(Player who) throws CardNotFoundException {
     Deck deck = getDeck(who);
     if (deck.size() == 0) {
@@ -112,6 +117,17 @@ public class StandardHotStoneGame implements Game {
     Card card = deck.draw();
     getInfoFrom(who).hand().addCard(card);
     return card;
+  }
+
+  /**
+   * Method to help test card effects to be able to make a new card with effects
+   * and add it to players hand
+   * 
+   * @param who  Player to add card to
+   * @param card Card to add to player's hand
+   */
+  public void addCardToHand(Player who, Card card) {
+    getInfoFrom(who).hand().addCard(card);
   }
 
   // #endregion
@@ -253,15 +269,14 @@ public class StandardHotStoneGame implements Game {
     ArrayList<Card> selfField = getInfoFrom(who).field();
     ArrayList<Card> opponentField = getInfoFrom(Utility.computeOpponent(who)).field();
 
-    if (!playableCard.getEffect().isEmpty()) {
+    if (!playableCard.getEffects().isEmpty()) {
       // This card has an effect, so we need to apply it
-      playableCard.getEffect().forEach(effect -> {
+      playableCard.getEffects().forEach(effect -> {
         playableCard.applyEffect(effect, cardToPlay, selfField, opponentField);
       });
-      
+
     }
-    
-    
+
     selfField.add(cardToPlay);
 
     // Don't try and take a card from the hand if it's a card that comes from a

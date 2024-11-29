@@ -3,6 +3,7 @@ package hotstone.standard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import hotstone.framework.Card;
 import hotstone.framework.Effect;
@@ -43,7 +44,7 @@ public class CardImpl implements Card {
     private final Player owner; // Change from final if cards can be stolen (change owners) in future version
 
     @Getter
-    private final List<Effect> effect;
+    private final List<Effect> effects;
 
     private final int MAX_HEALTH;
     // #endregion
@@ -55,11 +56,11 @@ public class CardImpl implements Card {
         this.attack = attack;
         this.health = health;
         this.owner = owner;
-        isPowerCard = false;
+        this.isPowerCard = false;
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
-        effect = null;
+        effects = new ArrayList<>();
     }
 
     public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard) {
@@ -72,25 +73,28 @@ public class CardImpl implements Card {
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
-        effect = null;
+        effects = new ArrayList<>();
     }
 
-    public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard, Effect effect) {
+    public CardImpl(String name, int manaCost, int attack, int health, Player owner,
+            Consumer<List<Effect>> effectBuilder) {
         this.name = name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health;
         this.owner = owner;
-        this.isPowerCard = powerCard;
+        this.isPowerCard = false;
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
-        this.effect = new ArrayList<>();
+        this.effects = new ArrayList<>();
+        effectBuilder.accept(effects);
     }
     // #endregion
 
-    //#region Helper Methods
-    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> allCards) {
+    // #region Helper Methods
+    // TODO: Rename allCards to field
+    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> allCards) { 
         CardImpl targetCardImpl = (CardImpl) targetCard;
 
         BiConsumer<CardImpl, Effect> applyEffect = (card, eff) -> {
@@ -123,7 +127,7 @@ public class CardImpl implements Card {
         }
         return cards.get((int) (Math.random() * cards.size()));
     }
-    //#endregion
+    // #endregion
 
     // #region Methods
     /**
@@ -169,7 +173,7 @@ public class CardImpl implements Card {
         }
     }
 
-    //#region Overrides
+    // #region Overrides
     @Override
     public boolean equals(Object obj) {
         if (obj == null) {
@@ -183,7 +187,7 @@ public class CardImpl implements Card {
                     && card.getAttack() == attack
                     && card.getManaCost() == manaCost
                     && card.isPowerCard() == isPowerCard
-                    && card.getEffect().equals(effect);
+                    && card.getEffects().equals(effects);
         }
 
         return false;
@@ -193,9 +197,9 @@ public class CardImpl implements Card {
     public int hashCode() {
         int result = name.hashCode();
         result = 31 * result + owner.hashCode()
-                + health + attack + manaCost + (isPowerCard ? 1 : 0) + effect.hashCode();
+                + health + attack + manaCost + (isPowerCard ? 1 : 0) + effects.hashCode();
         return result;
     }
-    //#endregion
+    // #endregion
 
 }

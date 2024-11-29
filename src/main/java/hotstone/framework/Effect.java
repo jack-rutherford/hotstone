@@ -29,10 +29,10 @@ public class Effect {
     @NoArgsConstructor
     public static class Builder {
         // Flags to determine who the effect is for
-        private EffectUtils.EffectTargetPlayer playerTarget;
+        private EffectTargetPlayer playerTarget;
 
         // Flags to determine if it's for one random card or all cards
-        private EffectUtils.EffectTargetCard cardTarget;
+        private EffectTargetCard cardTarget;
 
         // Flags to determine what the effect is and how it affects the target (health,
         // mana, damage)
@@ -43,22 +43,22 @@ public class Effect {
         private int etaDamage;
 
         public Builder forMe() {
-            playerTarget = EffectTargetPlayer.SELF;
+            this.playerTarget = EffectTargetPlayer.SELF;
             return this;
         }
 
         public Builder forOpponent() {
-            playerTarget = EffectTargetPlayer.OPPONENT;
+            this.playerTarget = EffectTargetPlayer.OPPONENT;
             return this;
         }
 
         public Builder forAll() {
-            cardTarget = EffectTargetCard.ALL;
+            this.cardTarget = EffectTargetCard.ALL;
             return this;
         }
 
         public Builder forRandom() {
-            cardTarget = EffectTargetCard.RANDOM;
+            this.cardTarget = EffectTargetCard.RANDOM;
             return this;
         }
 
