@@ -99,12 +99,9 @@ public class CardImpl implements Card {
         // This is a lambda function that applies the effect to the card, and takes two
         // inputs (card and effect)
         BiConsumer<CardImpl, Effect> applyEffect = (card, eff) -> {
-            int newHealth = card.getHealth() + eff.getEtaHealthOrKill();
-            int newManaCost = card.getManaCost() + eff.getEtaMana();
-            int newAttack = card.getAttack() + eff.getEtaDamage();
-            card.setHealth(newHealth);
-            card.setManaCost(newManaCost);
-            card.setAttack(newAttack);
+            card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
+            card.setManaCost(card.getManaCost() + eff.getEtaMana());
+            card.setAttack(card.getAttack() + eff.getEtaDamage());
         };
 
         // Apply the effect to the target card
