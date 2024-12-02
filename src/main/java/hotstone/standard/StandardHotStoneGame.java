@@ -267,14 +267,12 @@ public class StandardHotStoneGame implements Game {
     }
 
     ArrayList<Card> selfField = getInfoFrom(who).field();
-    ArrayList<Card> opponentField = getInfoFrom(Utility.computeOpponent(who)).field();
 
     if (!playableCard.getEffects().isEmpty()) {
       // This card has an effect, so we need to apply it
       playableCard.getEffects().forEach(effect -> {
-        playableCard.applyEffect(effect, cardToPlay, selfField, opponentField);
+        playableCard.applyEffect(effect, cardToPlay, this);
       });
-
     }
 
     selfField.add(cardToPlay);

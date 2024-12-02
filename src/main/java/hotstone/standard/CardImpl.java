@@ -7,7 +7,11 @@ import java.util.function.Consumer;
 
 import hotstone.framework.Card;
 import hotstone.framework.Effect;
+import hotstone.framework.EffectUtils.EffectType;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.framework.Utility;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,30 +23,22 @@ public class CardImpl implements Card {
     // #region Fields, Getters, and Setters
     @Getter
     private final String name;
-
     @Getter
     @Setter
     private int manaCost;
-
     @Getter
     @Setter
     private int attack;
-
     @Getter
     private int health;
-
     @Getter
     private boolean isActive;
-
     @Getter
     private boolean isAlive;
-
     @Getter
     private final boolean isPowerCard;
-
     @Getter
     private final Player owner; // Change from final if cards can be stolen (change owners) in future version
-
     @Getter
     private final List<Effect> effects;
 
@@ -93,34 +89,14 @@ public class CardImpl implements Card {
     // #endregion
 
     // #region Helper Methods
-    private void applyTargetedEffect(Effect effect, Card targetCard, List<Card> field) {
-        CardImpl targetCardImpl = (CardImpl) targetCard;
+    private List<Card> getField(Game game, Player player) {
+        ArrayList<Card> field = new ArrayList<>();
+        game.getField(player).forEach(field::add);
+        return field;
+    }
 
-        // This is a lambda function that applies the effect to the card, and takes two
-        // inputs (card and effect)
-        BiConsumer<CardImpl, Effect> applyEffect = (card, eff) -> {
-            card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
-            card.setManaCost(card.getManaCost() + eff.getEtaMana());
-            card.setAttack(card.getAttack() + eff.getEtaDamage());
-        };
-
-        // Apply the effect to the target card
-        switch (effect.getCardTarget()) {
-            case ALL -> {
-                for (Card card : field) {
-                    applyEffect.accept((CardImpl) card, effect);
-                }
-            }
-            case RANDOM -> {
-                Card randomCard = selectRandomCard(field);
-                if (randomCard != null) {
-                    applyEffect.accept((CardImpl) randomCard, effect);
-                }
-            }
-            case SPECIFIC -> {
-                applyEffect.accept(targetCardImpl, effect);
-            }
-        }
+    private Hero getHero(Game game, Player player) {
+        return game.getHero(player);
     }
 
     private Card selectRandomCard(List<Card> cards) {
@@ -129,6 +105,49 @@ public class CardImpl implements Card {
         }
         return cards.get((int) (Math.random() * cards.size()));
     }
+
+    private void applyTargetedEffect(Effect effect, List<Card> field, Hero targetHero) {
+
+        // This is a lambda function that applies the effect to the card, and takes two
+        // inputs (card and effect)
+        BiConsumer<CardImpl, Effect> applyEffectCard = (card, eff) -> {
+            if (eff.getEffectType() == EffectType.KILL) {
+                card.setHealth(0);
+            } else {
+                card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
+            }
+            card.setManaCost(card.getManaCost() + eff.getEtaMana());
+            card.setAttack(card.getAttack() + eff.getEtaDamage());
+        };
+
+        BiConsumer<HeroImpl, Effect> applyEffectHero = (hero, eff) -> {
+            if (eff.getEffectType() == EffectType.KILL) {
+                hero.setHealth(0);
+            } else {
+                hero.setHealth(hero.getHealth() + eff.getEtaHealthOrKill());
+            }
+            hero.setMana(hero.getMana() + eff.getEtaMana());
+        };
+
+        // Apply the effect to the target card
+        switch (effect.getCardTarget()) {
+            case ALL -> {
+                for (Card card : field) {
+                    applyEffectCard.accept((CardImpl) card, effect);
+                }
+            }
+            case RANDOM -> {
+                Card randomCard = selectRandomCard(field);
+                if (randomCard != null) {
+                    applyEffectCard.accept((CardImpl) randomCard, effect);
+                }
+            }
+            case HERO -> {
+                applyEffectHero.accept((HeroImpl) targetHero, effect);
+            }
+        }
+    }
+
     // #endregion
 
     // #region Methods
@@ -144,16 +163,25 @@ public class CardImpl implements Card {
     /**
      * Applies an effect to this card or other cards based on the effect's target.
      */
-    public void applyEffect(Effect effect, Card targetCard, List<Card> selfCards, List<Card> opponentCards) {
+    public void applyEffect(Effect effect, Card targetCard, Game game) {
+        // Get the cards on the field of the player who owns the target card
+        List<Card> selfCards = getField(game, owner);
+        Hero selfHero = getHero(game, owner);
+
+        // Get the cards on the field of the opponent
+        Player opponent = Utility.computeOpponent(owner);
+        List<Card> opponentCards = getField(game, opponent);
+        Hero opponentHero = getHero(game, opponent);
+
         switch (effect.getPlayerTarget()) {
             case SELF -> {
                 if (this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, this, selfCards);
+                    applyTargetedEffect(effect, selfCards, selfHero);
                 }
             }
             case OPPONENT -> {
                 if (!this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, targetCard, opponentCards);
+                    applyTargetedEffect(effect, opponentCards, opponentHero);
                 }
             }
         }

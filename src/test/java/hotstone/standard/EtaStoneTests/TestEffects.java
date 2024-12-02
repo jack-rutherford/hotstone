@@ -22,9 +22,9 @@ public class TestEffects {
     private HeroImpl hero1;
     private HeroImpl hero2;
 
-    private CardImpl healMeHurtThem;
-    private CardImpl healMe;
-    private CardImpl hurtThem;
+    private CardImpl healMyHurtTheirMinion;
+    private CardImpl healMyMinions;
+    private CardImpl hurtTheir;
     // #endregion
 
     // #region Setup
@@ -43,16 +43,16 @@ public class TestEffects {
 
         game = new StandardHotStoneGame(new EtaGameBuilder());
 
-        healMeHurtThem = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
+        healMyHurtTheirMinion = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
             effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
             effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
         });
 
-        healMe = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
+        healMyMinions = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
             effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
         });
 
-        hurtThem = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
+        hurtTheir = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
             effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
         });
         // game.addCardToHand(Player.FINDUS, healMeHurtThem);
@@ -107,8 +107,8 @@ public class TestEffects {
         System.out.println("Starting healths:");
         findusMinionsStartingHealth.forEach(System.out::println);
 
-        game.addCardToHand(Player.FINDUS, healMe);
-        game.playCard(Player.FINDUS, healMe);
+        game.addCardToHand(Player.FINDUS, healMyMinions);
+        game.playCard(Player.FINDUS, healMyMinions);
 
         List<Integer> findusMinionsEndingHealth = getHealths(Player.FINDUS);
         System.out.println("Ending healths:");
@@ -119,6 +119,26 @@ public class TestEffects {
             int endingHealth = findusMinionsEndingHealth.get(i);
             assert (endingHealth == startingHealth + 1);
         }
+    }
+
+    @Test
+    public void testHurtSelfHero(){
+        // TODO: Implement
+    }
+
+    @Test
+    public void testHealSelfHero(){
+        // TODO: Implement
+    }
+
+    @Test
+    public void testHurtOpponentHero(){
+        // TODO: Implement
+    }
+
+    @Test
+    public void testHealOpponentHero(){
+        // TODO: Implement
     }
     //#endregion
 }

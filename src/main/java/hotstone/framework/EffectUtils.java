@@ -9,14 +9,16 @@ public class EffectUtils {
     public enum EffectTargetCard {
         ALL,
         RANDOM,
-        SPECIFIC
+        HERO
     }
 
     public enum EffectType {
-        HEAL,
-        DAMAGE,
-        BUFF,
-        DEBUFF,
-        MANA_BOOST
+        // HEAL,
+        // DAMAGE,
+        // BUFF,
+        // DEBUFF,
+        // MANA_BOOST,
+        // MANA_DRAIN,
+        KILL
     }
 }

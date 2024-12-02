@@ -2,6 +2,7 @@ package hotstone.framework;
 
 import hotstone.framework.EffectUtils.EffectTargetCard;
 import hotstone.framework.EffectUtils.EffectTargetPlayer;
+import hotstone.framework.EffectUtils.EffectType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -11,6 +12,8 @@ public class Effect {
     private final EffectTargetPlayer playerTarget;
     @Getter
     private final EffectTargetCard cardTarget;
+    @Getter
+    private final EffectType effectType;
     @Getter
     private final int etaHealthOrKill;
     @Getter
@@ -24,6 +27,7 @@ public class Effect {
         this.etaHealthOrKill = builder.etaHealthOrKill;
         this.etaMana = builder.etaMana;
         this.etaDamage = builder.etaDamage;
+        this.effectType = builder.effectType;
     }
 
     @NoArgsConstructor
@@ -33,6 +37,10 @@ public class Effect {
 
         // Flags to determine if it's for one random card or all cards
         private EffectTargetCard cardTarget;
+
+        // Flags to determine what the effect is (heal, damage, buff, debuff, mana boost,
+        // mana drain, kill) Only kill is implemented, TODO: add more later
+        private EffectType effectType;
 
         // Flags to determine what the effect is and how it affects the target (health,
         // mana, damage)
@@ -62,6 +70,11 @@ public class Effect {
             return this;
         }
 
+        public Builder forHero() {
+            this.cardTarget = EffectTargetCard.HERO;
+            return this;
+        }
+
         public Builder etaHealthOrKill(int etaHealthOrKill) {
             this.etaHealthOrKill = etaHealthOrKill;
             return this;
@@ -74,6 +87,11 @@ public class Effect {
 
         public Builder etaDamage(int etaDamage) {
             this.etaDamage = etaDamage;
+            return this;
+        }
+
+        public Builder kill() {
+            this.effectType = EffectType.KILL;
             return this;
         }
 

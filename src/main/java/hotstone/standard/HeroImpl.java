@@ -8,12 +8,21 @@ import lombok.Getter;
 import lombok.Setter;
 
 public abstract class HeroImpl implements Hero {
-    @Getter @Setter private int mana;
-    @Getter private int health;
-    @Getter @Setter private boolean active;
-    @Getter private final String type;
-    @Getter private final Player owner;
-    @Getter @Setter private Power power;
+    @Getter
+    @Setter
+    private int mana;
+    @Getter
+    private int health;
+    @Getter
+    @Setter
+    private boolean active;
+    @Getter
+    private final String type;
+    @Getter
+    private final Player owner;
+    @Getter
+    @Setter
+    private Power power;
 
     public HeroImpl(int mana, int health, boolean active, String type, Player owner) {
         this.mana = mana;
@@ -33,10 +42,11 @@ public abstract class HeroImpl implements Hero {
     /**
      * Set the health of the hero
      * Don't allow health to go over the game constant max health
+     * 
      * @param health
      */
     public void setHealth(int health) {
-        if(health > GameConstants.HERO_MAX_HEALTH) {
+        if (health > GameConstants.HERO_MAX_HEALTH) {
             this.health = GameConstants.HERO_MAX_HEALTH;
         } else {
             this.health = health;
