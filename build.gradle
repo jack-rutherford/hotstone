@@ -186,7 +186,7 @@ task hotseat(type: JavaExec) {
   group 'HotStone Mandatory Exercise System Tests'
   description 'System Testing: HotSeatStone - SemiStone as HotSeat play'
 
-  mainClass = 'hotstone.main.HotSeatStone'
+  mainClass = 'hotstone.standard.HotSeatStone'
   classpath = sourceSets.main.runtimeClasspath
   args variant
 }
