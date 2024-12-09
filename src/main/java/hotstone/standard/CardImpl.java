@@ -36,8 +36,6 @@ public class CardImpl implements Card {
     @Getter
     private boolean isAlive;
     @Getter
-    private final boolean isPowerCard;
-    @Getter
     private final Player owner; // Change from final if cards can be stolen (change owners) in future version
     @Getter
     private final List<Effect> effects;
@@ -52,20 +50,6 @@ public class CardImpl implements Card {
         this.attack = attack;
         this.health = health;
         this.owner = owner;
-        this.isPowerCard = false;
-        isActive = false;
-        isAlive = true;
-        MAX_HEALTH = health;
-        effects = new ArrayList<>();
-    }
-
-    public CardImpl(String name, int manaCost, int attack, int health, Player owner, boolean powerCard) {
-        this.name = name;
-        this.manaCost = manaCost;
-        this.attack = attack;
-        this.health = health;
-        this.owner = owner;
-        this.isPowerCard = powerCard;
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
@@ -79,7 +63,6 @@ public class CardImpl implements Card {
         this.attack = attack;
         this.health = health;
         this.owner = owner;
-        this.isPowerCard = false;
         isActive = false;
         isAlive = true;
         MAX_HEALTH = health;
@@ -216,7 +199,6 @@ public class CardImpl implements Card {
                     && card.getHealth() == health
                     && card.getAttack() == attack
                     && card.getManaCost() == manaCost
-                    && card.isPowerCard() == isPowerCard
                     && card.getEffects().equals(effects);
         }
 
@@ -227,7 +209,7 @@ public class CardImpl implements Card {
     public int hashCode() {
         int result = name.hashCode();
         result = 31 * result + owner.hashCode()
-                + health + attack + manaCost + (isPowerCard ? 1 : 0) + effects.hashCode();
+                + health + attack + manaCost + effects.hashCode();
         return result;
     }
     // #endregion

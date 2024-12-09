@@ -261,7 +261,7 @@ public class StandardHotStoneGame implements Game {
     int indexOfCardInHand = handToRemoveCardFrom.findCard(cardToPlay);
     CardImpl playableCard = (CardImpl) cardToPlay;
 
-    if (indexOfCardInHand == -1 && !playableCard.isPowerCard()) {
+    if (indexOfCardInHand == -1) {
       // This card doesn't actually exist in their hand... so they don't own it.
       return Status.NOT_OWNER;
     }
@@ -276,15 +276,6 @@ public class StandardHotStoneGame implements Game {
     }
 
     selfField.add(cardToPlay);
-
-    // Don't try and take a card from the hand if it's a card that comes from a
-    // power
-    if (!playableCard.isPowerCard()) {
-      try {
-        handToRemoveCardFrom.takeCard(indexOfCardInHand);
-      } catch (CardNotFoundException e) {
-      }
-    }
 
     return Status.OK;
   }

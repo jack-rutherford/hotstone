@@ -8,6 +8,7 @@ import hotstone.standard.CardImpl;
 import hotstone.standard.GameConstants;
 import hotstone.standard.HeroImpl;
 import hotstone.standard.Power;
+import hotstone.standard.StandardHotStoneGame;
 
 public class DanishChef extends HeroImpl{
 
@@ -23,9 +24,11 @@ public class DanishChef extends HeroImpl{
 
     @Override
     public Status usePower(Game game, Player who) {
+        StandardHotStoneGame superGame = (StandardHotStoneGame) game;
         super.usePower(game, who);
         // The danish chefs power will field a special minion "Sovs" of value (attack, health) = (1, 1).
-        Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, getOwner(), true);
+        Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, getOwner());
+        superGame.addCardToHand(who, sovs);
         Status status = game.playCard(getOwner(), sovs);
         return status;
     }
