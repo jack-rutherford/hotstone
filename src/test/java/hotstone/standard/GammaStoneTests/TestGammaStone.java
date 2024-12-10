@@ -102,7 +102,7 @@ import hotstone.standard.StandardHotStoneGame;
 
 
       // Check if the power is used correctly by checking the game field
-      Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, player, true);
+      Card sovs = new CardImpl(GameConstants.SOVS_CARD, 2, 1, 1, player);
       Card playerFieldCard = game.getCardInField(player, 0);
       assertThat(playerFieldCard, is(sovs));
    }

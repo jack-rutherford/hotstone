@@ -266,6 +266,15 @@ public class StandardHotStoneGame implements Game {
       return Status.NOT_OWNER;
     }
 
+    HeroImpl playerHero = getInfoFrom(who).hero();
+    int cardManaCost = playableCard.getManaCost();
+
+    if (playerHero.getMana() < cardManaCost) {
+      return Status.NOT_ENOUGH_MANA;
+    }
+
+    playerHero.setMana(playerHero.getMana() - cardManaCost);
+
     ArrayList<Card> selfField = getInfoFrom(who).field();
 
     if (!playableCard.getEffects().isEmpty()) {

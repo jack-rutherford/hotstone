@@ -17,11 +17,11 @@
 
 package hotstone.observer;
 
-import hotstone.framework.Card;
-import hotstone.framework.Player;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import hotstone.framework.Card;
+import hotstone.framework.Player;
 
 /** A default implementation of the Subject role of a GameObserver. It
  * supports notification of all events coming from a Game instance.
@@ -32,9 +32,10 @@ import java.util.List;
  * observer notifications.
  */
 
-public class ObserverHandler {
+public class ObserverHandler implements Observable{
   private List<GameObserver> observerList = new ArrayList<>();
 
+  @Override
   public void addObserver(GameObserver observer) {
     observerList.add(observer);
   }
