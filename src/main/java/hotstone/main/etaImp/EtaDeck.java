@@ -31,6 +31,7 @@ public class EtaDeck extends StandardDeck {
                 new CardImpl(GameConstants.PUMPKIN_SOUP_CARD, 4, 2, 7, player),
                 new CardImpl(GameConstants.NOODLE_SOUP_CARD, 4, 5, 3, player, effects -> {
                     // TODO: Implement draw card effect :)
+                    effects.add(new Effect.Builder().forMe().drawCard().build());
                 }),
                 new CardImpl(GameConstants.SPRING_ROLLS_CARD, 5, 3, 7, player),
                 new CardImpl(GameConstants.BAKED_SALMON_CARD, 5, 8, 2, player),

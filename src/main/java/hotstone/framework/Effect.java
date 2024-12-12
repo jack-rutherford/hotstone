@@ -76,6 +76,11 @@ public class Effect {
             return this;
         }
 
+        public Builder drawCard() {
+            this.cardTarget = EffectTargetCard.DRAW;
+            return this;
+        }
+
         public Builder etaHealth(int etaHealth) {
             this.etaHealth = etaHealth;
             return this;

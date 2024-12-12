@@ -9,7 +9,8 @@ public class EffectUtils {
     public enum EffectTargetCard {
         ALL,
         RANDOM,
-        HERO
+        HERO,
+        DRAW
     }
 
     public enum EffectType {

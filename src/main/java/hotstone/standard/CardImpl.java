@@ -6,6 +6,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import hotstone.framework.Card;
+import hotstone.framework.Deck.CardNotFoundException;
 import hotstone.framework.Effect;
 import hotstone.framework.EffectUtils.EffectType;
 import hotstone.framework.Game;
@@ -89,7 +90,7 @@ public class CardImpl implements Card {
         return cards.get((int) (Math.random() * cards.size()));
     }
 
-    private void applyTargetedEffect(Effect effect, List<Card> field, Hero targetHero) {
+    private void applyTargetedEffect(Effect effect, List<Card> field, Hero targetHero, StandardHotStoneGame game) {
 
         // This is a lambda function that applies the effect to the card, and takes two
         // inputs (card and effect)
@@ -128,6 +129,11 @@ public class CardImpl implements Card {
             case HERO -> {
                 applyEffectHero.accept((HeroImpl) targetHero, effect);
             }
+            case DRAW -> {
+                try {
+                    game.drawCard(targetHero.getOwner());
+                } catch (CardNotFoundException e) {}
+            }
         }
     }
 
@@ -159,12 +165,12 @@ public class CardImpl implements Card {
         switch (effect.getPlayerTarget()) {
             case SELF -> {
                 if (this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, selfCards, selfHero);
+                    applyTargetedEffect(effect, selfCards, selfHero, (StandardHotStoneGame) game);
                 }
             }
             case OPPONENT -> {
                 if (!this.owner.equals(targetCard.getOwner())) {
-                    applyTargetedEffect(effect, opponentCards, opponentHero);
+                    applyTargetedEffect(effect, opponentCards, opponentHero, (StandardHotStoneGame) game);
                 }
             }
         }
