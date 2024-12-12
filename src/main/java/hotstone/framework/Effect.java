@@ -15,18 +15,18 @@ public class Effect {
     @Getter
     private final EffectType effectType;
     @Getter
-    private final int etaHealthOrKill;
+    private final int etaHealth;
     @Getter
     private final int etaMana;
     @Getter
-    private final int etaDamage;
+    private final int etaAttack;
 
     protected Effect(Builder builder) {
         this.playerTarget = builder.playerTarget;
         this.cardTarget = builder.cardTarget;
-        this.etaHealthOrKill = builder.etaHealthOrKill;
+        this.etaHealth = builder.etaHealth;
         this.etaMana = builder.etaMana;
-        this.etaDamage = builder.etaDamage;
+        this.etaAttack = builder.etaAttack;
         this.effectType = builder.effectType;
     }
 
@@ -38,7 +38,8 @@ public class Effect {
         // Flags to determine if it's for one random card or all cards
         private EffectTargetCard cardTarget;
 
-        // Flags to determine what the effect is (heal, damage, buff, debuff, mana boost,
+        // Flags to determine what the effect is (heal, damage, buff, debuff, mana
+        // boost,
         // mana drain, kill) Only kill is implemented, TODO: add more later
         private EffectType effectType;
 
@@ -46,9 +47,9 @@ public class Effect {
         // mana, damage)
         // Can be used to determine if the target is killed or healed, negative or
         // positive values
-        private int etaHealthOrKill;
+        private int etaHealth;
         private int etaMana;
-        private int etaDamage;
+        private int etaAttack;
 
         public Builder forMe() {
             this.playerTarget = EffectTargetPlayer.SELF;
@@ -75,8 +76,8 @@ public class Effect {
             return this;
         }
 
-        public Builder etaHealthOrKill(int etaHealthOrKill) {
-            this.etaHealthOrKill = etaHealthOrKill;
+        public Builder etaHealth(int etaHealth) {
+            this.etaHealth = etaHealth;
             return this;
         }
 
@@ -85,8 +86,8 @@ public class Effect {
             return this;
         }
 
-        public Builder etaDamage(int etaDamage) {
-            this.etaDamage = etaDamage;
+        public Builder etaAttack(int etaAttack) {
+            this.etaAttack = etaAttack;
             return this;
         }
 

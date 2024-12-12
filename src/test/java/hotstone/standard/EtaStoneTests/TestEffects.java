@@ -44,16 +44,16 @@ public class TestEffects {
         game = new StandardHotStoneGame(new EtaGameBuilder());
 
         healMyHurtTheirMinion = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
-            effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
-            effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
+            effects.add(new Effect.Builder().forMe().forAll().etaHealth(+1).build());
+            effects.add(new Effect.Builder().forOpponent().forAll().etaHealth(-1).build());
         });
 
         healMyMinions = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
-            effects.add(new Effect.Builder().forMe().forAll().etaHealthOrKill(+1).build());
+            effects.add(new Effect.Builder().forMe().forAll().etaHealth(+1).build());
         });
 
         hurtTheir = new CardImpl("TestCard", 1, 1, 1, Player.FINDUS, effects -> {
-            effects.add(new Effect.Builder().forOpponent().forAll().etaHealthOrKill(-1).build());
+            effects.add(new Effect.Builder().forOpponent().forAll().etaHealth(-1).build());
         });
         // game.addCardToHand(Player.FINDUS, healMeHurtThem);
         // game.addCardToHand(Player.PEDDERSEN, healMeHurtThem);

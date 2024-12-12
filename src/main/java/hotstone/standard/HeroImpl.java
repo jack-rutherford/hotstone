@@ -7,6 +7,11 @@ import hotstone.framework.Status;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Constructs the definition of what a hero should be.
+ * 
+ * (Mana, Health) for when the parentheses syntax is used. e.g. (2, 30) would be a hero with 2 mana and 30 health.
+ */
 public abstract class HeroImpl implements Hero {
     @Getter
     @Setter

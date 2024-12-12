@@ -97,17 +97,17 @@ public class CardImpl implements Card {
             if (eff.getEffectType() == EffectType.KILL) {
                 card.setHealth(0);
             } else {
-                card.setHealth(card.getHealth() + eff.getEtaHealthOrKill());
+                card.setHealth(card.getHealth() + eff.getEtaHealth());
             }
             card.setManaCost(card.getManaCost() + eff.getEtaMana());
-            card.setAttack(card.getAttack() + eff.getEtaDamage());
+            card.setAttack(card.getAttack() + eff.getEtaAttack());
         };
 
         BiConsumer<HeroImpl, Effect> applyEffectHero = (hero, eff) -> {
             if (eff.getEffectType() == EffectType.KILL) {
                 hero.setHealth(0);
             } else {
-                hero.setHealth(hero.getHealth() + eff.getEtaHealthOrKill());
+                hero.setHealth(hero.getHealth() + eff.getEtaHealth());
             }
             hero.setMana(hero.getMana() + eff.getEtaMana());
         };
